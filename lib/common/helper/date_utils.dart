@@ -24,7 +24,7 @@ class CustomDateUtils {
 
   static String format(int? timeInMilliseconds,
       {String format = DD_MMM_YYYY, bool utc = false}) {
-    if (timeInMilliseconds == null) return 'N/A';
+    if (timeInMilliseconds == null || timeInMilliseconds == 0) return 'N/A';
     DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds);
     if (utc) {
       dateTime = dateTime.toUtc();
@@ -34,7 +34,7 @@ class CustomDateUtils {
 
   static String formatDatePicker(String? timeInMilliseconds,
       {String format = DD_MMM_YYYY, bool utc = false}) {
-    if (timeInMilliseconds == null) return 'N/A';
+    if (timeInMilliseconds == null || timeInMilliseconds == 0) return 'N/A';
     var timeInMillisecondsInt = int.tryParse(timeInMilliseconds);
     DateTime dateTime =
         DateTime.fromMillisecondsSinceEpoch(timeInMillisecondsInt ?? 0);
@@ -61,7 +61,7 @@ class CustomDateUtils {
   }
 
   static String getYearMonthDayFromLong(int? timeInMilliseconds) {
-    if (timeInMilliseconds == null) return 'N/A';
+    if (timeInMilliseconds == null || timeInMilliseconds == 0) return 'N/A';
     DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds);
 
     var age = "";
@@ -81,14 +81,14 @@ class CustomDateUtils {
   }
 
   static String getYearFromLong(int? timeInMilliseconds) {
-    if (timeInMilliseconds == null) return 'N/A';
+    if (timeInMilliseconds == null || timeInMilliseconds == 0) return 'N/A';
     DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds);
     return "${AgeCalculator.age(dateTime).years}";
   }
 
   static String getTodayTomorrowWeekDayFromTimeStamp(int? timeInMilliseconds,
       {bool utc = false}) {
-    if (timeInMilliseconds == null) return 'N/A';
+    if (timeInMilliseconds == null || timeInMilliseconds == 0) return 'N/A';
     DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds);
     if (utc) {
       dateTime = dateTime.toUtc();
@@ -129,7 +129,7 @@ class CustomDateUtils {
         onChange: (DateTime dateTime, List<int> selectedIndex) => {
               debugPrint("onChange$dateTime selectedIndex:$selectedIndex"),
             },
-        minDateTime: minDateTime ?? DateTime(1910),
+        minDateTime: minDateTime ?? DateTime(1870),
         maxDateTime: maxDateTime ?? DateTime.now(),
         initialDateTime: initialDateTime ?? DateTime.now(),
         pickerMode: DateTimePickerMode.date);
@@ -220,7 +220,7 @@ class CustomDateUtils {
   }
 
   static String getYearOrMonthOrDayFromLong(int? timeInMilliseconds) {
-    if (timeInMilliseconds == null) return 'N/A';
+    if (timeInMilliseconds == null || timeInMilliseconds == 0) return 'N/A';
     DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds);
     return getYearOrMonthOrDayFromDateTime(dateTime);
   }

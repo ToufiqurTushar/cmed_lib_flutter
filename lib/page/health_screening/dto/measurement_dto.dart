@@ -195,6 +195,11 @@ class MeasurementDTO {
     companyId = json['company_id'];
   }
 
+  bool valueVisibilityForThisMeasurement() {
+    if(measurementTypeCodeId == MeasurementType.ENDOMETRIOSIS.value) return false;
+    return true;
+  }
+
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     if (inputs != null) {
@@ -338,7 +343,7 @@ class MeasurementDTO {
       } catch(e){
       }
     }
-    
+
     return int.parse(result?.colorCode?.replaceAll('#', '0xff') ?? Colors.black54.value.toString());
   }
 
@@ -398,7 +403,7 @@ class MeasurementDTO {
     else if (measurementTypeCodeId == MeasurementType.HEALTHY_DAYS.value) {
       value = '${result?.value ?? ""}';
     } else if (measurementTypeCodeId == MeasurementType.ENDOMETRIOSIS.value) {
-      value = '${result?.status ?? ""}';
+      value = '';
     }
     return value;
   }

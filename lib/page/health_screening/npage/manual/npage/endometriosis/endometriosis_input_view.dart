@@ -79,7 +79,7 @@ class EndometriosisInputView extends RapidView<EndometriosisInputLogic> {
 
     RLog.error(customer.toJson());
 
-    final inputLogic = Get.put(
+    final inputLogic = Get.put(l
       EndometriosisInputLogic(
         userIdWhileInitLogic: customer.userId!,
         birthDateWhileInitLogic: customer.birthDate!,

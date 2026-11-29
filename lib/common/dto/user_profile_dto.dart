@@ -658,6 +658,7 @@ class UserProfile {
       religionBranch: religionBranch,
       additionalInformation: additionalInformation,
       email: email,
+      weight: weight,
     );
   }
 }

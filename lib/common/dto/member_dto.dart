@@ -71,6 +71,8 @@ class MemberDTO {
   bool? dead;
   int? dateOfDeath;
   String? birthCertificateNumber;
+  double? height;
+  double? weight;
 
 
   MemberDTO({
@@ -130,6 +132,8 @@ class MemberDTO {
     this.doesEarn,
     this.doesStudy,
     this.educationInstitutionLevel,
+    this.height,
+    this.weight,
     dynamic livingStatus,
     bool? dead,
     this.dateOfDeath,
@@ -203,6 +207,8 @@ class MemberDTO {
       income: json['income'],
       doesEarn: json['does_earn'],
       doesStudy: json['does_study'],
+      height: json['height'],
+      weight: json['weight'],
       educationInstitutionLevel: json['education_institution_level'],
       dead: (json['dead'] == true || json['living_status'] == false || json['living_status']?.toString().toUpperCase() == 'DEAD' || json['living_status']?.toString().toUpperCase() == 'DEATH' || (json['date_of_death'] != null && json['date_of_death'] > 0)),
       dateOfDeath: (json['dead'] == true || json['living_status'] == false || json['living_status']?.toString().toUpperCase() == 'DEAD' || json['living_status']?.toString().toUpperCase() == 'DEATH' || (json['date_of_death'] != null && json['date_of_death'] > 0)) ? json['date_of_death'] : null,
@@ -267,6 +273,8 @@ class MemberDTO {
       'additional_information': additionalInformation?.toJson(),
       'does_earn': doesEarn,
       'does_study': doesStudy,
+      'height': height,
+      'weight': weight,
       'education_institution_level': educationInstitutionLevel,
       'dead': (dead == true || (dateOfDeath != null && dateOfDeath! > 0)),
       'date_of_death': (dead == true || (dateOfDeath != null && dateOfDeath! > 0)) ? dateOfDeath : null,
@@ -331,6 +339,8 @@ class MemberDTO {
       birthCertificateNumber: birthCertificateNumber,
       relationWithHouseHolder: relationWithHouseHolder,
       relationWithHouseholdHeadObj: relationWithHouseholdHeadObj,
+      heightCentimeter: height,
+      weight: weight
     );
   }
 
