@@ -33,7 +33,9 @@ class SocialProtectionI18N {
         "Employee State Insurance Corporation (ESIC)": "Employee State Insurance Corporation (ESIC)",
         "Gruha Arogya Scheme": "Gruha Arogya Scheme",
         "Private Health Insurance": "Private Health Insurance",
-        "Ayushmaan Bharat Health Account (ABHA)": "Ayushmaan Bharat Health Account (ABHA)"
+        "Ayushmaan Bharat Health Account (ABHA)": "Ayushmaan Bharat Health Account (ABHA)",
+        "HEALTH ASSESSMENT MENU": "HEALTH ASSESSMENT MENU",
+        "Social Protection": "Social Protection",
       },
       "kn_IN": {
         "Civic IDs": "ನಾಗರಿಕ ID ಗಳು",
@@ -68,6 +70,8 @@ class SocialProtectionI18N {
         "Gruha Arogya Scheme": "ಗೃಹ ಆರೋಗ್ಯ ಯೋಜನೆ",
         "Private Health Insurance": "ಖಾಸಗಿ ಆರೋಗ್ಯ ವಿಮೆ",
         "Ayushmaan Bharat Health Account (ABHA)": "ಆಯುಷ್ಮಾನ್ ಭಾರತ್ ಆರೋಗ್ಯ ಖಾತೆ (ABHA)",
+        "HEALTH ASSESSMENT MENU": "ಆರೋಗ್ಯ ಮೌಲ್ಯಮಾಪನ ಮೆನು",
+        "Social Protection": "ಸಾಮಾಜಿಕ ರಕ್ಷಣೆ",
       },
       "te_IN": {
         "Civic IDs": "పౌర గుర్తింపు కార్డులు",
@@ -101,7 +105,9 @@ class SocialProtectionI18N {
         "Employee State Insurance Corporation (ESIC)": "ఉద్యోగుల రాష్ట్ర బీమా సంస్థ (ESIC)",
         "Gruha Arogya Scheme": "గృహ ఆరోగ్య పథకం",
         "Private Health Insurance": "ప్రైవేట్ ఆరోగ్య బీమా",
-        "Ayushmaan Bharat Health Account (ABHA)": "ఆయుష్మాన్ భారత్ ఆరోగ్య ఖాతా (ABHA)"
+        "Ayushmaan Bharat Health Account (ABHA)": "ఆయుష్మాన్ భారత్ ఆరోగ్య ఖాతా (ABHA)",
+        "HEALTH ASSESSMENT MENU": "ఆరోగ్య మూల్యాంకన మెనూ",
+        "Social Protection": "సామాజిక రక్షణ",
       },
       "or_IN": {
         "Civic IDs": "ନାଗରିକ ପରିଚୟପତ୍ର",
@@ -135,7 +141,9 @@ class SocialProtectionI18N {
         "Employee State Insurance Corporation (ESIC)": "କର୍ମଚାରୀ ରାଜ୍ୟ ବୀମା ନିଗମ (ESIC)",
         "Gruha Arogya Scheme": "ଗୃହ ଆରୋଗ୍ୟ ଯୋଜନା",
         "Private Health Insurance": "ବ୍ୟକ୍ତିଗତ ସ୍ୱାସ୍ଥ୍ୟ ବୀମା",
-        "Ayushmaan Bharat Health Account (ABHA)": "ଆୟୁଷ୍ମାନ ଭାରତ ସ୍ୱାସ୍ଥ୍ୟ ଖାତା (ABHA)"
+        "Ayushmaan Bharat Health Account (ABHA)": "ଆୟୁଷ୍ମାନ ଭାରତ ସ୍ୱାସ୍ଥ୍ୟ ଖାତା (ABHA)",
+        "HEALTH ASSESSMENT MENU": "ସ୍ୱାସ୍ଥ୍ୟ ମୂଲ୍ୟାଙ୍କନ ମେନୁ",
+        "Social Protection": "ସାମାଜିକ ସୁରକ୍ଷା",
       },
       "hi_IN": {
         "Civic IDs": "नागरिक पहचान पत्र",
@@ -169,7 +177,9 @@ class SocialProtectionI18N {
         "Employee State Insurance Corporation (ESIC)": "कर्मचारी राज्य बीमा निगम (ESIC)",
         "Gruha Arogya Scheme": "गृह आरोग्य योजना",
         "Private Health Insurance": "निजी स्वास्थ्य बीमा",
-        "Ayushmaan Bharat Health Account (ABHA)": "आयुष्मान भारत स्वास्थ्य खाता (ABHA)"
+        "Ayushmaan Bharat Health Account (ABHA)": "आयुष्मान भारत स्वास्थ्य खाता (ABHA)",
+        "HEALTH ASSESSMENT MENU": "स्वास्थ्य मूल्यांकन मेनू",
+        "Social Protection": "सामाजिक सुरक्षा",
       },
       "ta_IN": {
         "Civic IDs": "குடிமக்கள் அடையாள அட்டைகள்",
@@ -203,7 +213,9 @@ class SocialProtectionI18N {
         "Employee State Insurance Corporation (ESIC)": "பணியாளர் மாநில காப்பீட்டு கழகம் (ESIC)",
         "Gruha Arogya Scheme": "கிரக ஆரோக்யா திட்டம்",
         "Private Health Insurance": "தனியார் மருத்துவக் காப்பீடு",
-        "Ayushmaan Bharat Health Account (ABHA)": "ஆயுஷ்மான் பாரத் சுகாதார கணக்கு (ABHA)"
+        "Ayushmaan Bharat Health Account (ABHA)": "ஆயுஷ்மான் பாரத் சுகாதார கணக்கு (ABHA)",
+        "HEALTH ASSESSMENT MENU": "சுகாதார மதிப்பீட்டு மெனு",
+        "Social Protection": "சமூகப் பாதுகாப்பு",
       },
       "ur_PK": {
         "Civic IDs": "شہری شناختی دستاویزات",
@@ -211,7 +223,7 @@ class SocialProtectionI18N {
         "Do you have the Social Protection Scheme": "کیا آپ کے پاس سماجی تحفظ کی اسکیم ہے؟",
         "Yes/No": "جی ہاں/نہیں",
         "Add Social Protection": "سماجی تحفظ شامل کریں",
-        "Employee State Insurance Corporation(ESIC)r\nGruha Arogya Schemer\nPrivate Health Insurance": "ملازمین ریاستی بیمہ کارپوریشن (ESIC)r\nگرہ آروگیہ اسکیمr\nنجی ہیلتھ انشورنس",
+        "Employee State Insurance Corporation(ESIC)\r\nGruha Arogya Scheme\r\nPrivate Health Insurance": "ملازمین ریاستی بیمہ کارپوریشن (ESIC)\r\nگرہ آروگیہ اسکیم\r\nنجی ہیلتھ انشورنس",
         "Coverage Benefits": "کوریج کے فوائد",
         "write here": "یہاں لکھیں",
         "Expiration Date": "تاریخ اختتام",
@@ -238,6 +250,8 @@ class SocialProtectionI18N {
         "Gruha Arogya Scheme": "گرہ آروگیہ اسکیم",
         "Private Health Insurance": "نجی ہیلتھ انشورنس",
         "Ayushmaan Bharat Health Account (ABHA)": "آیوشمان بھارت ہیلتھ اکاؤنٹ (ABHA)",
+        "HEALTH ASSESSMENT MENU": "ہیلتھ اسسمنٹ مینو",
+        "Social Protection": "سماجی تحفظ",
       },
       "ar_SA": {
         "Civic IDs": "وثائق الهوية المدنية",
@@ -245,7 +259,7 @@ class SocialProtectionI18N {
         "Do you have the Social Protection Scheme": "هل لديك برنامج حماية اجتماعية؟",
         "Yes/No": "نعم/لا",
         "Add Social Protection": "إضافة الحماية الاجتماعية",
-        "Employee State Insurance Corporation(ESIC)r\nGruha Arogya Schemer\nPrivate Health Insurance": "مؤسسة التأمين الحكومي للموظفين (ESIC)r\nمخطط غروها أروغياr\nالتأمين الصحي الخاص",
+        "Employee State Insurance Corporation(ESIC)\r\nGruha Arogya Scheme\r\nPrivate Health Insurance": "مؤسسة التأمين الحكومي للموظفين (ESIC)\r\nمخطط غروها أروغيا\r\nالتأمين الصحي الخاص",
         "Coverage Benefits": "مزايا التغطية",
         "write here": "اكتب هنا",
         "Expiration Date": "تاريخ الانتهاء",
@@ -272,6 +286,8 @@ class SocialProtectionI18N {
         "Gruha Arogya Scheme": "مخطط غروها أروغيا",
         "Private Health Insurance": "التأمين الصحي الخاص",
         "Ayushmaan Bharat Health Account (ABHA)": "حساب أيوشمان بهارات الصحي (ABHA)",
+        "HEALTH ASSESSMENT MENU": "قائمة التقييم الصحي",
+        "Social Protection": "الحماية الاجتماعية",
       },
       "es_ES": {
         "Civic IDs": "Documentos de identidad civil",
@@ -279,7 +295,7 @@ class SocialProtectionI18N {
         "Do you have the Social Protection Scheme": "¿Tiene un plan de protección social?",
         "Yes/No": "Sí/No",
         "Add Social Protection": "Agregar protección social",
-        "Employee State Insurance Corporation(ESIC)r\nGruha Arogya Schemer\nPrivate Health Insurance": "Corporación Estatal de Seguros para Empleados (ESIC)r\nPlan Gruha Arogyar\nSeguro de salud privado",
+        "Employee State Insurance Corporation(ESIC)\r\nGruha Arogya Scheme\r\nPrivate Health Insurance": "Corporación Estatal de Seguros para Empleados (ESIC)\r\nPlan Gruha Arogya\r\nSeguro de salud privado",
         "Coverage Benefits": "Beneficios de cobertura",
         "write here": "Escriba aquí",
         "Expiration Date": "Fecha de vencimiento",
@@ -306,6 +322,8 @@ class SocialProtectionI18N {
         "Gruha Arogya Scheme": "Plan Gruha Arogya",
         "Private Health Insurance": "Seguro de salud privado",
         "Ayushmaan Bharat Health Account (ABHA)": "Cuenta de Salud Ayushman Bharat (ABHA)",
+        "HEALTH ASSESSMENT MENU": "MENÚ DE EVALUACIÓN DE SALUD",
+        "Social Protection": "Protección social",
       },
       "bn_BD": {
         "Civic IDs": "নাগরিক পরিচয়পত্র",
@@ -340,6 +358,8 @@ class SocialProtectionI18N {
         "Gruha Arogya Scheme": "গৃহ আরোগ্য প্রকল্প",
         "Private Health Insurance": "ব্যক্তিগত স্বাস্থ্য বীমা",
         "Ayushmaan Bharat Health Account (ABHA)": "আয়ুষ্মান ভারত হেলথ অ্যাকাউন্ট (ABHA)",
+        "HEALTH ASSESSMENT MENU": "স্বাস্থ্য মূল্যায়ন মেনু",
+        "Social Protection": "সামাজিক সুরক্ষা",
       },
     };
   }

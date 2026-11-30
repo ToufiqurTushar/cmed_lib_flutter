@@ -28,7 +28,7 @@ class BloodGroupingI18N {
         'Antigen D' : 'এন্টিজেন-ডি',
         'RESULT' : 'ফলাফল',
         'Result' : 'ফলাফল',
-        "Your Blood group is @group": "Your Blood group is @group"
+        "Your Blood group is @group": "আপনার রক্তের গ্রুপ @group",
 
       },
       "kn_IN": {

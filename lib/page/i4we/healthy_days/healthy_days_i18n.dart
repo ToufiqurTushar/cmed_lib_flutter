@@ -17,7 +17,11 @@ class HealthyDaysI18N {
         "0-30": "0-30",
         "Now think about your mental health, like stress, depression, and anxiety problems with emotions, for how many days during the past 30 days was your mental health not good?": "Now think about your mental health, like stress, depression, and anxiety problems with emotions, for how many days during the past 30 days was your mental health not good?",
         "During the past 30 days, for about how many days did poor physical or mental health keep you from doing your usual activities, such as self-care, work, or recreation?": "During the past 30 days, for about how many days did poor physical or mental health keep you from doing your usual activities, such as self-care, work, or recreation?",
-        "Healthy Days ": "Healthy Days "
+        "Healthy Days ": "Healthy Days ",
+        "Empty": "Empty",
+        "End": "End",
+        "FINISH": "FINISH",
+        "Healthy Days": "Healthy Days",
       },
       "kn_IN": {
         "Would you say that in general your health in the last 30 days is?": "ಕಳೆದ 30 ದಿನಗಳಲ್ಲಿ ನಿಮ್ಮ ಆರೋಗ್ಯ ಹೇಗಿತ್ತು ಎಂದು ನೀವು ಹೇಳುತ್ತೀರಾ?",
@@ -35,7 +39,11 @@ class HealthyDaysI18N {
         "0-30": "0-30",
         "Now think about your mental health, like stress, depression, and anxiety problems with emotions, for how many days during the past 30 days was your mental health not good?": "ಈಗ ನಿಮ್ಮ ಮಾನಸಿಕ ಆರೋಗ್ಯದ ಬಗ್ಗೆ ಯೋಚಿಸಿ, ಉದಾಹರಣೆಗೆ ಒತ್ತಡ, ಖಿನ್ನತೆ ಮತ್ತು ಭಾವನೆಗಳೊಂದಿಗೆ ಆತಂಕದ ಸಮಸ್ಯೆಗಳು, ಕಳೆದ 30 ದಿನಗಳಲ್ಲಿ ಎಷ್ಟು ದಿನಗಳವರೆಗೆ ನಿಮ್ಮ ಮಾನಸಿಕ ಆರೋಗ್ಯ ಚೆನ್ನಾಗಿರಲಿಲ್ಲ?",
         "During the past 30 days, for about how many days did poor physical or mental health keep you from doing your usual activities, such as self-care, work, or recreation?": "ಕಳೆದ 30 ದಿನಗಳಲ್ಲಿ, ದೈಹಿಕ ಅಥವಾ ಮಾನಸಿಕ ಅಸ್ವಸ್ಥತೆಯು ನಿಮ್ಮ ಸಾಮಾನ್ಯ ಚಟುವಟಿಕೆಗಳಾದ ಸ್ವ-ಆರೈಕೆ, ಕೆಲಸ ಅಥವಾ ಮನರಂಜನೆಯನ್ನು ಎಷ್ಟು ದಿನಗಳವರೆಗೆ ಮಾಡದಂತೆ ತಡೆಯಿತು?",
-        "Healthy Days ": "ಆರೋಗ್ಯಕರ ದಿನಗಳು"
+        "Healthy Days ": "ಆರೋಗ್ಯಕರ ದಿನಗಳು",
+        "Empty": "ಖಾಲಿ",
+        "End": "ಅಂತ್ಯ",
+        "FINISH": "ಮುಗಿಸಿ",
+        "Healthy Days": "ಆರೋಗ್ಯಕರ ದಿನಗಳು",
       },
       "te_IN": {
         "Would you say that in general your health in the last 30 days is?": "గత 30 రోజుల్లో మీ ఆరోగ్యం సాధారణంగా ఎలా ఉందని మీరు చెబుతారు?",
@@ -53,7 +61,11 @@ class HealthyDaysI18N {
         "0-30": "0-30",
         "Now think about your mental health, like stress, depression, and anxiety problems with emotions, for how many days during the past 30 days was your mental health not good?": "ఇప్పుడు మీ మానసిక ఆరోగ్యం గురించి ఆలోచించండి, ఒత్తిడి, డిప్రెషన్ మరియు ఆందోళన వంటి భావోద్వేగ సమస్యలు, గత 30 రోజుల్లో ఎన్ని రోజులు మీ మానసిక ఆరోగ్యం బాగోలేదు?",
         "During the past 30 days, for about how many days did poor physical or mental health keep you from doing your usual activities, such as self-care, work, or recreation?": "గత 30 రోజుల్లో, పేద శారీరక లేదా మానసిక ఆరోగ్యం మిమ్మల్ని మీ సాధారణ కార్యకలాపాలు అయిన స్వీయ సంరక్షణ, పని లేదా వినోదం చేయకుండా ఎన్ని రోజులు ఆపింది?",
-        "Healthy Days ": "ఆరోగ్యకరమైన రోజులు "
+        "Healthy Days ": "ఆరోగ్యకరమైన రోజులు ",
+        "Empty": "ఖాళీ",
+        "End": "ముగింపు",
+        "FINISH": "ముగించు",
+        "Healthy Days": "ఆరోగ్యకరమైన రోజులు",
       },
       "or_IN": {
         "Would you say that in general your health in the last 30 days is?": "ଗତ ୩୦ ଦିନରେ ସାଧାରଣତଃ ଆପଣଙ୍କ ସ୍ୱାସ୍ଥ୍ୟ କେମିତି ଥିଲା ବୋଲି ଆପଣ କହିବେ?",
@@ -71,7 +83,11 @@ class HealthyDaysI18N {
         "0-30": "0-30",
         "Now think about your mental health, like stress, depression, and anxiety problems with emotions, for how many days during the past 30 days was your mental health not good?": "ବର୍ତ୍ତମାନ ଆପଣଙ୍କ ମାନସିକ ସ୍ୱାସ୍ଥ୍ୟ ବିଷୟରେ ଚିନ୍ତା କରନ୍ତୁ, ଯେପରି ଚାପ, ଅବସାଦ ଏବଂ ଉଦବେଗ, ଗତ ୩୦ ଦିନରେ କେତେ ଦିନ ଆପଣଙ୍କ ମାନସିକ ସ୍ୱାସ୍ଥ୍ୟ ଭଲ ନଥିଲା?",
         "During the past 30 days, for about how many days did poor physical or mental health keep you from doing your usual activities, such as self-care, work, or recreation?": "ଗତ ୩୦ ଦିନରେ, ଖରାପ ଶାରୀରିକ କିମ୍ବା ମାନସିକ ସ୍ୱାସ୍ଥ୍ୟ ଆପଣଙ୍କୁ ଆପଣଙ୍କ ସାଧାରଣ କାର୍ଯ୍ୟକଳାପ, ଯେପରି ସ୍ୱ-ଯତ୍ନ, କାର୍ଯ୍ୟ କିମ୍ବା ମନୋରଞ୍ଜନରୁ କେତେ ଦିନ ଅଟକାଇଲା?",
-        "Healthy Days ": "ସୁସ୍ଥ ଦିନଗୁଡ଼ିକ "
+        "Healthy Days ": "ସୁସ୍ଥ ଦିନଗୁଡ଼ିକ ",
+        "Empty": "ଖାଲି",
+        "End": "ଶେଷ",
+        "FINISH": "ସମାପ୍ତ କରନ୍ତୁ",
+        "Healthy Days": "ସୁସ୍ଥ ଦିନ",
       },
       "hi_IN": {
         "Would you say that in general your health in the last 30 days is?": "क्या आप कहेंगे कि पिछले 30 दिनों में सामान्य रूप से आपका स्वास्थ्य कैसा रहा है?",
@@ -89,7 +105,11 @@ class HealthyDaysI18N {
         "0-30": "0-30",
         "Now think about your mental health, like stress, depression, and anxiety problems with emotions, for how many days during the past 30 days was your mental health not good?": "अब अपने मानसिक स्वास्थ्य के बारे में सोचें, जैसे तनाव, अवसाद और चिंता जैसी भावनात्मक समस्याएं, पिछले 30 दिनों में कितने दिन आपका मानसिक स्वास्थ्य अच्छा नहीं था?",
         "During the past 30 days, for about how many days did poor physical or mental health keep you from doing your usual activities, such as self-care, work, or recreation?": "पिछले 30 दिनों में, खराब शारीरिक या मानसिक स्वास्थ्य ने आपको अपनी सामान्य गतिविधियों, जैसे स्व-देखभाल, कार्य या मनोरंजन करने से कितने दिन रोका?",
-        "Healthy Days ": "स्वस्थ दिन "
+        "Healthy Days ": "स्वस्थ दिन ",
+        "Empty": "खाली",
+        "End": "समाप्त",
+        "FINISH": "समाप्त करें",
+        "Healthy Days": "स्वस्थ दिन",
       },
       "ta_IN": {
         "Would you say that in general your health in the last 30 days is?": "கடந்த 30 நாட்களில் பொதுவாக உங்கள் ஆரோக்கியம் எப்படி இருந்தது என்று நீங்கள் சொல்வீர்களா?",
@@ -107,7 +127,11 @@ class HealthyDaysI18N {
         "0-30": "0-30",
         "Now think about your mental health, like stress, depression, and anxiety problems with emotions, for how many days during the past 30 days was your mental health not good?": "இப்போது மன அழுத்தம், மனச்சோர்வு மற்றும் கவலை போன்ற உங்கள் மன ஆரோக்கியத்தைப் பற்றி சிந்தியுங்கள், கடந்த 30 நாட்களில் எத்தனை நாட்கள் உங்கள் மன ஆரோக்கியம் நன்றாக இல்லை?",
         "During the past 30 days, for about how many days did poor physical or mental health keep you from doing your usual activities, such as self-care, work, or recreation?": "கடந்த 30 நாட்களில், மோசமான உடல் அல்லது மன ஆரோக்கியம் சுய பராமரிப்பு, வேலை அல்லது பொழுதுபோக்கு போன்ற உங்கள் வழக்கமான செயல்பாடுகளைச் செய்யாமல் எத்தனை நாட்கள் தடுத்தது?",
-        "Healthy Days ": "ஆரோக்கியமான நாட்கள் "
+        "Healthy Days ": "ஆரோக்கியமான நாட்கள் ",
+        "Empty": "காலி",
+        "End": "முடிவு",
+        "FINISH": "முடி",
+        "Healthy Days": "ஆரோக்கியமான நாட்கள்",
       },
       "ur_PK": {
         "Would you say that in general your health in the last 30 days is?": "کیا آپ کہیں گے کہ پچھلے 30 دنوں میں عام طور پر آپ کی صحت؟",
@@ -126,6 +150,10 @@ class HealthyDaysI18N {
         "Now think about your mental health, like stress, depression, and anxiety problems with emotions, for how many days during the past 30 days was your mental health not good?": "اب اپنی دماغی صحت کے بارے میں سوچیں، جیسے تناؤ، ڈپریشن، اور جذبات کے ساتھ پریشانی کے مسائل، پچھلے 30 دنوں میں کتنے دنوں سے آپ کی دماغی صحت ٹھیک نہیں تھی؟",
         "During the past 30 days, for about how many days did poor physical or mental health keep you from doing your usual activities, such as self-care, work, or recreation?": "پچھلے 30 دنوں کے دوران، تقریباً کتنے دنوں تک خراب جسمانی یا ذہنی صحت نے آپ کو اپنی معمول کی سرگرمیاں، جیسے کہ خود کی دیکھ بھال، کام یا تفریح ​​کرنے سے روکا؟",
         "Healthy Days ": "صحت مند دن ",
+        "Empty": "خالی",
+        "End": "اختتام",
+        "FINISH": "ختم کریں",
+        "Healthy Days": "صحت مند دن",
       },
       "ar_SA": {
         "Would you say that in general your health in the last 30 days is?": "هل يمكنك القول بشكل عام أن صحتك كانت جيدة خلال الثلاثين يوماً الماضية؟",
@@ -144,6 +172,10 @@ class HealthyDaysI18N {
         "Now think about your mental health, like stress, depression, and anxiety problems with emotions, for how many days during the past 30 days was your mental health not good?": "والآن فكر في صحتك النفسية، مثل التوتر والاكتئاب والقلق ومشاكل المشاعر، كم يوماً خلال الثلاثين يوماً الماضية لم تكن صحتك النفسية جيدة؟",
         "During the past 30 days, for about how many days did poor physical or mental health keep you from doing your usual activities, such as self-care, work, or recreation?": "خلال الثلاثين يومًا الماضية، كم يومًا تقريبًا منعتك حالتك الصحية البدنية أو العقلية السيئة من القيام بأنشطتك المعتادة، مثل الرعاية الذاتية أو العمل أو الترفيه؟",
         "Healthy Days ": "أيام صحية ",
+        "Empty": "فارغ",
+        "End": "النهاية",
+        "FINISH": "إنهاء",
+        "Healthy Days": "الأيام الصحية",
       },
       "es_ES": {
         "Would you say that in general your health in the last 30 days is?": "¿Dirías que tu salud en general ha mejorado en los últimos 30 días?",
@@ -162,6 +194,10 @@ class HealthyDaysI18N {
         "Now think about your mental health, like stress, depression, and anxiety problems with emotions, for how many days during the past 30 days was your mental health not good?": "Ahora piensa en tu salud mental, como el estrés, la depresión y los problemas de ansiedad relacionados con las emociones. ¿Cuántos días de los últimos 30 días tu salud mental no fue buena?",
         "During the past 30 days, for about how many days did poor physical or mental health keep you from doing your usual activities, such as self-care, work, or recreation?": "Durante los últimos 30 días, ¿aproximadamente cuántos días le impidieron los problemas de salud física o mental realizar sus actividades habituales, como el autocuidado, el trabajo o el ocio?",
         "Healthy Days ": "Días saludables ",
+        "Empty": "Vacío",
+        "End": "Fin",
+        "FINISH": "FINALIZAR",
+        "Healthy Days": "Días saludables",
       },
       "bn_BD": {
         "Would you say that in general your health in the last 30 days is?": "সাধারণভাবে গত ৩০ দিনে আপনার স্বাস্থ্য কেমন ছিল বলে আপনি মনে করেন?",
@@ -180,6 +216,10 @@ class HealthyDaysI18N {
         "Now think about your mental health, like stress, depression, and anxiety problems with emotions, for how many days during the past 30 days was your mental health not good?": "এখন আপনার মানসিক স্বাস্থ্যের কথা ভাবুন, যেমন মানসিক চাপ, বিষণ্ণতা এবং আবেগজনিত উদ্বেগের সমস্যা। গত ৩০ দিনের মধ্যে কত দিন আপনার মানসিক স্বাস্থ্য ভালো ছিল না?",
         "During the past 30 days, for about how many days did poor physical or mental health keep you from doing your usual activities, such as self-care, work, or recreation?": "গত ৩০ দিনের মধ্যে প্রায় কত দিন খারাপ শারীরিক বা মানসিক স্বাস্থ্য আপনাকে নিজের যত্ন, কাজ বা বিনোদনের মতো স্বাভাবিক কাজকর্ম করতে বাধা দিয়েছে?",
         "Healthy Days ": "সুস্থ দিন ",
+        "Empty": "খালি",
+        "End": "শেষ",
+        "FINISH": "সমাপ্ত",
+        "Healthy Days": "সুস্থ দিন",
       },
     };
   }
