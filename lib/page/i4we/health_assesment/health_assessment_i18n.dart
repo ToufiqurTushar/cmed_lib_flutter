@@ -74,6 +74,8 @@ class HealthAssesmentI18N {
         "HEALTH ASSESSMENT MENU": "HEALTH ASSESSMENT MENU",
         "FINISH": "FINISH",
         'label_bmi': 'BMI',
+        "Empty": "Empty",
+        "BMI": "BMI",
       },
       "kn_IN": {
         "Anaemia": "ರಕ್ತಹೀನತೆ",
@@ -149,6 +151,7 @@ class HealthAssesmentI18N {
         "FINISH": "ಮುಗಿಸಿ",
         "BMI": "ಬಿ ಎಂ ಐ",
         'label_bmi': 'ಬಿ ಎಂ ಐ',
+        "Empty": "ಖಾಲಿ",
       },
       "te_IN": {
         "Anaemia": "రక్తహీనత",
@@ -224,6 +227,7 @@ class HealthAssesmentI18N {
         "FINISH": "ముగించు",
         "BMI": "బి ఎం ఐ",
         'label_bmi': 'బి ఎం ఐ',
+        "Empty": "ఖాళీ",
       },
       "or_IN": {
         "Anaemia": "ରକ୍ତହୀନତା",
@@ -299,6 +303,7 @@ class HealthAssesmentI18N {
         "FINISH": "ସମାପ୍ତ",
         "BMI": "ବିଏମଆଇ",
         'label_bmi': 'ବିଏମଆଇ',
+        "Empty": "ଖାଲି",
       },
       "hi_IN": {
         "Anaemia": "एनीमिया",
@@ -374,6 +379,7 @@ class HealthAssesmentI18N {
         "FINISH": "समाप्त करें",
         "BMI": "बीएमआई",
         'label_bmi': 'बीएमआई',
+        "Empty": "खाली",
       },
       "ta_IN": {
         "Anaemia": "இரத்த சோகை",
@@ -449,6 +455,7 @@ class HealthAssesmentI18N {
         "FINISH": "முடிக்கவும்",
         "BMI": "பி எம் ஐ",
         'label_bmi': 'பி எம் ஐ',
+        "Empty": "காலி",
       },
       "ur_PK": {
         "Anaemia": "خون کی کمی (اینیمیا)",
@@ -524,6 +531,7 @@ class HealthAssesmentI18N {
         "FINISH": "مکمل کریں",
         "label_bmi": "BMI",
         "BMI": "BMI",
+        "Empty": "خالی",
       },
       "ar_SA": {
         "Anaemia": "فقر الدم",
@@ -599,6 +607,7 @@ class HealthAssesmentI18N {
         "FINISH": "إنهاء",
         "label_bmi": "مؤشر كتلة الجسم",
         "BMI": "مؤشر كتلة الجسم",
+        "Empty": "فارغ",
       },
       "es_ES": {
         "Anaemia": "Anemia",
@@ -674,6 +683,7 @@ class HealthAssesmentI18N {
         "FINISH": "FINALIZAR",
         "label_bmi": "IMC",
         "BMI": "IMC",
+        "Empty": "Vacío",
       },
       "bn_BD": {
         "BMI": "বিএমআই",
@@ -749,6 +759,7 @@ class HealthAssesmentI18N {
         "High Risk": "বেশি ঝুঁকি সম্পন্ন",
         "HEALTH ASSESSMENT MENU": "স্বাস্থ্য মূল্যায়ন মেনু",
         "FINISH": "সমাপ্ত",
+        "Empty": "খালি",
       },
     };
   }

@@ -24,6 +24,9 @@ class FamilyProfileSurveyI18N {
         "Finish": "Finish",
         "Next": "Next",
         "OK": "OK",
+        "Agent Survey": "Agent Survey",
+        "Empty": "Empty",
+        "Family Profile": "Family Profile",
       },
       "kn_IN": {
         "General": "ಜನರಲ್",
@@ -48,6 +51,9 @@ class FamilyProfileSurveyI18N {
         "Finish": "ಮುಗಿಸಿ",
         "Next": "ಮುಂದೆ",
         "OK": "ಸರಿ",
+        "Agent Survey": "ಏಜೆಂಟ್ ಸಮೀಕ್ಷೆ",
+        "Empty": "ಖಾಲಿ",
+        "Family Profile": "ಕುಟುಂಬ ಪ್ರೊಫೈಲ್",
       },
       "te_IN": {
         "General": "సాధారణ",
@@ -72,6 +78,9 @@ class FamilyProfileSurveyI18N {
         "Finish": "ముగించు",
         "Next": "తదుపరి",
         "OK": "సరే",
+        "Agent Survey": "ఏజెంట్ సర్వే",
+        "Empty": "ఖాళీ",
+        "Family Profile": "కుటుంబ ప్రొఫైల్",
       },
       "or_IN": {
         "General": "ସାଧାରଣ",
@@ -96,6 +105,9 @@ class FamilyProfileSurveyI18N {
         "Finish": "ସମାପ୍ତ",
         "Next": "ପରବର୍ତ୍ତୀ",
         "OK": "ଠିକ ଅଛି",
+        "Agent Survey": "ଏଜେଣ୍ଟ ସର୍ବେକ୍ଷଣ",
+        "Empty": "ଖାଲି",
+        "Family Profile": "ପରିବାର ପ୍ରୋଫାଇଲ୍",
       },
       "hi_IN": {
         "General": "सामान्य",
@@ -120,6 +132,9 @@ class FamilyProfileSurveyI18N {
         "Finish": "समाप्त",
         "Next": "अगला",
         "OK": "ठीक है",
+        "Agent Survey": "एजेंट सर्वेक्षण",
+        "Empty": "खाली",
+        "Family Profile": "पारिवारिक प्रोफ़ाइल",
       },
       "ta_IN": {
         "General": "பொது",
@@ -144,6 +159,9 @@ class FamilyProfileSurveyI18N {
         "Finish": "முடி",
         "Next": "அடுத்து",
         "OK": "சரி",
+        "Agent Survey": "முகவர் கணக்கெடுப்பு",
+        "Empty": "காலி",
+        "Family Profile": "குடும்ப சுயவிவரம்",
       },
       "ur_PK": {
         "General": "عمومی",
@@ -168,6 +186,9 @@ class FamilyProfileSurveyI18N {
         "Finish": "مکمل کریں",
         "Next": "اگلا",
         "OK": "ٹھیک ہے",
+        "Agent Survey": "ایجنٹ سروے",
+        "Empty": "خالی",
+        "Family Profile": "خاندانی پروفائل",
       },
       "ar_SA": {
         "General": "عام",
@@ -192,6 +213,9 @@ class FamilyProfileSurveyI18N {
         "Finish": "إنهاء",
         "Next": "التالي",
         "OK": "نعم",
+        "Agent Survey": "مسح الوكيل",
+        "Empty": "فارغ",
+        "Family Profile": "الملف الأسري",
       },
       "es_ES": {
         "General": "General",
@@ -216,6 +240,9 @@ class FamilyProfileSurveyI18N {
         "Finish": "Finalizar",
         "Next": "Próximo",
         "OK": "DE ACUERDO",
+        "Agent Survey": "Encuesta del agente",
+        "Empty": "Vacío",
+        "Family Profile": "Perfil familiar",
       },
       "bn_BD": {
         "General": "সাধারণ",
@@ -240,6 +267,9 @@ class FamilyProfileSurveyI18N {
         "Finish": "সমাপ্ত",
         "Next": "পরবর্তী",
         "OK": "ঠিক আছে",
+        "Agent Survey": "এজেন্ট জরিপ",
+        "Empty": "খালি",
+        "Family Profile": "পারিবারিক প্রোফাইল",
       },
     };
   }
