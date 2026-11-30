@@ -107,11 +107,13 @@ class EndometriosisInputLogic extends EndometriosisScreeningLogic {
           final value = RequestBundleMeasurementDto.fromJson(response.body);
           measurement.result = value.bundlesMeasurements?.first.result;
           measurement.inputsWithUnit = value.bundlesMeasurements?.first.inputsWithUnit;
+          measurement.inputs = value.bundlesMeasurements?.first.inputs;
           screeningReport.value = value.bundlesMeasurements!.first;
         } else {
           final value = MeasurementDTO.fromJson(response.body);
           measurement.result = value.result;
           measurement.inputsWithUnit = value.inputsWithUnit;
+          measurement.inputs = value.inputs;
           screeningReport.value = value;
         }
         updateSelectedCustomerData(measurement, height, weightInKg);
