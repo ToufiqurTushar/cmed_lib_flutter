@@ -37,6 +37,8 @@ class EndometriosisInputI18n {
       "Do you usually pass clotted blood during menstruation?": "মাসিকের সময় কি সাধারণত আপনার চাকা চাকা জমাট বাঁধা রক্ত যায়?",
       "Did you experience a small amount of vaginal bleeding (just a few drops of blood) during the first ten days after birth? (If you don't know, you can ask your mother)": "আপনার জন্মের প্রথম দশ দিনের মধ্যে আপনার মাসিকের রাস্তা (যোনিপথ) দিয়ে সামান্য পরিমাণে রক্তপাত (মাত্র কয়েক ফোঁটা রক্ত) হয়েছিল কিনা? (না জানা থাকলে মায়ের কাছ থেকে জেনে নিতে পারেন)",
       "Do you have a history of surgery in the uterus/ovary/vagina due to following causes? (Tumor related, Menstrual irregularity related, Birth defect related) (H/O previous gynaecological surgery)": "আপনার কি কখনো জরায়ু বা ডিম্বাশয় বা যোনিপথে নিম্নলিখিত কারণে কোন অপারেশন হয়েছে?\n(টিউমার জনিত/ মাসিক বন্ধ জনিত/ জন্ম ত্রুটি জনিত )",
+      "Very few symptoms of endometriosis present, visit a gynaecologist if symptoms worsen or more symptoms appear": "এন্ডোমেট্রিওসিসের খুব কম লক্ষণ রয়েছে, লক্ষণ বেড়ে গেলে বা আরও লক্ষণ দেখা দিলে স্ত্রীরোগ বিশেষজ্ঞের কাছে যান",
+      "Major symptoms of endometriosis present, visit a gynaecologist immediately": "এন্ডোমেট্রিওসিসের প্রধান লক্ষণগুলো রয়েছে, অবিলম্বে স্ত্রীরোগ বিশেষজ্ঞের কাছে যান",
     },
     "te_IN": {
       "Do you usually experience lower abdominal pain during menstruation?": "మీకు సాధారణంగా నెలసరి సమయంలో పొత్తికడుపు కింది భాగంలో నొప్పి వస్తుందా?",
@@ -74,6 +76,8 @@ class EndometriosisInputI18n {
       "Do you usually pass clotted blood during menstruation?": "నెలసరి సమయంలో మీకు సాధారణంగా రక్తపు గడ్డలు పడతాయా?",
       "Did you experience a small amount of vaginal bleeding (just a few drops of blood) during the first ten days after birth? (If you don't know, you can ask your mother)": "మీరు పుట్టిన తర్వాత మొదటి పది రోజుల్లో యోని నుండి కొద్దిగా రక్తస్రావం (కేవలం కొన్ని చుక్కల రక్తం) అయిందా? (మీకు తెలియకపోతే, మీ అమ్మను అడగవచ్చు)",
       "Do you have a history of surgery in the uterus/ovary/vagina due to following causes? (Tumor related, Menstrual irregularity related, Birth defect related) (H/O previous gynaecological surgery)": "కింది కారణాలలో ఏదైనా వల్ల మీకు గర్భాశయం/అండాశయం/యోనిలో శస్త్రచికిత్స జరిగిన చరిత్ర ఉందా? (కణితులకు సంబంధించినది, నెలసరి క్రమరాహిత్యానికి సంబంధించినది, పుట్టుకతో వచ్చిన లోపానికి సంబంధించినది) (గతంలో చేసిన స్త్రీ వ్యాధి శస్త్రచికిత్స చరిత్ర)",
+      "Very few symptoms of endometriosis present, visit a gynaecologist if symptoms worsen or more symptoms appear": "ఎండోమెట్రియోసిస్ లక్షణాలు చాలా తక్కువగా ఉన్నాయి, లక్షణాలు తీవ్రమైతే లేదా మరిన్ని లక్షణాలు కనిపిస్తే స్త్రీ వ్యాధి నిపుణులను సంప్రదించండి",
+      "Major symptoms of endometriosis present, visit a gynaecologist immediately": "ఎండోమెట్రియోసిస్ ప్రధాన లక్షణాలు ఉన్నాయి, వెంటనే స్త్రీ వ్యాధి నిపుణులను సంప్రదించండి",
     },
     "or_IN": {
       "Do you usually experience lower abdominal pain during menstruation?": "ଋତୁସ୍ରାବ ସମୟରେ ଆପଣଙ୍କୁ ସାଧାରଣତଃ ପେଟର ତଳ ଭାଗରେ ଯନ୍ତ୍ରଣା ହୁଏ କି?",
@@ -111,6 +115,8 @@ class EndometriosisInputI18n {
       "Do you usually pass clotted blood during menstruation?": "ଋତୁସ୍ରାବ ସମୟରେ ଆପଣଙ୍କର ସାଧାରଣତଃ ରକ୍ତର ଚକ୍ତା ବାହାରେ କି?",
       "Did you experience a small amount of vaginal bleeding (just a few drops of blood) during the first ten days after birth? (If you don't know, you can ask your mother)": "ଆପଣ ଜନ୍ମ ହେବାର ପ୍ରଥମ ଦଶ ଦିନ ମଧ୍ୟରେ ଯୋନିରୁ ସାମାନ୍ୟ ରକ୍ତସ୍ରାବ (କେବଳ କିଛି ବିନ୍ଦୁ ରକ୍ତ) ହୋଇଥିଲା କି? (ଯଦି ଆପଣ ଜାଣନ୍ତି ନାହିଁ, ତେବେ ମାଆଙ୍କୁ ପଚାରିପାରିବେ)",
       "Do you have a history of surgery in the uterus/ovary/vagina due to following causes? (Tumor related, Menstrual irregularity related, Birth defect related) (H/O previous gynaecological surgery)": "ନିମ୍ନଲିଖିତ କାରଣଗୁଡ଼ିକ ମଧ୍ୟରୁ କୌଣସି ଗୋଟିଏ ଯୋଗୁଁ ଆପଣଙ୍କର ଗର୍ଭାଶୟ/ଡିମ୍ବାଶୟ/ଯୋନିରେ ଅସ୍ତ୍ରୋପଚାର ହେବାର ଇତିହାସ ଅଛି କି? (ଟ୍ୟୁମର ସମ୍ବନ୍ଧୀୟ, ଋତୁସ୍ରାବ ଅନିୟମିତତା ସମ୍ବନ୍ଧୀୟ, ଜନ୍ମଗତ ତ୍ରୁଟି ସମ୍ବନ୍ଧୀୟ) (ପୂର୍ବ ସ୍ତ୍ରୀରୋଗ ଅସ୍ତ୍ରୋପଚାରର ଇତିହାସ)",
+      "Very few symptoms of endometriosis present, visit a gynaecologist if symptoms worsen or more symptoms appear": "ଏଣ୍ଡୋମେଟ୍ରିଓସିସ୍ ସମ୍ବନ୍ଧୀୟ ଅତି କମ୍ ଲକ୍ଷଣ ଦେଖାଯାଉଛି, ଲକ୍ଷଣ ବଢ଼ିଲେ କିମ୍ବା ଅଧିକ ଲକ୍ଷଣ ଦେଖାଦେଲେ ସ୍ତ୍ରୀରୋଗ ବିଶେଷଜ୍ଞଙ୍କୁ ଦେଖାନ୍ତୁ",
+      "Major symptoms of endometriosis present, visit a gynaecologist immediately": "ଏଣ୍ଡୋମେଟ୍ରିଓସିସ୍ ସମ୍ବନ୍ଧୀୟ ମୁଖ୍ୟ ଲକ୍ଷଣ ଦେଖାଯାଉଛି, ତୁରନ୍ତ ସ୍ତ୍ରୀରୋଗ ବିଶେଷଜ୍ଞଙ୍କୁ ଦେଖାନ୍ତୁ",
     },
     "hi_IN": {
       "Do you usually experience lower abdominal pain during menstruation?": "क्या आपको आमतौर पर मासिक धर्म के दौरान पेट के निचले हिस्से में दर्द होता है?",
@@ -148,6 +154,8 @@ class EndometriosisInputI18n {
       "Do you usually pass clotted blood during menstruation?": "क्या मासिक धर्म के दौरान आमतौर पर आपको खून के थक्के आते हैं?",
       "Did you experience a small amount of vaginal bleeding (just a few drops of blood) during the first ten days after birth? (If you don't know, you can ask your mother)": "क्या आपके जन्म के बाद पहले दस दिनों में योनि से थोड़ी मात्रा में रक्तस्राव (सिर्फ कुछ बूँदें) हुआ था? (यदि आपको पता नहीं है, तो आप अपनी माँ से पूछ सकती हैं)",
       "Do you have a history of surgery in the uterus/ovary/vagina due to following causes? (Tumor related, Menstrual irregularity related, Birth defect related) (H/O previous gynaecological surgery)": "क्या निम्नलिखित कारणों से कभी आपके गर्भाशय/अंडाशय/योनि की सर्जरी हुई है? (ट्यूमर संबंधी, मासिक धर्म की अनियमितता संबंधी, जन्मजात विकृति संबंधी) (पिछली स्त्री रोग सर्जरी का इतिहास)",
+      "Very few symptoms of endometriosis present, visit a gynaecologist if symptoms worsen or more symptoms appear": "एंडोमेट्रियोसिस के बहुत कम लक्षण मौजूद हैं, यदि लक्षण बढ़ें या और लक्षण दिखाई दें तो स्त्री रोग विशेषज्ञ से मिलें",
+      "Major symptoms of endometriosis present, visit a gynaecologist immediately": "एंडोमेट्रियोसिस के प्रमुख लक्षण मौजूद हैं, तुरंत स्त्री रोग विशेषज्ञ से मिलें",
     },
     "ta_IN": {
       "Do you usually experience lower abdominal pain during menstruation?": "மாதவிடாய் காலத்தில் உங்களுக்கு பொதுவாக அடிவயிற்றின் கீழ்ப்பகுதியில் வலி ஏற்படுகிறதா?",
@@ -185,6 +193,8 @@ class EndometriosisInputI18n {
       "Do you usually pass clotted blood during menstruation?": "மாதவிடாய் காலத்தில் உங்களுக்கு பொதுவாக இரத்தக் கட்டிகள் வெளியேறுகின்றனவா?",
       "Did you experience a small amount of vaginal bleeding (just a few drops of blood) during the first ten days after birth? (If you don't know, you can ask your mother)": "நீங்கள் பிறந்த பிறகு முதல் பத்து நாட்களில் பிறப்புறுப்பிலிருந்து சிறிதளவு இரத்தப்போக்கு (சில துளிகள் மட்டும்) ஏற்பட்டதா? (உங்களுக்குத் தெரியாவிட்டால், உங்கள் அம்மாவிடம் கேட்கலாம்)",
       "Do you have a history of surgery in the uterus/ovary/vagina due to following causes? (Tumor related, Menstrual irregularity related, Birth defect related) (H/O previous gynaecological surgery)": "பின்வரும் காரணங்களில் ஏதேனும் ஒன்றால் உங்களுக்கு கர்ப்பப்பை/சினைப்பை/பிறப்புறுப்பில் அறுவை சிகிச்சை செய்யப்பட்ட வரலாறு உள்ளதா? (கட்டி தொடர்பானது, மாதவிடாய் ஒழுங்கின்மை தொடர்பானது, பிறவிக் குறைபாடு தொடர்பானது) (முந்தைய மகளிர் மருத்துவ அறுவை சிகிச்சை வரலாறு)",
+      "Very few symptoms of endometriosis present, visit a gynaecologist if symptoms worsen or more symptoms appear": "எண்டோமெட்ரியோசிஸின் மிகக் குறைவான அறிகுறிகளே உள்ளன, அறிகுறிகள் மோசமடைந்தால் அல்லது கூடுதல் அறிகுறிகள் தோன்றினால் மகளிர் மருத்துவ நிபுணரைச் சந்தியுங்கள்",
+      "Major symptoms of endometriosis present, visit a gynaecologist immediately": "எண்டோமெட்ரியோசிஸின் முக்கிய அறிகுறிகள் உள்ளன, உடனடியாக மகளிர் மருத்துவ நிபுணரைச் சந்தியுங்கள்",
     },
     "en_US": {
       "Do you usually experience lower abdominal pain during menstruation?": "Do you usually experience lower abdominal pain during menstruation?",
@@ -222,6 +232,8 @@ class EndometriosisInputI18n {
       "Do you usually pass clotted blood during menstruation?": "Do you usually pass clotted blood during menstruation?",
       "Did you experience a small amount of vaginal bleeding (just a few drops of blood) during the first ten days after birth? (If you don't know, you can ask your mother)": "Did you experience a small amount of vaginal bleeding (just a few drops of blood) during the first ten days after birth? (If you don't know, you can ask your mother)",
       "Do you have a history of surgery in the uterus/ovary/vagina due to following causes? (Tumor related, Menstrual irregularity related, Birth defect related) (H/O previous gynaecological surgery)": "Do you have a history of surgery in the uterus/ovary/vagina due to following causes? (Tumor related, Menstrual irregularity related, Birth defect related) (H/O previous gynaecological surgery)",
+      "Very few symptoms of endometriosis present, visit a gynaecologist if symptoms worsen or more symptoms appear": "Very few symptoms of endometriosis present, visit a gynaecologist if symptoms worsen or more symptoms appear",
+      "Major symptoms of endometriosis present, visit a gynaecologist immediately": "Major symptoms of endometriosis present, visit a gynaecologist immediately",
     },
     "kn_IN": {
       "Do you usually experience lower abdominal pain during menstruation?": "ಮುಟ್ಟಿನ ಸಮಯದಲ್ಲಿ ನಿಮಗೆ ಸಾಮಾನ್ಯವಾಗಿ ಹೊಟ್ಟೆಯ ಕೆಳಭಾಗದಲ್ಲಿ ನೋವು ಇರುತ್ತದೆಯೇ?",
@@ -259,6 +271,8 @@ class EndometriosisInputI18n {
       "Do you usually pass clotted blood during menstruation?": "ಮುಟ್ಟಿನ ಸಮಯದಲ್ಲಿ ನಿಮಗೆ ಸಾಮಾನ್ಯವಾಗಿ ರಕ್ತದ ಹೆಪ್ಪುಗಟ್ಟಿದ ಗಂಟುಗಳು ಹೋಗುತ್ತವೆಯೇ?",
       "Did you experience a small amount of vaginal bleeding (just a few drops of blood) during the first ten days after birth? (If you don't know, you can ask your mother)": "ನೀವು ಹುಟ್ಟಿದ ನಂತರದ ಮೊದಲ ಹತ್ತು ದಿನಗಳಲ್ಲಿ ಯೋನಿಯಿಂದ ಸ್ವಲ್ಪ ರಕ್ತಸ್ರಾವ (ಕೇವಲ ಕೆಲವು ಹನಿ ರಕ್ತ) ಆಗಿತ್ತೇ? (ನಿಮಗೆ ತಿಳಿಯದಿದ್ದರೆ, ನಿಮ್ಮ ತಾಯಿಯನ್ನು ಕೇಳಬಹುದು)",
       "Do you have a history of surgery in the uterus/ovary/vagina due to following causes? (Tumor related, Menstrual irregularity related, Birth defect related) (H/O previous gynaecological surgery)": "ಕೆಳಗಿನ ಯಾವುದಾದರೂ ಕಾರಣದಿಂದ ನಿಮಗೆ ಗರ್ಭಾಶಯ/ಅಂಡಾಶಯ/ಯೋನಿಯಲ್ಲಿ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ ಆದ ಇತಿಹಾಸವಿದೆಯೇ? (ಗಡ್ಡೆ ಸಂಬಂಧಿತ, ಮುಟ್ಟಿನ ಅನಿಯಮಿತತೆ ಸಂಬಂಧಿತ, ಹುಟ್ಟಿನಿಂದ ಬಂದ ನ್ಯೂನತೆ ಸಂಬಂಧಿತ) (ಹಿಂದಿನ ಸ್ತ್ರೀರೋಗ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆಯ ಇತಿಹಾಸ)",
+      "Very few symptoms of endometriosis present, visit a gynaecologist if symptoms worsen or more symptoms appear": "ಎಂಡೋಮೆಟ್ರಿಯೋಸಿಸ್‌ನ ಬಹಳ ಕಡಿಮೆ ಲಕ್ಷಣಗಳಿವೆ, ಲಕ್ಷಣಗಳು ಹೆಚ್ಚಾದರೆ ಅಥವಾ ಹೆಚ್ಚಿನ ಲಕ್ಷಣಗಳು ಕಾಣಿಸಿಕೊಂಡರೆ ಸ್ತ್ರೀರೋಗ ತಜ್ಞರನ್ನು ಭೇಟಿ ಮಾಡಿ",
+      "Major symptoms of endometriosis present, visit a gynaecologist immediately": "ಎಂಡೋಮೆಟ್ರಿಯೋಸಿಸ್‌ನ ಪ್ರಮುಖ ಲಕ್ಷಣಗಳಿವೆ, ತಕ್ಷಣ ಸ್ತ್ರೀರೋಗ ತಜ್ಞರನ್ನು ಭೇಟಿ ಮಾಡಿ",
     },
     "ur_PK": {
       "Do you usually experience lower abdominal pain during menstruation?": "کیا آپ کو عموماً ماہواری کے دوران پیٹ کے نچلے حصے میں درد ہوتا ہے؟",
@@ -296,6 +310,8 @@ class EndometriosisInputI18n {
       "Do you usually pass clotted blood during menstruation?": "کیا ماہواری کے دوران عموماً آپ کو خون کے لوتھڑے آتے ہیں؟",
       "Did you experience a small amount of vaginal bleeding (just a few drops of blood) during the first ten days after birth? (If you don't know, you can ask your mother)": "کیا آپ کی پیدائش کے بعد پہلے دس دنوں میں اندام نہانی سے تھوڑا سا خون (صرف چند قطرے) آیا تھا؟ (اگر آپ کو معلوم نہیں تو اپنی والدہ سے پوچھ سکتی ہیں)",
       "Do you have a history of surgery in the uterus/ovary/vagina due to following causes? (Tumor related, Menstrual irregularity related, Birth defect related) (H/O previous gynaecological surgery)": "کیا درج ذیل وجوہات کی بنا پر کبھی آپ کے رحم/بیضہ دانی/اندام نہانی کی سرجری ہوئی ہے؟ (رسولی سے متعلق، ماہواری کی بے قاعدگی سے متعلق، پیدائشی نقص سے متعلق) (پچھلی گائناکالوجی سرجری کی تاریخ)",
+      "Very few symptoms of endometriosis present, visit a gynaecologist if symptoms worsen or more symptoms appear": "اینڈومیٹریوسس کی بہت کم علامات موجود ہیں، اگر علامات بڑھ جائیں یا مزید علامات ظاہر ہوں تو گائناکالوجسٹ سے رجوع کریں",
+      "Major symptoms of endometriosis present, visit a gynaecologist immediately": "اینڈومیٹریوسس کی بڑی علامات موجود ہیں، فوراً گائناکالوجسٹ سے رجوع کریں",
     },
     "ar_SA": {
       "Do you usually experience lower abdominal pain during menstruation?": "هل تعانين عادةً من ألم في أسفل البطن أثناء الدورة الشهرية؟",
@@ -333,6 +349,8 @@ class EndometriosisInputI18n {
       "Do you usually pass clotted blood during menstruation?": "هل تخرج منكِ عادةً جلطات دموية أثناء الدورة الشهرية؟",
       "Did you experience a small amount of vaginal bleeding (just a few drops of blood) during the first ten days after birth? (If you don't know, you can ask your mother)": "هل حدث لديكِ نزيف مهبلي بسيط (بضع قطرات من الدم فقط) خلال الأيام العشرة الأولى بعد ولادتك؟ (إذا كنتِ لا تعرفين، يمكنك سؤال والدتك)",
       "Do you have a history of surgery in the uterus/ovary/vagina due to following causes? (Tumor related, Menstrual irregularity related, Birth defect related) (H/O previous gynaecological surgery)": "هل لديكِ تاريخ من إجراء عملية جراحية في الرحم/المبيض/المهبل بسبب أي من الأسباب التالية؟ (متعلقة بالأورام، أو باضطراب الدورة الشهرية، أو بعيوب خلقية) (تاريخ عمليات نسائية سابقة)",
+      "Very few symptoms of endometriosis present, visit a gynaecologist if symptoms worsen or more symptoms appear": "توجد أعراض قليلة جدًا للانتباذ البطاني الرحمي، قومي بزيارة طبيب أمراض النساء إذا ازدادت الأعراض سوءًا أو ظهرت أعراض أخرى",
+      "Major symptoms of endometriosis present, visit a gynaecologist immediately": "توجد أعراض رئيسية للانتباذ البطاني الرحمي، قومي بزيارة طبيب أمراض النساء فورًا",
     },
     "es_ES": {
       "Do you usually experience lower abdominal pain during menstruation?": "¿Suele sentir dolor en la parte baja del abdomen durante la menstruación?",
@@ -370,6 +388,8 @@ class EndometriosisInputI18n {
       "Do you usually pass clotted blood during menstruation?": "¿Suele expulsar coágulos de sangre durante la menstruación?",
       "Did you experience a small amount of vaginal bleeding (just a few drops of blood) during the first ten days after birth? (If you don't know, you can ask your mother)": "¿Tuvo un sangrado vaginal leve (solo unas gotas de sangre) durante los primeros diez días después de nacer? (Si no lo sabe, puede preguntarle a su madre)",
       "Do you have a history of surgery in the uterus/ovary/vagina due to following causes? (Tumor related, Menstrual irregularity related, Birth defect related) (H/O previous gynaecological surgery)": "¿Tiene antecedentes de cirugía en el útero/ovario/vagina por alguna de las siguientes causas? (Relacionada con tumores, con irregularidades menstruales o con defectos congénitos) (Antecedentes de cirugía ginecológica previa)",
+      "Very few symptoms of endometriosis present, visit a gynaecologist if symptoms worsen or more symptoms appear": "Hay muy pocos síntomas de endometriosis; visite a un ginecólogo si los síntomas empeoran o aparecen más síntomas",
+      "Major symptoms of endometriosis present, visit a gynaecologist immediately": "Hay síntomas importantes de endometriosis; visite a un ginecólogo de inmediato",
     },
     };
   }
