@@ -403,7 +403,7 @@ class MeasurementDTO {
     else if (measurementTypeCodeId == MeasurementType.HEALTHY_DAYS.value) {
       value = '${result?.value ?? ""}';
     } else if (measurementTypeCodeId == MeasurementType.ENDOMETRIOSIS.value) {
-      value = '';
+      value = value;
     }
     return value;
   }
