@@ -45,7 +45,7 @@ class _ItemMeasurementCard extends State<ItemMeasurementCard> {
                 children: [
                   Padding(
                     padding: const EdgeInsets.only(left: 5.0, top: 7),
-                    child: SvgPicture.asset(
+                    child: (widget.asset!=null && widget.asset!.endsWith("png"))? Image.asset(widget.asset!, width: 32) :SvgPicture.asset(
                         width: 40,
                         widget.asset ?? "assets/images/home/home_payment.svg",
                         semanticsLabel: widget.label ?? "label"),
