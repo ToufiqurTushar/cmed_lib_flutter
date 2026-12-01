@@ -576,6 +576,14 @@ class UserProfile {
     return data;
   }
 
+  String getDefaultProfilePhotoUrl() {
+    return gender == 1
+        ? 'assets/images/ic_male.svg'
+        : gender == 2
+        ? 'assets/images/ic_female.svg'
+        : 'assets/images/ic_transgender.svg';
+  }
+
   String getProfilePhotoUrl() {
     return photo ?? '';
     // return "${appEnvConfig.baseUrl}$photo";
@@ -633,6 +641,7 @@ class UserProfile {
   CustomerDTO toCustomer() {
     return CustomerDTO(
       username: username,
+      photo: photo,
       heightCentimeter: height,
       parentUsername: null,
       userId: userId,

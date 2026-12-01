@@ -23,6 +23,7 @@ class SignUpDTO {
   String? phone;
   String? role;
   String? username;
+  String? photo;
   String? uuid;
   int? weight;
   int? divisionId;
@@ -59,6 +60,7 @@ class SignUpDTO {
         this.phone,
         this.role,
         this.username,
+        this.photo,
         this.uuid,
         this.selfRegistered,
         this.address,
@@ -102,6 +104,7 @@ class SignUpDTO {
     phone = json['phone'];
     role = json['role'];
     username = json['username'];
+    photo = json['photo'];
     uuid = json['uuid'];
     weight = json['weight'];
     address = json['address'];
@@ -144,6 +147,7 @@ class SignUpDTO {
     data['phone'] = phone;
     data['role'] = role;
     data['username'] = username;
+    data['photo'] = photo;
     data['uuid'] = uuid;
     data['weight'] = weight;
     data['address'] = address;

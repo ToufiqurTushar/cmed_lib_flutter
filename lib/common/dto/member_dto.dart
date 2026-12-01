@@ -9,6 +9,7 @@ import 'package:cmed_lib_flutter/common/dto/customer_dto.dart';
 class MemberDTO {
   String? localId;
   String? username;
+  String? photo;
   int? parentUserId;
   String? parentUserPhone;
   String? parentUsername;
@@ -77,6 +78,7 @@ class MemberDTO {
 
   MemberDTO({
     this.username,
+    this.photo,
     this.localId,
     this.parentUserId,
     this.parentUserPhone,
@@ -149,6 +151,7 @@ class MemberDTO {
   factory MemberDTO.fromJson(Map<String, dynamic> json) {
     return MemberDTO(
       username: json['username'],
+      photo: json['photo'],
       localId: json['uuid'],
       parentUserId: json['parent_user_id'],
       parentUserPhone: json['parent_user_phone'],
@@ -220,6 +223,7 @@ class MemberDTO {
   Map<String, dynamic> toJson() {
     return {
       'username': username,
+      'photo': photo,
       'uuid': localId,
       'parent_user_id': parentUserId,
       'parent_user_phone': parentUserPhone,
@@ -287,6 +291,8 @@ class MemberDTO {
   CustomerDTO toCustomer() {
     return CustomerDTO(
       username: username,
+      photo: photo,
+      imageUrl: photo,
       userId: userId,
       firstName: firstNameEn,
       firstNameBn: firstNameBn,

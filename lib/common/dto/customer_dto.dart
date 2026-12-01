@@ -55,6 +55,7 @@ class CustomerDTO extends BaseEntity {
   String? userUuid;
   int? memberId;
   String? username;
+  String? photo;
   String? nidNumber;
   double? weight;
   int? pulse;
@@ -163,6 +164,7 @@ class CustomerDTO extends BaseEntity {
     this.userId,
     this.memberId,
     this.username,
+    this.photo,
     this.nidNumber,
     this.weight,
     this.pulse,
@@ -287,6 +289,7 @@ class CustomerDTO extends BaseEntity {
       userId: json['user_id'],
       memberId: json['member_id'],
       username: json['username'],
+      photo: json['photo'],
       nidNumber: json['nid_number'],
       weight: json['weight'],
       pulse: json['pulse'],
@@ -403,6 +406,7 @@ class CustomerDTO extends BaseEntity {
       'member_id': memberId,
       'parent_user_id': parentUserId,
       'username': username,
+      'photo': photo,
       'nid_number': nidNumber,
       'weight': weight,
       'pulse': pulse,
@@ -631,6 +635,8 @@ class CustomerDTO extends BaseEntity {
     RLog.error(itemType);
     return '';
   }
+
+  bool get hasPhoto => photo != null && photo!.trim().isNotEmpty;
 
   String genderSvgIcon() {
     return gender == 1
