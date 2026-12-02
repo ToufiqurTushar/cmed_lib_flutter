@@ -64,13 +64,13 @@ class BScanInputLogic extends BaseLogic {
   List<MasterDataDTO> yesNoList = YesNoEnum.getMasterDataList();
 
   List<MasterDataDTO> familyMemberRelationList = [
-    MasterDataDTO(labelEn: "Mother",labelBn: "মা", value: 1),
-    MasterDataDTO(labelEn: "Sister",labelBn: "বোন", value: 2),
-    MasterDataDTO(labelEn: "Daughter",labelBn: "মেয়ে", value: 3),
-    MasterDataDTO(labelEn: "Aunt (Maternal)",labelBn: "খালা", value: 4),
-    MasterDataDTO(labelEn: "Grandmother (Maternal)",labelBn: "নানী", value: 5),
-    MasterDataDTO(labelEn: "Aunt (Paternal)",labelBn: "ফুপু", value: 6),
-    MasterDataDTO(labelEn: "Grandmother (Paternal)",labelBn: "দাদী", value: 7),
+    MasterDataDTO(labelEn: "label_bscan_family_mother",labelBn: "মা", value: 1),
+    MasterDataDTO(labelEn: "label_bscan_family_sister",labelBn: "বোন", value: 2),
+    MasterDataDTO(labelEn: "label_bscan_family_daughter",labelBn: "মেয়ে", value: 3),
+    MasterDataDTO(labelEn: "label_bscan_family_aunt_maternal",labelBn: "খালা", value: 4),
+    MasterDataDTO(labelEn: "label_bscan_family_grandmother_maternal",labelBn: "নানী", value: 5),
+    MasterDataDTO(labelEn: "label_bscan_family_aunt_paternal",labelBn: "ফুপু", value: 6),
+    MasterDataDTO(labelEn: "label_bscan_family_grandmother_paternal",labelBn: "দাদী", value: 7),
   ];
 
   ////////////////
