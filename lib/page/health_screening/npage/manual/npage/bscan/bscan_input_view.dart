@@ -123,7 +123,7 @@ class BScanInputView extends RapidView<BScanInputLogic> {
                                           ),
 
                                           CMEDDropdownSelect(
-                                            List.generate(controller.age.value-7, (i) => MasterDataDTO(labelEn: "${i+8} years",labelBn: "${Utils.getDigitBanglaFromEnglish((i+8).toString())} বছর", value: i+8)),
+                                            List.generate(controller.age.value-7, (i) => MasterDataDTO(labelEn: "${Utils.getDigitBanglaFromEnglish((i+8).toString())} ${'label_years'.tr}",labelBn: "${Utils.getDigitBanglaFromEnglish((i+8).toString())} বছর", value: i+8)),
                                             label: 'label_bscan_menstrual_period_age'.tr,
                                             item: controller.selecteedMenstrualCycleYear.value,
                                             onItemSelected: (data) {
@@ -190,7 +190,7 @@ class BScanInputView extends RapidView<BScanInputLogic> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 CMEDDropdownSelect(
-                                                  List.generate(controller.age.value-7, (i) => MasterDataDTO(labelEn: "${i+8} years",labelBn: "${Utils.getDigitBanglaFromEnglish((i+8).toString())} বছর", value: i+8)),
+                                                  List.generate(controller.age.value-7, (i) => MasterDataDTO(labelEn: "${Utils.getDigitBanglaFromEnglish((i+8).toString())} ${'label_years'.tr}",labelBn: "${Utils.getDigitBanglaFromEnglish((i+8).toString())} বছর", value: i+8)),
                                                   label: 'label_bscan_prf_first_child_birth_age'.tr,
                                                   item: controller.selecteedFirstChildBornYear.value,
                                                   onItemSelected: (data) {
@@ -280,7 +280,7 @@ class BScanInputView extends RapidView<BScanInputLogic> {
                                                       child: CMEDCheckbox(
                                                         controller.frfMother,
                                                         isMarqueeTitle: true,
-                                                        label: (Utils.isLocaleBn()) ? controller.familyMemberRelationList[0].labelBn : controller.familyMemberRelationList[0].labelEn,
+                                                        label: controller.familyMemberRelationList[0].labelEn!.tr,
                                                         textColor: Theme.of(context).primaryColor,
                                                         textSize: 14,
                                                         onChecked: (checked) {
@@ -292,7 +292,7 @@ class BScanInputView extends RapidView<BScanInputLogic> {
                                                       child: CMEDCheckbox(
                                                         controller.frfSister,
                                                         isMarqueeTitle: true,
-                                                        label: (Utils.isLocaleBn()) ? controller.familyMemberRelationList[1].labelBn : controller.familyMemberRelationList[1].labelEn,
+                                                        label: controller.familyMemberRelationList[1].labelEn!.tr,
                                                         textColor: Theme.of(context).primaryColor,
                                                         textSize: 14,
                                                         onChecked: (checked) {
@@ -308,7 +308,7 @@ class BScanInputView extends RapidView<BScanInputLogic> {
                                                       child: CMEDCheckbox(
                                                         controller.frfDaughter,
                                                         isMarqueeTitle: true,
-                                                        label: (Utils.isLocaleBn()) ? controller.familyMemberRelationList[2].labelBn : controller.familyMemberRelationList[2].labelEn,
+                                                        label: controller.familyMemberRelationList[2].labelEn!.tr,
                                                         textColor: Theme.of(context).primaryColor,
                                                         textSize: 14,
                                                         onChecked: (checked) {
@@ -320,7 +320,7 @@ class BScanInputView extends RapidView<BScanInputLogic> {
                                                       child: CMEDCheckbox(
                                                         controller.frfMaternalAunt,
                                                         isMarqueeTitle: true,
-                                                        label: (Utils.isLocaleBn()) ? controller.familyMemberRelationList[3].labelBn : controller.familyMemberRelationList[3].labelEn,
+                                                        label: controller.familyMemberRelationList[3].labelEn!.tr,
                                                         textColor: Theme.of(context).primaryColor,
                                                         textSize: 14,
                                                         onChecked: (checked) {
@@ -336,7 +336,7 @@ class BScanInputView extends RapidView<BScanInputLogic> {
                                                       child: CMEDCheckbox(
                                                         controller.frfMaternalGrandmother,
                                                         isMarqueeTitle: true,
-                                                        label: (Utils.isLocaleBn()) ? controller.familyMemberRelationList[4].labelBn : controller.familyMemberRelationList[4].labelEn,
+                                                        label: controller.familyMemberRelationList[4].labelEn!.tr,
                                                         textColor: Theme.of(context).primaryColor,
                                                         textSize: 14,
                                                         onChecked: (checked) {
@@ -348,7 +348,7 @@ class BScanInputView extends RapidView<BScanInputLogic> {
                                                       child: CMEDCheckbox(
                                                         controller.frfPaternalAunt,
                                                         isMarqueeTitle: true,
-                                                        label: (Utils.isLocaleBn()) ? controller.familyMemberRelationList[5].labelBn : controller.familyMemberRelationList[5].labelEn,
+                                                        label: controller.familyMemberRelationList[5].labelEn!.tr,
                                                         textColor: Theme.of(context).primaryColor,
                                                         textSize: 14,
                                                         onChecked: (checked) {
@@ -364,7 +364,7 @@ class BScanInputView extends RapidView<BScanInputLogic> {
                                                       child: CMEDCheckbox(
                                                         controller.frfPaternalGrandmother,
                                                         isMarqueeTitle: true,
-                                                        label: (Utils.isLocaleBn()) ? controller.familyMemberRelationList[6].labelBn : controller.familyMemberRelationList[6].labelEn,
+                                                        label: controller.familyMemberRelationList[6].labelEn!.tr,
                                                         textColor: Theme.of(context).primaryColor,
                                                         textSize: 14,
                                                         onChecked: (checked) {
@@ -768,7 +768,17 @@ class BScanInputView extends RapidView<BScanInputLogic> {
         "label_low_risk": "Low Risk",
         "label_moderate_risk": "Moderate Risk",
         "label_high_risk": "High Risk",
-        "label_very_high_risk": "Very High Risk"
+        "label_very_high_risk": "Very High Risk",
+        "label_bscan_family_mother": "Mother",
+        "label_bscan_family_sister": "Sister",
+        "label_bscan_family_daughter": "Daughter",
+        "label_bscan_family_aunt_maternal": "Aunt (Maternal)",
+        "label_bscan_family_grandmother_maternal": "Grandmother (Maternal)",
+        "label_bscan_family_aunt_paternal": "Aunt (Paternal)",
+        "label_bscan_family_grandmother_paternal": "Grandmother (Paternal)",
+        "label_bscan_yes": "Yes",
+        "label_bscan_no": "No",
+        "label_years": "years",
       },
       "bn_BD": {
         "label_breast_cancer": "স্তন ক্যান্সার",
@@ -796,7 +806,17 @@ class BScanInputView extends RapidView<BScanInputLogic> {
         "label_low_risk": "কম ঝুঁকি",
         "label_moderate_risk": "মাঝারি ঝুঁকি",
         "label_high_risk": "উচ্চ ঝুঁকি",
-        "label_very_high_risk": "অত্যন্ত উচ্চ ঝুঁকি"
+        "label_very_high_risk": "অত্যন্ত উচ্চ ঝুঁকি",
+        "label_bscan_family_mother": "মা",
+        "label_bscan_family_sister": "বোন",
+        "label_bscan_family_daughter": "মেয়ে",
+        "label_bscan_family_aunt_maternal": "খালা",
+        "label_bscan_family_grandmother_maternal": "নানী",
+        "label_bscan_family_aunt_paternal": "ফুপু",
+        "label_bscan_family_grandmother_paternal": "দাদী",
+        "label_bscan_yes": "হ্যাঁ",
+        "label_bscan_no": "না",
+        "label_years": "বছর",
       },
       "kn_IN": {
         "label_breast_cancer": "ಸ್ತನ ಕ್ಯಾನ್ಸರ್",
@@ -824,7 +844,17 @@ class BScanInputView extends RapidView<BScanInputLogic> {
         "label_low_risk": "ಕಡಿಮೆ ಅಪಾಯ",
         "label_moderate_risk": "ಮಧ್ಯಮ ಅಪಾಯ",
         "label_high_risk": "ಹೆಚ್ಚಿನ ಅಪಾಯ",
-        "label_very_high_risk": "ತುಂಬಾ ಹೆಚ್ಚಿನ ಅಪಾಯ"
+        "label_very_high_risk": "ತುಂಬಾ ಹೆಚ್ಚಿನ ಅಪಾಯ",
+        "label_bscan_family_mother": "ತಾಯಿ",
+        "label_bscan_family_sister": "ಸಹೋದರಿ",
+        "label_bscan_family_daughter": "ಮಗಳು",
+        "label_bscan_family_aunt_maternal": "ಚಿಕ್ಕಮ್ಮ (ತಾಯಿಯ ಕಡೆ)",
+        "label_bscan_family_grandmother_maternal": "ಅಜ್ಜಿ (ತಾಯಿಯ ಕಡೆ)",
+        "label_bscan_family_aunt_paternal": "ಅತ್ತೆ (ತಂದೆಯ ಕಡೆ)",
+        "label_bscan_family_grandmother_paternal": "ಅಜ್ಜಿ (ತಂದೆಯ ಕಡೆ)",
+        "label_bscan_yes": "ಹೌದು",
+        "label_bscan_no": "ಇಲ್ಲ",
+        "label_years": "ವರ್ಷಗಳು",
       },
       "hi_IN": {
         "label_breast_cancer": "स्तन कैंसर",
@@ -852,7 +882,17 @@ class BScanInputView extends RapidView<BScanInputLogic> {
         "label_low_risk": "कम जोखिम",
         "label_moderate_risk": "मध्यम जोखिम",
         "label_high_risk": "उच्च जोखिम",
-        "label_very_high_risk": "बहुत उच्च जोखिम"
+        "label_very_high_risk": "बहुत उच्च जोखिम",
+        "label_bscan_family_mother": "माँ",
+        "label_bscan_family_sister": "बहन",
+        "label_bscan_family_daughter": "बेटी",
+        "label_bscan_family_aunt_maternal": "मौसी",
+        "label_bscan_family_grandmother_maternal": "नानी",
+        "label_bscan_family_aunt_paternal": "बुआ",
+        "label_bscan_family_grandmother_paternal": "दादी",
+        "label_bscan_yes": "हाँ",
+        "label_bscan_no": "नहीं",
+        "label_years": "वर्ष",
       },
       "ta_IN": {
         "label_breast_cancer": "மார்பகப் புற்றுநோய்",
@@ -880,7 +920,17 @@ class BScanInputView extends RapidView<BScanInputLogic> {
         "label_low_risk": "குறைந்த ஆபத்து",
         "label_moderate_risk": "மிதமான ஆபத்து",
         "label_high_risk": "அதிக ஆபத்து",
-        "label_very_high_risk": "மிக அதிக ஆபத்து"
+        "label_very_high_risk": "மிக அதிக ஆபத்து",
+        "label_bscan_family_mother": "தாய்",
+        "label_bscan_family_sister": "சகோதரி",
+        "label_bscan_family_daughter": "மகள்",
+        "label_bscan_family_aunt_maternal": "சித்தி (தாய் வழி)",
+        "label_bscan_family_grandmother_maternal": "பாட்டி (தாய் வழி)",
+        "label_bscan_family_aunt_paternal": "அத்தை (தந்தை வழி)",
+        "label_bscan_family_grandmother_paternal": "பாட்டி (தந்தை வழி)",
+        "label_bscan_yes": "ஆம்",
+        "label_bscan_no": "இல்லை",
+        "label_years": "ஆண்டுகள்",
       },
       "te_IN": {
         "label_breast_cancer": "రొమ్ము క్యాన్సర్",
@@ -908,7 +958,17 @@ class BScanInputView extends RapidView<BScanInputLogic> {
         "label_low_risk": "తక్కువ ప్రమాదం",
         "label_moderate_risk": "మధ్యస్థ ప్రమాదం",
         "label_high_risk": "అధిక ప్రమాదం",
-        "label_very_high_risk": "చాలా ఎక్కువ ప్రమాదం"
+        "label_very_high_risk": "చాలా ఎక్కువ ప్రమాదం",
+        "label_bscan_family_mother": "తల్లి",
+        "label_bscan_family_sister": "సోదరి",
+        "label_bscan_family_daughter": "కుమార్తె",
+        "label_bscan_family_aunt_maternal": "పిన్ని (అమ్మ వైపు)",
+        "label_bscan_family_grandmother_maternal": "అమ్మమ్మ",
+        "label_bscan_family_aunt_paternal": "మేనత్త (నాన్న వైపు)",
+        "label_bscan_family_grandmother_paternal": "నాన్నమ్మ",
+        "label_bscan_yes": "అవును",
+        "label_bscan_no": "కాదు",
+        "label_years": "సంవత్సరాలు",
       },
       "or_IN": {
         "label_breast_cancer": "ସ୍ତନ କର୍କଟ",
@@ -936,7 +996,17 @@ class BScanInputView extends RapidView<BScanInputLogic> {
         "label_low_risk": "କମ୍ ବିପଦ",
         "label_moderate_risk": "ମଧ୍ୟମ ବିପଦ",
         "label_high_risk": "ଅଧିକ ବିପଦ",
-        "label_very_high_risk": "ଅତ୍ୟଧିକ ବିପଦ"
+        "label_very_high_risk": "ଅତ୍ୟଧିକ ବିପଦ",
+        "label_bscan_family_mother": "ମା",
+        "label_bscan_family_sister": "ଭଉଣୀ",
+        "label_bscan_family_daughter": "ଝିଅ",
+        "label_bscan_family_aunt_maternal": "ମାଉସୀ (ମାତା ପକ୍ଷ)",
+        "label_bscan_family_grandmother_maternal": "ଆଈ (ମାତା ପକ୍ଷ)",
+        "label_bscan_family_aunt_paternal": "ପିଉସୀ (ପିତା ପକ୍ଷ)",
+        "label_bscan_family_grandmother_paternal": "ଜେଜେମା (ପିତା ପକ୍ଷ)",
+        "label_bscan_yes": "ହଁ",
+        "label_bscan_no": "ନା",
+        "label_years": "ବର୍ଷ",
       },
       "ur_PK": {
         "label_breast_cancer": "چھاتی کا سرطان",
@@ -965,6 +1035,16 @@ class BScanInputView extends RapidView<BScanInputLogic> {
         "label_moderate_risk": "اعتدال پسند خطرہ",
         "label_high_risk": "ہائی رسک",
         "label_very_high_risk": "بہت زیادہ خطرہ",
+        "label_bscan_family_mother": "ماں",
+        "label_bscan_family_sister": "بہن",
+        "label_bscan_family_daughter": "بیٹی",
+        "label_bscan_family_aunt_maternal": "خالہ",
+        "label_bscan_family_grandmother_maternal": "نانی",
+        "label_bscan_family_aunt_paternal": "پھوپھی",
+        "label_bscan_family_grandmother_paternal": "دادی",
+        "label_bscan_yes": "ہاں",
+        "label_bscan_no": "نہیں",
+        "label_years": "سال",
       },
       "ar_SA": {
         "label_breast_cancer": "سرطان الثدي",
@@ -993,6 +1073,16 @@ class BScanInputView extends RapidView<BScanInputLogic> {
         "label_moderate_risk": "خطر متوسط",
         "label_high_risk": "خطر مرتفع",
         "label_very_high_risk": "خطر مرتفع جداً",
+        "label_bscan_family_mother": "الأم",
+        "label_bscan_family_sister": "الأخت",
+        "label_bscan_family_daughter": "الابنة",
+        "label_bscan_family_aunt_maternal": "الخالة",
+        "label_bscan_family_grandmother_maternal": "الجدة (من الأم)",
+        "label_bscan_family_aunt_paternal": "العمة",
+        "label_bscan_family_grandmother_paternal": "الجدة (من الأب)",
+        "label_bscan_yes": "نعم",
+        "label_bscan_no": "لا",
+        "label_years": "سنة",
       },
       "es_ES": {
         "label_breast_cancer": "Cáncer de mama",
@@ -1021,6 +1111,16 @@ class BScanInputView extends RapidView<BScanInputLogic> {
         "label_moderate_risk": "Riesgo moderado",
         "label_high_risk": "Alto riesgo",
         "label_very_high_risk": "Riesgo muy alto",
+        "label_bscan_family_mother": "Madre",
+        "label_bscan_family_sister": "Hermana",
+        "label_bscan_family_daughter": "Hija",
+        "label_bscan_family_aunt_maternal": "Tía (materna)",
+        "label_bscan_family_grandmother_maternal": "Abuela (materna)",
+        "label_bscan_family_aunt_paternal": "Tía (paterna)",
+        "label_bscan_family_grandmother_paternal": "Abuela (paterna)",
+        "label_bscan_yes": "Sí",
+        "label_bscan_no": "No",
+        "label_years": "años",
       },
     };
   }

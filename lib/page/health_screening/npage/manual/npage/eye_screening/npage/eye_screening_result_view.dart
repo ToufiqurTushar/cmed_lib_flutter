@@ -118,7 +118,7 @@ class EyeScreeningResultView extends RapidView<EyeScreeningResultLogic> {
                                   color: Theme.of(context).primaryColor,
                                 ),
                                 const SizedBox(height: 8,),
-                                Visibility(visible:controller.isLoading.isTrue,child: const Text('loading')),
+                                Visibility(visible:controller.isLoading.isTrue,child: Text('Loading...'.tr)),
                                 Visibility(
                                   visible:controller.eyeScreeningTypeEnum == EyeScreeningTypeEnum.NEAR_VISION_BOTH_EYE || controller.eyeScreeningTypeEnum == EyeScreeningTypeEnum.CONTRAST_TEST,
                                   child: Row(
