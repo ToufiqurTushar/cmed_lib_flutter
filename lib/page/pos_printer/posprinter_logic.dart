@@ -82,7 +82,7 @@ class PosPrinterLogic extends BaseLogic {
     if(selectedDevice.value != null && selectedImageFilePath.value.isNotEmpty) {
       printImageToPrinter(selectedDevice.value!, selectedImageFilePath.value);
     } else {
-      ShowToast.error('Please select device and image');
+      ShowToast.error('Please select device and image'.tr);
     }
   }
 
@@ -115,7 +115,7 @@ class PosPrinterLogic extends BaseLogic {
         }
       }
     }
-    throw Exception("No writable characteristic found");
+    throw Exception("No writable characteristic found".tr);
   }
 
   Future<void> printImageToPrinter(BluetoothDevice device, String imageFilePath) async {
@@ -126,7 +126,7 @@ class PosPrinterLogic extends BaseLogic {
           await printImageToPrinter(device, selectedImageFilePath.value);
         }
       } else {
-        ShowToast.error("Invalid Image File");
+        ShowToast.error('Invalid Image File'.tr);
       }
       return ;
     }
@@ -137,11 +137,13 @@ class PosPrinterLogic extends BaseLogic {
       final bytes = await getBytesFromImageFile(imageFilePath);
       //final bytes = await getBytesFromTestPage(deviceName:selectedDevice.value?.name);
       await printBytes(bytes);
-      ShowToast.success("Printed successfully");
+      ShowToast.success('Printed successfully'.tr);
       hideLoader();
     } catch (e) {
       print(e);
-      ShowToast.error("Print failed: $e");
+      // Known messages (e.g. "Printer not connected") are translated; anything else is shown as is.
+      final String reason = e.toString().replaceFirst('Exception: ', '');
+      ShowToast.error('Print failed: @error'.trParams({'error': reason.tr}));
       hideLoader();
     }
   }
@@ -154,7 +156,7 @@ class PosPrinterLogic extends BaseLogic {
   Future<img.Image> loadImage(String path) async {
     final bytes = await File(path).readAsBytes();
     final image = img.decodeImage(bytes);
-    if (image == null) throw Exception("Invalid image file");
+    if (image == null) throw Exception("Invalid image file".tr);
     return image;
   }
 
@@ -291,7 +293,7 @@ class PosPrinterLogic extends BaseLogic {
   //Print ESC/POS bytes
   Future<void> printBytes(List<int> bytes) async {
     if (bluetoothWriteCharacteristic == null) {
-      throw Exception("Printer not connected");
+      throw Exception("Printer not connected".tr);
     }
 
     const chunkSize = 157;
@@ -314,7 +316,7 @@ class PosPrinterLogic extends BaseLogic {
     final generator = Generator(PaperSize.mm80, profile);
     List<int> bytes = [];
     bytes += generator.text(
-      'FLUTTER THERMAL PRINTER',
+      'FLUTTER THERMAL PRINTER'.tr,
       styles: const PosStyles(
         align: PosAlign.center,
         bold: true,
@@ -325,33 +327,33 @@ class PosPrinterLogic extends BaseLogic {
     bytes += generator.hr();
     bytes += generator.row([
       PosColumn(
-        text: 'Item',
+        text: 'Item'.tr,
         width: 6,
         styles: const PosStyles(bold: true),
       ),
       PosColumn(
-        text: 'Price',
+        text: 'Price'.tr,
         width: 6,
         styles: const PosStyles(align: PosAlign.right, bold: true),
       ),
     ]);
     bytes += generator.hr();
     bytes += generator.row([
-      PosColumn(text: 'Apple', width: 6),
+      PosColumn(text: 'Apple'.tr, width: 6),
       PosColumn(
           text: '\$1.00',
           width: 6,
           styles: const PosStyles(align: PosAlign.right)),
     ]);
     bytes += generator.row([
-      PosColumn(text: 'Banana', width: 6),
+      PosColumn(text: 'Banana'.tr, width: 6),
       PosColumn(
           text: '\$0.50',
           width: 6,
           styles: const PosStyles(align: PosAlign.right)),
     ]);
     bytes += generator.row([
-      PosColumn(text: 'Orange', width: 6),
+      PosColumn(text: 'Orange'.tr, width: 6),
       PosColumn(
           text: '\$0.75',
           width: 6,
@@ -360,7 +362,7 @@ class PosPrinterLogic extends BaseLogic {
     bytes += generator.hr();
     bytes += generator.row([
       PosColumn(
-        text: 'Total',
+        text: 'Total'.tr,
         width: 6,
         styles: const PosStyles(bold: true),
       ),
@@ -372,12 +374,12 @@ class PosPrinterLogic extends BaseLogic {
     ]);
     bytes += generator.feed(1);
     bytes += generator.text(
-      'Printer Type: ${deviceName ?? "Unknown"}',
+      'Printer Type: @name'.trParams({'name': (deviceName ?? 'Unknown').tr}),
       styles: const PosStyles(align: PosAlign.left),
     );
     bytes += generator.feed(1);
     bytes += generator.text(
-      'Thank you for your purchase!',
+      'Thank you for your purchase!'.tr,
       styles: const PosStyles(
         align: PosAlign.center,
       ),
