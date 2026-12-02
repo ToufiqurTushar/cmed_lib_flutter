@@ -3,6 +3,7 @@ import 'package:cmed_lib_flutter/common/app_uid_config.dart';
 import 'package:cmed_lib_flutter/page/health_screening/dto/measurement_dto.dart';
 import 'package:cmed_lib_flutter/page/health_screening/repository/screening_report_repository.dart';
 import 'package:cmed_lib_flutter/common/base/base_logic.dart';
+import 'package:cmed_lib_flutter/common/helper/utils.dart';
 import 'package:cmed_lib_flutter/page/health_screening/constant/measurementconstants.dart';
 import 'package:flutter_rapid/flutter_rapid.dart';
 
@@ -49,8 +50,18 @@ class TempInputLogic extends BaseLogic {
             temperatureUnit.value == TemperatureUnit.FAHRENHEIT.name
                 ? MeasurementConstant.MIN_TEMPERATURE_F
                 : MeasurementConstant.MIN_TEMPERATURE_C)) {
-      return '${'error_message_invalid_range'.tr} (${temperatureUnit.value == TemperatureUnit.FAHRENHEIT.name
-          ? MeasurementConstant.MIN_TEMPERATURE_F: MeasurementConstant.MIN_TEMPERATURE_C}-${temperatureUnit.value == TemperatureUnit.FAHRENHEIT.name ? MeasurementConstant.MAX_TEMPERATURE_F : MeasurementConstant.MAX_TEMPERATURE_C})';
+      final isFahrenheit = temperatureUnit.value == TemperatureUnit.FAHRENHEIT.name;
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': (isFahrenheit
+                ? MeasurementConstant.MIN_TEMPERATURE_F
+                : MeasurementConstant.MIN_TEMPERATURE_C)
+            .trDigits,
+        'max': (isFahrenheit
+                ? MeasurementConstant.MAX_TEMPERATURE_F
+                : MeasurementConstant.MAX_TEMPERATURE_C)
+            .trDigits,
+      });
     }
     return null;
   }

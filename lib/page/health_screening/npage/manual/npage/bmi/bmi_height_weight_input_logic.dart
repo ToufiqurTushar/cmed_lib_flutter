@@ -62,7 +62,11 @@ class BmiHeightWeightInputLogic extends BaseLogic {
         double.parse(value), MeasurementConstant.HEIGHT_FEET_MAX) ||
         GetUtils.isLowerThan(
             double.parse(value), MeasurementConstant.HEIGHT_FEET_MIN)) {
-      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.HEIGHT_FEET_MIN}-${MeasurementConstant.HEIGHT_FEET_MAX})';
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': MeasurementConstant.HEIGHT_FEET_MIN.trDigits,
+        'max': MeasurementConstant.HEIGHT_FEET_MAX.trDigits,
+      });
     }
     if(getHeightInCentimeter() < MeasurementConstant.BMI_HEIGHT_CENTIMETER_MIN || getHeightInCentimeter() > MeasurementConstant.HEIGHT_CENTIMETER_MAX) {
       return 'error_message_invalid_range'.tr;
@@ -78,7 +82,11 @@ class BmiHeightWeightInputLogic extends BaseLogic {
         double.parse(value), MeasurementConstant.HEIGHT_INCH_MAX) ||
         GetUtils.isLowerThan(
             double.parse(value), MeasurementConstant.HEIGHT_INCH_MIN)) {
-      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.HEIGHT_INCH_MIN}-${MeasurementConstant.HEIGHT_INCH_MAX})';
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': MeasurementConstant.HEIGHT_INCH_MIN.trDigits,
+        'max': MeasurementConstant.HEIGHT_INCH_MAX.trDigits,
+      });
     }
     if(getHeightInCentimeter() < MeasurementConstant.BMI_HEIGHT_CENTIMETER_MIN || getHeightInCentimeter() > MeasurementConstant.HEIGHT_CENTIMETER_MAX) {
       return 'error_message_invalid_range'.tr;
@@ -94,7 +102,11 @@ class BmiHeightWeightInputLogic extends BaseLogic {
         double.parse(value), MeasurementConstant.HEIGHT_CENTIMETER_MAX) ||
         GetUtils.isLowerThan(
             double.parse(value), MeasurementConstant.BMI_HEIGHT_CENTIMETER_MIN)) {
-      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.BMI_HEIGHT_CENTIMETER_MIN}-${MeasurementConstant.HEIGHT_CENTIMETER_MAX})';
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': MeasurementConstant.BMI_HEIGHT_CENTIMETER_MIN.trDigits,
+        'max': MeasurementConstant.HEIGHT_CENTIMETER_MAX.trDigits,
+      });
     }
 
     return null;
@@ -107,7 +119,11 @@ class BmiHeightWeightInputLogic extends BaseLogic {
     if (GetUtils.isGreaterThan(double.parse(value), getMaxWeight()) ||
         GetUtils.isLowerThan(
             double.parse(value), MeasurementConstant.WEIGHT_MIN)) {
-      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.WEIGHT_MIN}-${getMaxWeight()})';
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': MeasurementConstant.WEIGHT_MIN.trDigits,
+        'max': getMaxWeight().trDigits,
+      });
     }
     return null;
   }

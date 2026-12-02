@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:cmed_lib_flutter/common/base/base_logic.dart';
+import 'package:cmed_lib_flutter/common/helper/utils.dart';
 
 import '../../../../dto/screening_report_result_details_argument.dart';
 import '../../../../measurement_view_arg.dart';
@@ -40,26 +41,42 @@ class OxygenSaturationLogic extends BaseLogic {
 
   String? validateSPO2(String value) {
     if (!GetUtils.isNumericOnly(value)) {
-      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.MIN_SPO2}-${MeasurementConstant.MAX_SPO2})';
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': MeasurementConstant.MIN_SPO2.trDigits,
+        'max': MeasurementConstant.MAX_SPO2.trDigits,
+      });
     }
     if (GetUtils.isGreaterThan(
             double.parse(value), MeasurementConstant.MAX_SPO2) ||
         GetUtils.isLowerThan(
             double.parse(value), MeasurementConstant.MIN_SPO2)) {
-      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.MIN_SPO2}-${MeasurementConstant.MAX_SPO2})';
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': MeasurementConstant.MIN_SPO2.trDigits,
+        'max': MeasurementConstant.MAX_SPO2.trDigits,
+      });
     }
     return null;
   }
 
   String? validatePulse(String value) {
     if (!GetUtils.isNumericOnly(value)) {
-      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.MIN_PULSE}-${MeasurementConstant.MAX_PULSE})';
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': MeasurementConstant.MIN_PULSE.trDigits,
+        'max': MeasurementConstant.MAX_PULSE.trDigits,
+      });
     }
     if (GetUtils.isGreaterThan(
         double.parse(value), MeasurementConstant.MAX_PULSE) ||
         GetUtils.isLowerThan(
             double.parse(value), MeasurementConstant.MIN_PULSE)) {
-      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.MIN_PULSE}-${MeasurementConstant.MAX_PULSE})';
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': MeasurementConstant.MIN_PULSE.trDigits,
+        'max': MeasurementConstant.MAX_PULSE.trDigits,
+      });
     }
     return null;
   }

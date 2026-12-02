@@ -58,7 +58,11 @@ class BloodGlucoseInputLogic extends BaseLogic {
     }
     if (GetUtils.isGreaterThan(double.parse(value), getMaxGlucoseValue()) ||
         GetUtils.isLowerThan(double.parse(value), getMinGlucoseValue())) {
-      return '${'error_message_invalid_range'.tr} (${getMinGlucoseValue()}-${getMaxGlucoseValue()})';
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': getMinGlucoseValue().trDigits,
+        'max': getMaxGlucoseValue().trDigits,
+      });
     }
     return null;
   }

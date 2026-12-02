@@ -23,92 +23,19 @@ class Utils{
   }
 
   static String? getDateBanglaFromEnglish(String? date) {
-    if(!isLocaleBn()) return date??'';
-    date = date?.trAmount();
-    var englishToBanglaDigitsMap = HashMap<String, String>();
-    englishToBanglaDigitsMap["Jan"] = "জানু.";
-    englishToBanglaDigitsMap["Feb"] = "ফেব্রু.";
-    englishToBanglaDigitsMap["Mar"] = "মার্চ";
-    englishToBanglaDigitsMap["Apr"] = "এপ্রি.";
-    englishToBanglaDigitsMap["May"] = "মে";
-    englishToBanglaDigitsMap["Jun"] = "জুন";
-    englishToBanglaDigitsMap["Jul"] = "জুলা.";
-    englishToBanglaDigitsMap["Aug"] = "আগস্.";
-    englishToBanglaDigitsMap["Sep"] = "সেপ্টে.";
-    englishToBanglaDigitsMap["Oct"] = "অক্টো.";
-    englishToBanglaDigitsMap["Nov"] = "নভে.";
-    englishToBanglaDigitsMap["Dec"] = "ডিসে.";
-
-    englishToBanglaDigitsMap.forEach((engMonth, bnMonth){
-      date = date?.replaceAll(engMonth, bnMonth);
-    });
-
-    return date;
+    return date?.trMonthShort??date;
   }
-
+  //
   static String getDigitBanglaFromEnglish(String? number) {
-    if(!isLocaleBn()) return number??'';
-    var englishToBanglaDigitsMap = HashMap<String, String>();
-    englishToBanglaDigitsMap["0"] = "০";
-    englishToBanglaDigitsMap["1"] = "১";
-    englishToBanglaDigitsMap["2"] = "২";
-    englishToBanglaDigitsMap["3"] = "৩";
-    englishToBanglaDigitsMap["4"] = "৪";
-    englishToBanglaDigitsMap["5"] = "৫";
-    englishToBanglaDigitsMap["6"] = "৬";
-    englishToBanglaDigitsMap["7"] = "৭";
-    englishToBanglaDigitsMap["8"] = "৮";
-    englishToBanglaDigitsMap["9"] = "৯";
-
-    englishToBanglaDigitsMap.forEach((key, value){
-      number = number?.replaceAll(key, value);
-    });
-
-    return number??'';
+    return number?.trDigits??number??"";
   }
 
-  static const Map<String, String> _englishToBanglaUnits = {
-    'Measured': 'পরিমাপকৃত',
-    'A+': 'এ+',
-    'A-': 'এ-',
-    'B+': 'বি+',
-    'B-': 'বি-',
-    'AB+': 'এবি+',
-    'AB-': 'এবি-',
-    'O+': 'ও+',
-    'O-': 'ও-',
-    'Very Low': 'মাত্রাতিরিক্ত কম',
-    'Low': 'কম',
-    'Moderate': 'উচ্চ স্বাভাবিক',
-    'Very High': 'মাঝারি উচ্চ',
-    'High': 'মৃদু উচ্চ',
-    'Normal': 'স্বাভাবিক',
-    'Underweight': 'কম ওজন',
-    'Overweight': 'বেশি ওজন',
-    'Obese': 'স্থুলতা',
-    'Excellent': 'চমৎকার',
-    'Alert': 'সতর্কতা',
-    'Danger': 'বিপদ',
-  };
   static String convertToLocalizedResult(String text) {
-    if(!isLocaleBn()) return text;
-
-    String unit = text.contains(' ') ? text.substring(text.indexOf(' ') + 1) : text;
-    String? convertedText;
-    for (var entry in _englishToBanglaUnits.entries) {
-      if(unit.contains(entry.key)) {
-        convertedText = text.replaceAll(entry.key, entry.value);
-        break;
-      }
-    }
-    return convertedText??text;
+    return text.tr;
   }
 
   static String convertToLocalizedUnit(String text) {
-    if(isLocaleBn()) {
-      return _englishToBanglaUnits[text]??text;
-    }
-    return text;
+    return text.tr;
   }
 
 
@@ -345,6 +272,8 @@ extension LocalizedNumber on Object {
       'hi': ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'], // Hindi (hi_IN)
       'ta': ['௦', '௧', '௨', '௩', '௪', '௫', '௬', '௭', '௮', '௯'], // Tamil (ta_IN)
       'bn': ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'], // Bengali (bn_BD)
+      'ar': ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'], // Arabic (ar_SA)
+      'ur': ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'], // Urdu (ur_PK)
     };
 
     final targetDigits = digitMaps[langCode];
@@ -355,5 +284,73 @@ extension LocalizedNumber on Object {
       input = input.replaceAll(englishDigits[i], targetDigits[i]);
     }
     return input;
+  }
+
+  /// Translates English full/short month names (or 1-12 month numbers) to
+  /// the current locale's full month name.
+  String get trMonth => _translateMonth(short: false);
+
+  /// Translates English full/short month names (or 1-12 month numbers) to
+  /// the current locale's 3-letter / abbreviated month name.
+  String get trMonthShort => _translateMonth(short: true);
+
+  String _translateMonth({required bool short}) {
+    final langCode = Get.locale?.languageCode ?? 'en';
+    final input = toString();
+
+    const fullMonths = <String, List<String>>{
+      'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      'te': ['జనవరి', 'ఫిబ్రవరి', 'మార్చి', 'ఏప్రిల్', 'మే', 'జూన్', 'జులై', 'ఆగస్టు', 'సెప్టెంబర్', 'అక్టోబర్', 'నవంబర్', 'డిసెంబర్'],
+      'or': ['ଜାନୁଆରୀ', 'ଫେବୃଆରୀ', 'ମାର୍ଚ୍ଚ', 'ଏପ୍ରିଲ୍', 'ମେ', 'ଜୁନ୍', 'ଜୁଲାଇ', 'ଅଗଷ୍ଟ', 'ସେପ୍ଟେମ୍ବର', 'ଅକ୍ଟୋବର', 'ନଭେମ୍ବର', 'ଡିସେମ୍ବର'],
+      'hi': ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'],
+      'ta': ['ஜனவரி', 'பிப்ரவரி', 'மார்ச்', 'ஏப்ரல்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆகஸ்ட்', 'செப்டம்பர்', 'அக்டோபர்', 'நவம்பர்', 'டிசம்பர்'],
+      'bn': ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'],
+      'ar': ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+      'ur': ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'],
+      'kn': ['ಜನವರಿ', 'ಫೆಬ್ರವರಿ', 'ಮಾರ್ಚ್', 'ಏಪ್ರಿಲ್', 'ಮೇ', 'ಜೂನ್', 'ಜುಲೈ', 'ಆಗಸ್ಟ್', 'ಸೆಪ್ಟೆಂಬರ್', 'ಅಕ್ಟೋಬರ್', 'ನವೆಂಬರ್', 'ಡಿಸೆಂಬರ್'],
+    };
+
+    const shortMonths = <String, List<String>>{
+      'en': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      'te': ['జన.', 'ఫిబ్ర.', 'మార్చి', 'ఏప్రి.', 'మే', 'జూన్', 'జులై', 'ఆగ.', 'సెప్టెం.', 'అక్టో.', 'నవం.', 'డిసెం.'],
+      'or': ['ଜାନୁ.', 'ଫେବୃ.', 'ମାର୍ଚ୍ଚ', 'ଏପ୍ରି.', 'ମେ', 'ଜୁନ୍', 'ଜୁଲ.', 'ଅଗ.', 'ସେପ୍ଟେ.', 'ଅକ୍ଟୋ.', 'ନଭେ.', 'ଡିସେ.'],
+      'hi': ['जन.', 'फ़र.', 'मार्च', 'अप्रै.', 'मई', 'जून', 'जुल.', 'अग.', 'सित.', 'अक्टू.', 'नव.', 'दिस.'],
+      'ta': ['ஜன.', 'பிப்.', 'மார்.', 'ஏப்.', 'மே', 'ஜூன்', 'ஜூலை', 'ஆக.', 'செப்.', 'அக்.', 'நவ.', 'டிச.'],
+      'bn': ['জানু.', 'ফেব্রু.', 'মার্চ', 'এপ্রি.', 'মে', 'জুন', 'জুলা.', 'আগস্.', 'সেপ্টে.', 'অক্টো.', 'নভে.', 'ডিসে.'],
+      'ar': ['ينا', 'فبر', 'مار', 'أبر', 'ماي', 'يون', 'يول', 'أغس', 'سبت', 'أكت', 'نوف', 'ديس'],
+      'ur': ['جنو', 'فرو', 'مار', 'اپر', 'مئی', 'جون', 'جول', 'اگس', 'ستم', 'اکت', 'نوم', 'دسم'],
+      'kn': ['ಜನ.', 'ಫೆಬ್ರ.', 'ಮಾರ್ಚ್', 'ಏಪ್ರಿ.', 'ಮೇ', 'ಜೂನ್', 'ಜುಲೈ', 'ಆಗ.', 'ಸೆಪ್ಟೆಂ.', 'ಅಕ್ಟೋ.', 'ನವೆಂ.', 'ಡಿಸೆಂ.'],
+    };
+
+    final targetList = (short ? shortMonths[langCode] : fullMonths[langCode]) ??
+        (short ? shortMonths['en']! : fullMonths['en']!);
+
+    final numericMonth = int.tryParse(input.trim());
+    if (numericMonth != null && numericMonth >= 1 && numericMonth <= 12) {
+      return targetList[numericMonth - 1];
+    }
+
+    const enFull = [
+      'january', 'february', 'march', 'april', 'may', 'june',
+      'july', 'august', 'september', 'october', 'november', 'december',
+    ];
+    const enShort = [
+      'jan', 'feb', 'mar', 'apr', 'may', 'jun',
+      'jul', 'aug', 'sep', 'oct', 'nov', 'dec',
+    ];
+
+    final monthPattern = RegExp(
+      r'\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec)\b',
+      caseSensitive: false,
+    );
+
+    return input.replaceAllMapped(monthPattern, (match) {
+      final token = match.group(0)!.toLowerCase();
+      int index = enFull.indexOf(token);
+      if (index == -1) {
+        index = enShort.indexOf(token);
+      }
+      return index != -1 ? targetList[index] : match.group(0)!;
+    });
   }
 }

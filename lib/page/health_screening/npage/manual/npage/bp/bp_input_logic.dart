@@ -4,6 +4,7 @@ import 'package:cmed_lib_flutter/page/health_screening/dto/measurement_dto.dart'
 import 'package:cmed_lib_flutter/page/health_screening/repository/screening_report_repository.dart';
 import 'package:cmed_lib_flutter/page/health_screening/constant/measurementconstants.dart';
 import 'package:cmed_lib_flutter/common/base/base_logic.dart';
+import 'package:cmed_lib_flutter/common/helper/utils.dart';
 import 'package:flutter_rapid/flutter_rapid.dart';
 import 'package:cmed_lib_flutter/page/health_screening/measurement_view_arg.dart';
 import '../../../../../../common/helper/toast_utils.dart';
@@ -42,13 +43,21 @@ class BpInputLogic extends BaseLogic {
 
   String? validateSystolic(String value) {
     if (!value.isNum){
-      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.MIN_SYSTOLIC}-${MeasurementConstant.MAX_SYSTOLIC})';
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': MeasurementConstant.MIN_SYSTOLIC.trDigits,
+        'max': MeasurementConstant.MAX_SYSTOLIC.trDigits,
+      });
     }
     if (GetUtils.isGreaterThan(
             double.parse(value), MeasurementConstant.MAX_SYSTOLIC) ||
         GetUtils.isLowerThan(
             double.parse(value), MeasurementConstant.MIN_SYSTOLIC)) {
-      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.MIN_SYSTOLIC}-${MeasurementConstant.MAX_SYSTOLIC})';
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': MeasurementConstant.MIN_SYSTOLIC.trDigits,
+        'max': MeasurementConstant.MAX_SYSTOLIC.trDigits,
+      });
     }
     if (diastolicController.value.text.isBlank == false && GetUtils.isNum(diastolicController.value.text) &&
         (GetUtils.isEqual(double.parse(value),
@@ -62,13 +71,21 @@ class BpInputLogic extends BaseLogic {
 
   String? validateDiastolic(String value) {
     if (!value.isNum){
-      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.MIN_DIASTOLIC}-${MeasurementConstant.MAX_DIASTOLIC})';
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': MeasurementConstant.MIN_DIASTOLIC.trDigits,
+        'max': MeasurementConstant.MAX_DIASTOLIC.trDigits,
+      });
     }
     if (GetUtils.isGreaterThan(
             double.parse(value), MeasurementConstant.MAX_DIASTOLIC) ||
         GetUtils.isLowerThan(
             double.parse(value), MeasurementConstant.MIN_DIASTOLIC)) {
-      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.MIN_DIASTOLIC}-${MeasurementConstant.MAX_DIASTOLIC})';
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': MeasurementConstant.MIN_DIASTOLIC.trDigits,
+        'max': MeasurementConstant.MAX_DIASTOLIC.trDigits,
+      });
     }
     if (systolicController.value.text.isBlank == false && GetUtils.isNum(systolicController.value.text) &&
         (GetUtils.isEqual(double.parse(value),
@@ -89,7 +106,11 @@ class BpInputLogic extends BaseLogic {
             double.parse(value), MeasurementConstant.MAX_PULSE) ||
         GetUtils.isLowerThan(
             double.parse(value), MeasurementConstant.MIN_PULSE)) {
-      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.MIN_PULSE}-${MeasurementConstant.MAX_PULSE})';
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': MeasurementConstant.MIN_PULSE.trDigits,
+        'max': MeasurementConstant.MAX_PULSE.trDigits,
+      });
     }
     return null;
   }

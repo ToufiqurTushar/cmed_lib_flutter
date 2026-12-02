@@ -120,21 +120,33 @@ class BScanInputLogic extends BaseLogic {
       return null;
     }
     if (!GetUtils.isNum(value) || GetUtils.isLowerThan(double.parse(value), MeasurementConstant.BSCAN_HEIGHT_CM_MIN) || GetUtils.isGreaterThan(double.parse(value), MeasurementConstant.BSCAN_HEIGHT_CM_MAX)) {
-      return "${'error_message_invalid_range'.tr} (${MeasurementConstant.BSCAN_HEIGHT_CM_MIN}-${MeasurementConstant.BSCAN_HEIGHT_CM_MAX})";
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': MeasurementConstant.BSCAN_HEIGHT_CM_MIN.trDigits,
+        'max': MeasurementConstant.BSCAN_HEIGHT_CM_MAX.trDigits,
+      });
     }
     return null;
   }
 
   validateHeightInFeet(String value) {
     if (!GetUtils.isNum(value) || GetUtils.isLowerThan(double.parse(value), MeasurementConstant.BSCAN_HEIGHT_FEET_MIN) || GetUtils.isGreaterThan(double.parse(value), MeasurementConstant.BSCAN_HEIGHT_FEET_MAX)) {
-      return "${'error_message_invalid_range'.tr} (${MeasurementConstant.BSCAN_HEIGHT_FEET_MIN}-${MeasurementConstant.BSCAN_HEIGHT_FEET_MAX})";
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': MeasurementConstant.BSCAN_HEIGHT_FEET_MIN.trDigits,
+        'max': MeasurementConstant.BSCAN_HEIGHT_FEET_MAX.trDigits,
+      });
     }
     return null;
   }
 
   validateWeightInKg(String value) {
     if (!GetUtils.isNum(value) || GetUtils.isLowerThan(double.parse(value), MeasurementConstant.BSCAN_WEIGHT_KG_MIN) || GetUtils.isGreaterThan(double.parse(value), MeasurementConstant.BSCAN_WEIGHT_KG_MAX)) {
-      return "${'error_message_invalid_range'.tr} (${MeasurementConstant.BSCAN_WEIGHT_KG_MIN}-${MeasurementConstant.BSCAN_WEIGHT_KG_MAX})";
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': MeasurementConstant.BSCAN_WEIGHT_KG_MIN.trDigits,
+        'max': MeasurementConstant.BSCAN_WEIGHT_KG_MAX.trDigits,
+      });
     }
     return null;
   }

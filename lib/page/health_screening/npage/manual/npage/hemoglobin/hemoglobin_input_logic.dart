@@ -43,7 +43,11 @@ class HemoglobinInputLogic extends BaseLogic {
         double.parse(value), MeasurementConstant.MAX_HEMOGLOBIN) ||
         GetUtils.isLowerThan(
             double.parse(value), MeasurementConstant.MIN_HEMOGLOBIN)) {
-      return "${'error_message_invalid_range'.tr} (${MeasurementConstant.MIN_HEMOGLOBIN}-${MeasurementConstant.MAX_HEMOGLOBIN})";
+      return '@error (\u2066@min-@max\u2069)'.trParams({
+        'error': 'error_message_invalid_range'.tr,
+        'min': MeasurementConstant.MIN_HEMOGLOBIN.trDigits,
+        'max': MeasurementConstant.MAX_HEMOGLOBIN.trDigits,
+      });
     }
 
     return null;
