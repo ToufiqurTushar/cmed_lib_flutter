@@ -235,7 +235,7 @@ class EyeScreeningResultLogic extends BaseLogic {
   // }
 
   String getTitle() {
-    return '${eyeScreeningTypeEnum?.titleEn.tr??""} ${'Result'.tr}';
+    return 'label_eye_screening_result_title'.trParams({'title': eyeScreeningTypeEnum?.titleEn.tr ?? ''});
   }
 
   String getRemeasureTitle() {

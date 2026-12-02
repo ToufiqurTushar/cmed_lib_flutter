@@ -2,6 +2,8 @@ class EyeScreeningHomeI18N {
   static Map<String, Map<String, String>> getTranslations() {
     return {
       "en_US": {
+        "Loading...": "Loading...",
+        "label_eye_screening_result_title": "@title Result",
         "Distance Vision's Children Test": "Distance Vision's Children Test",
         "Distance Vision's Illiterate Test": "Distance Vision's Illiterate Test",
         "label_eye_screening": "Eye Screening",
@@ -61,6 +63,8 @@ class EyeScreeningHomeI18N {
         "Your Score is : @value & you have contrast sensitivity impairment.": "Your Score is : @value & you have contrast sensitivity impairment."
       },
       "bn_BD": {
+        "Loading...": "লোড হচ্ছে...",
+        "label_eye_screening_result_title": "@title ফলাফল",
         "Distance Vision's Children Test": "শিশুদের দৃষ্টি পরীক্ষা",
         "Distance Vision's Illiterate Test": "নিরক্ষর দৃষ্টি পরীক্ষা",
         "label_eye_screening": "চোখের স্ক্রিনিং",
@@ -120,6 +124,8 @@ class EyeScreeningHomeI18N {
         "Your Score is : @value & you have contrast sensitivity impairment.": "ನಿಮ್ಮ ಸ್ಕೋರ್: @value & ನಿಮಗೆ ಕಾಂಟ್ರಾಸ್ಟ್ ಸೆನ್ಸಿಟಿವಿಟಿ ದುರ್ಬಲತೆ ಇದೆ."
       },
       "kn_IN": {
+        "Loading...": "ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
+        "label_eye_screening_result_title": "@title ಫಲಿತಾಂಶ",
         "Distance Vision's Children Test": "ಮಕ್ಕಳ ದೂರ ದೃಷ್ಟಿ ಪರೀಕ್ಷೆ",
         "Distance Vision's Illiterate Test": "ಅಕ್ಷರಜ್ಞಾನವಿಲ್ಲದವರ ದೂರ ದೃಷ್ಟಿ ಪರೀಕ್ಷೆ",
         "label_eye_screening": "ಕಣ್ಣಿನ ತಪಾಸಣೆ",
@@ -179,6 +185,8 @@ class EyeScreeningHomeI18N {
         "Your Score is : @value & you have contrast sensitivity impairment.": "ನಿಮ್ಮ ಸ್ಕೋರ್: @value & ನಿಮಗೆ ಕಾಂಟ್ರಾಸ್ಟ್ ಸೆನ್ಸಿಟಿವಿಟಿ ದುರ್ಬಲತೆ ಇದೆ."
       },
       "te_IN": {
+        "Loading...": "లోడ్ అవుతోంది...",
+        "label_eye_screening_result_title": "@title ఫలితం",
         "Distance Vision's Children Test": "పిల్లల దూర దృష్టి పరీక్ష",
         "Distance Vision's Illiterate Test": "నిరక్షరాస్యుల దూర దృష్టి పరీక్ష",
         "label_eye_screening": "కంటి పరీక్ష",
@@ -238,6 +246,8 @@ class EyeScreeningHomeI18N {
         "Your Score is : @value & you have contrast sensitivity impairment.": "మీ స్కోరు : @value & మీకు కాంట్రాస్ట్ సెన్సిటివిటీ లోపం ఉంది."
       },
       "or_IN": {
+        "Loading...": "ଲୋଡ୍ ହେଉଛି...",
+        "label_eye_screening_result_title": "@title ଫଳାଫଳ",
         "Distance Vision's Children Test": "ପିଲାମାନଙ୍କ ଦୂର ଦୃଷ୍ଟି ପରୀକ୍ଷା",
         "Distance Vision's Illiterate Test": "ନିରକ୍ଷର ଦୂର ଦୃଷ୍ଟି ପରୀକ୍ଷା",
         "label_eye_screening": "ଚକ୍ଷୁ ପରୀକ୍ଷଣ",
@@ -297,6 +307,8 @@ class EyeScreeningHomeI18N {
         "Your Score is : @value & you have contrast sensitivity impairment.": "ଆପଣଙ୍କ ସ୍କୋର : @value & ଆପଣଙ୍କର କଣ୍ଟ୍ରାଷ୍ଟ ସେନ୍ସିଟିଭିଟୀ ଦୁର୍ବଳତା ଅଛି।"
       },
       "hi_IN": {
+        "Loading...": "लोड हो रहा है...",
+        "label_eye_screening_result_title": "@title परिणाम",
         "Distance Vision's Children Test": "बच्चों की दूर दृष्टि परीक्षण",
         "Distance Vision's Illiterate Test": "निरक्षर दूर दृष्टि परीक्षण",
         "label_eye_screening": "नेत्र जांच",
@@ -356,6 +368,8 @@ class EyeScreeningHomeI18N {
         "Your Score is : @value & you have contrast sensitivity impairment.": "आपका स्कोर : @value है और आपको कंट्रास्ट संवेदनशीलता दोष है।"
       },
       "ta_IN": {
+        "Loading...": "ஏற்றப்படுகிறது...",
+        "label_eye_screening_result_title": "@title முடிவு",
         "Distance Vision's Children Test": "குழந்தைகள் தூர பார்வை சோதனை",
         "Distance Vision's Illiterate Test": "படிப்பறிவற்றோர் தூர பார்வை சோதனை",
         "label_eye_screening": "கண் பரிசோதனை",
@@ -415,6 +429,8 @@ class EyeScreeningHomeI18N {
         "Your Score is : @value & you have contrast sensitivity impairment.": "உங்கள் மதிப்பெண் : @value & உங்களுக்கு கான்ட்ராஸ்ட் உணர்திறன் குறைபாடு உள்ளது."
       },
       "ur_PK": {
+        "Loading...": "لوڈ ہو رہا ہے...",
+        "label_eye_screening_result_title": "@title کا نتیجہ",
         "Distance Vision's Children Test": "ڈسٹنس ویژن کے بچوں کا ٹیسٹ",
         "Distance Vision's Illiterate Test": "فاصلاتی وژن کا ناخواندہ ٹیسٹ",
         "label_eye_screening": "آنکھوں کی اسکریننگ",
@@ -474,6 +490,8 @@ class EyeScreeningHomeI18N {
         "Your Score is : @value & you have contrast sensitivity impairment.": "آپ کا سکور یہ ہے: @value اور آپ میں متضاد حساسیت کی خرابی ہے۔",
       },
       "ar_SA": {
+        "Loading...": "جارٍ التحميل...",
+        "label_eye_screening_result_title": "نتيجة @title",
         "Distance Vision's Children Test": "اختبار رؤية المسافة للأطفال",
         "Distance Vision's Illiterate Test": "اختبار الأمية في الرؤية عن بعد",
         "label_eye_screening": "فحص النظر",
@@ -533,6 +551,8 @@ class EyeScreeningHomeI18N {
         "Your Score is : @value & you have contrast sensitivity impairment.": "نتيجتك هي: @value، ولديك ضعف في حساسية التباين.",
       },
       "es_ES": {
+        "Loading...": "Cargando...",
+        "label_eye_screening_result_title": "Resultado: @title",
         "Distance Vision's Children Test": "Prueba de visión de lejos para niños",
         "Distance Vision's Illiterate Test": "Prueba de analfabetismo para la visión de lejos",
         "label_eye_screening": "Examen de la vista",
