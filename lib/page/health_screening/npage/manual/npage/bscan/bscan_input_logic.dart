@@ -61,7 +61,10 @@ class BScanInputLogic extends BaseLogic {
   int? bsaLumpOrSwellingInArmpit;
 
 
-  List<MasterDataDTO> yesNoList = YesNoEnum.getMasterDataList();
+  List<MasterDataDTO> yesNoList = YesNoEnum.values.map((m) => MasterDataDTO(
+      value: m.value,
+      uuid: m.uuid,
+      labelEn: m == YesNoEnum.YES ? 'label_bscan_yes' : 'label_bscan_no')).toList();
 
   List<MasterDataDTO> familyMemberRelationList = [
     MasterDataDTO(labelEn: "label_bscan_family_mother",labelBn: "মা", value: 1),
