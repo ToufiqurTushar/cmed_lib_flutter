@@ -79,11 +79,7 @@ class BScanInputView extends RapidView<BScanInputLogic> {
                                           ),
                                           CMEDTextField('label_age'.tr, keyboardType: const TextInputType.numberWithOptions(decimal: false, signed: false), inputFormatters: [FilteringTextInputFormatter.digitsOnly], textEditingController: controller.ageEditTextController, autovalidateMode: AutovalidateMode.onUserInteraction, onValidator: (value) {
                                             if(!controller.isValidAgeRange(value)){
-                                              return '@error (\u2066@min-@max\u2069)'.trParams({
-                                                'error': 'error_message_invalid_range'.tr,
-                                                'min': MeasurementConstant.BSCAN_AGE_MIN.trDigits,
-                                                'max': MeasurementConstant.BSCAN_AGE_MAX.trDigits,
-                                              });
+                                              return '${'error_message_invalid_range'.tr} (${MeasurementConstant.BSCAN_AGE_MIN}${"-".tr}${MeasurementConstant.BSCAN_AGE_MAX})';
                                             }
                                             return null;
                                           }, onChanged: (value){

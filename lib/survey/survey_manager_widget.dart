@@ -75,7 +75,7 @@ class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
             Expanded(
               child: SingleChildScrollView(
                 child: Card(
-                  margin: const EdgeInsets.symmetric(horizontal: 10.0),
+                  margin: const EdgeInsets.symmetric(horizontal: 8.0),
                   elevation: 5,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(6.0),

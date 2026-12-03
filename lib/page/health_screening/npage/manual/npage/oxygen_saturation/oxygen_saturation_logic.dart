@@ -41,42 +41,26 @@ class OxygenSaturationLogic extends BaseLogic {
 
   String? validateSPO2(String value) {
     if (!GetUtils.isNumericOnly(value)) {
-      return '@error (\u2066@min-@max\u2069)'.trParams({
-        'error': 'error_message_invalid_range'.tr,
-        'min': MeasurementConstant.MIN_SPO2.trDigits,
-        'max': MeasurementConstant.MAX_SPO2.trDigits,
-      });
+      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.MIN_SPO2}${"-".tr}${MeasurementConstant.MAX_SPO2})';
     }
     if (GetUtils.isGreaterThan(
             double.parse(value), MeasurementConstant.MAX_SPO2) ||
         GetUtils.isLowerThan(
             double.parse(value), MeasurementConstant.MIN_SPO2)) {
-      return '@error (\u2066@min-@max\u2069)'.trParams({
-        'error': 'error_message_invalid_range'.tr,
-        'min': MeasurementConstant.MIN_SPO2.trDigits,
-        'max': MeasurementConstant.MAX_SPO2.trDigits,
-      });
+      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.MIN_SPO2}${"-".tr}${MeasurementConstant.MAX_SPO2})';
     }
     return null;
   }
 
   String? validatePulse(String value) {
     if (!GetUtils.isNumericOnly(value)) {
-      return '@error (\u2066@min-@max\u2069)'.trParams({
-        'error': 'error_message_invalid_range'.tr,
-        'min': MeasurementConstant.MIN_PULSE.trDigits,
-        'max': MeasurementConstant.MAX_PULSE.trDigits,
-      });
+      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.MIN_PULSE}${"-".tr}${MeasurementConstant.MAX_PULSE})';
     }
     if (GetUtils.isGreaterThan(
         double.parse(value), MeasurementConstant.MAX_PULSE) ||
         GetUtils.isLowerThan(
             double.parse(value), MeasurementConstant.MIN_PULSE)) {
-      return '@error (\u2066@min-@max\u2069)'.trParams({
-        'error': 'error_message_invalid_range'.tr,
-        'min': MeasurementConstant.MIN_PULSE.trDigits,
-        'max': MeasurementConstant.MAX_PULSE.trDigits,
-      });
+      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.MIN_PULSE}${"-".tr}${MeasurementConstant.MAX_PULSE})';
     }
     return null;
   }

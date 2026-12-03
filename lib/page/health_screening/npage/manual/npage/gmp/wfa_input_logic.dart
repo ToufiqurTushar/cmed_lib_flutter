@@ -67,20 +67,12 @@ class WfaInputLogic extends BaseLogic {
     if(customer.value.getAgeInMonth() <24) {
       if (GetUtils.isGreaterThan(double.parse(value), MeasurementConstant.HFA_HEIGHT_FT_MAX_UNDER_24_MONTH) ||
           GetUtils.isLowerThan(double.parse(value), MeasurementConstant.HFA_HEIGHT_FT_MIN_UNDER_24_MONTH)) {
-        return '@error (\u2066@min-@max\u2069)'.trParams({
-          'error': 'error_message_invalid_range'.tr,
-          'min': MeasurementConstant.HFA_HEIGHT_FT_MIN_UNDER_24_MONTH.trDigits,
-          'max': MeasurementConstant.HFA_HEIGHT_FT_MAX_UNDER_24_MONTH.trDigits,
-        });
+        return '${'error_message_invalid_range'.tr} (${MeasurementConstant.HFA_HEIGHT_FT_MIN_UNDER_24_MONTH}${"-".tr}${MeasurementConstant.HFA_HEIGHT_FT_MAX_UNDER_24_MONTH})';
       }
     } else {
       if (GetUtils.isGreaterThan(double.parse(value), MeasurementConstant.HFA_HEIGHT_FT_MAX_ABOVE_24_MONTH) ||
           GetUtils.isLowerThan(double.parse(value), MeasurementConstant.HFA_HEIGHT_FT_MIN_ABOVE_24_MONTH)) {
-        return '@error (\u2066@min-@max\u2069)'.trParams({
-          'error': 'error_message_invalid_range'.tr,
-          'min': MeasurementConstant.HFA_HEIGHT_FT_MIN_ABOVE_24_MONTH.trDigits,
-          'max': MeasurementConstant.HFA_HEIGHT_FT_MAX_ABOVE_24_MONTH.trDigits,
-        });
+        return '${'error_message_invalid_range'.tr} (${MeasurementConstant.HFA_HEIGHT_FT_MIN_ABOVE_24_MONTH}${"-".tr}${MeasurementConstant.HFA_HEIGHT_FT_MAX_ABOVE_24_MONTH})';
       }
     }
     return null;
@@ -91,33 +83,17 @@ class WfaInputLogic extends BaseLogic {
     //range validate
     if(customer.value.getAgeInMonth() <24) {
       if (GetUtils.isGreaterThan(double.parse(heightInCM), MeasurementConstant.HFA_HEIGHT_CM_MAX_UNDER_24_MONTH)) {
-        return '@error (\u2066@ftft. @inchinch\u2069)'.trParams({
-          'error': 'error_message_invalid_range'.tr,
-          'ft': MeasurementConstant.HFA_HEIGHT_FT_MAX_UNDER_24_MONTH.trDigits,
-          'inch': MeasurementConstant.HFA_HEIGHT_INCH_MAX_UNDER_24_MONTH.trDigits,
-        });
+        return '${'error_message_invalid_range'.tr} (${MeasurementConstant.HFA_HEIGHT_FT_MAX_UNDER_24_MONTH}ft. ${MeasurementConstant.HFA_HEIGHT_INCH_MAX_UNDER_24_MONTH}inch)';
       }
       if (GetUtils.isLowerThan(double.parse(heightInCM), MeasurementConstant.HFA_HEIGHT_CM_MIN_UNDER_24_MONTH)) {
-        return '@error (\u2066@ftft. @inchinch\u2069)'.trParams({
-          'error': 'error_message_invalid_range'.tr,
-          'ft': MeasurementConstant.HFA_HEIGHT_FT_MIN_UNDER_24_MONTH.trDigits,
-          'inch': MeasurementConstant.HFA_HEIGHT_INCH_MIN_UNDER_24_MONTH.trDigits,
-        });
+        return '${'error_message_invalid_range'.tr} (${MeasurementConstant.HFA_HEIGHT_FT_MIN_UNDER_24_MONTH}ft. ${MeasurementConstant.HFA_HEIGHT_INCH_MIN_UNDER_24_MONTH}inch)';
       }
     } else {
       if (GetUtils.isGreaterThan(double.parse(heightInCM), MeasurementConstant.HFA_HEIGHT_CM_MAX_ABOVE_24_MONTH)) {
-        return '@error (\u2066@ftft. @inchinch\u2069)'.trParams({
-          'error': 'error_message_invalid_range'.tr,
-          'ft': MeasurementConstant.HFA_HEIGHT_FT_MAX_ABOVE_24_MONTH.trDigits,
-          'inch': MeasurementConstant.HFA_HEIGHT_INCH_MAX_ABOVE_24_MONTH.trDigits,
-        });
+        return '${'error_message_invalid_range'.tr} (${MeasurementConstant.HFA_HEIGHT_FT_MAX_ABOVE_24_MONTH}ft. ${MeasurementConstant.HFA_HEIGHT_INCH_MAX_ABOVE_24_MONTH}inch)';
       }
       if (GetUtils.isLowerThan(double.parse(heightInCM), MeasurementConstant.HFA_HEIGHT_CM_MIN_ABOVE_24_MONTH)) {
-        return '@error (\u2066@ftft. @inchinch\u2069)'.trParams({
-          'error': 'error_message_invalid_range'.tr,
-          'ft': MeasurementConstant.HFA_HEIGHT_FT_MIN_ABOVE_24_MONTH.trDigits,
-          'inch': MeasurementConstant.HFA_HEIGHT_INCH_MIN_ABOVE_24_MONTH.trDigits,
-        });
+        return '${'error_message_invalid_range'.tr} (${MeasurementConstant.HFA_HEIGHT_FT_MIN_ABOVE_24_MONTH}ft. ${MeasurementConstant.HFA_HEIGHT_INCH_MIN_ABOVE_24_MONTH}inch)';
       }
     }
     if(value.isEmpty) {
@@ -126,11 +102,7 @@ class WfaInputLogic extends BaseLogic {
     //inch validate 0-11
     if (GetUtils.isGreaterThan(double.parse(value), MeasurementConstant.HEIGHT_INCH_MAX) ||
         GetUtils.isLowerThan(double.parse(value), MeasurementConstant.HEIGHT_INCH_MIN)) {
-      return '@error (\u2066@min-@max\u2069)'.trParams({
-        'error': 'error_message_invalid_range'.tr,
-        'min': MeasurementConstant.HEIGHT_INCH_MIN.trDigits,
-        'max': MeasurementConstant.HEIGHT_INCH_MAX.trDigits,
-      });
+      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.HEIGHT_INCH_MIN}${"-".tr}${MeasurementConstant.HEIGHT_INCH_MAX})';
     }
 
     return null;
@@ -143,20 +115,12 @@ class WfaInputLogic extends BaseLogic {
     if(customer.value.getAgeInMonth() <24) {
       if (GetUtils.isGreaterThan(double.parse(value), MeasurementConstant.HFA_HEIGHT_CM_MAX_UNDER_24_MONTH) ||
           GetUtils.isLowerThan(double.parse(value), MeasurementConstant.HFA_HEIGHT_CM_MIN_UNDER_24_MONTH)) {
-        return '@error (\u2066@min-@max\u2069)'.trParams({
-          'error': 'error_message_invalid_range'.tr,
-          'min': MeasurementConstant.HFA_HEIGHT_CM_MIN_UNDER_24_MONTH.trDigits,
-          'max': MeasurementConstant.HFA_HEIGHT_CM_MAX_UNDER_24_MONTH.trDigits,
-        });
+        return '${'error_message_invalid_range'.tr} (${MeasurementConstant.HFA_HEIGHT_CM_MIN_UNDER_24_MONTH}${"-".tr}${MeasurementConstant.HFA_HEIGHT_CM_MAX_UNDER_24_MONTH})';
       }
     } else {
       if (GetUtils.isGreaterThan(double.parse(value), MeasurementConstant.HFA_HEIGHT_CM_MAX_ABOVE_24_MONTH) ||
           GetUtils.isLowerThan(double.parse(value), MeasurementConstant.HFA_HEIGHT_CM_MIN_ABOVE_24_MONTH)) {
-        return '@error (\u2066@min-@max\u2069)'.trParams({
-          'error': 'error_message_invalid_range'.tr,
-          'min': MeasurementConstant.HFA_HEIGHT_CM_MIN_ABOVE_24_MONTH.trDigits,
-          'max': MeasurementConstant.HFA_HEIGHT_CM_MAX_ABOVE_24_MONTH.trDigits,
-        });
+        return '${'error_message_invalid_range'.tr} (${MeasurementConstant.HFA_HEIGHT_CM_MIN_ABOVE_24_MONTH}${"-".tr}${MeasurementConstant.HFA_HEIGHT_CM_MAX_ABOVE_24_MONTH})';
       }
     }
 
@@ -170,11 +134,7 @@ class WfaInputLogic extends BaseLogic {
     if (GetUtils.isGreaterThan(double.parse(value), MeasurementConstant.WFA_WEIGHT_KG_MAX) ||
         GetUtils.isLowerThan(
             double.parse(value), MeasurementConstant.WFA_WEIGHT_KG_MIN)) {
-      return '@error (\u2066@min-@max\u2069)'.trParams({
-        'error': 'error_message_invalid_range'.tr,
-        'min': MeasurementConstant.WFA_WEIGHT_KG_MIN.trDigits,
-        'max': MeasurementConstant.WFA_WEIGHT_KG_MAX.trDigits,
-      });
+      return '${'error_message_invalid_range'.tr} (${MeasurementConstant.WFA_WEIGHT_KG_MIN}${"-".tr}${MeasurementConstant.WFA_WEIGHT_KG_MAX})';
     }
     return null;
   }

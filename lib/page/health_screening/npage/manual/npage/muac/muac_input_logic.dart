@@ -58,22 +58,14 @@ class MuacInputLogic extends BaseLogic {
           double.parse(value), MeasurementConstant.MAX_MUAC_INCH) ||
           GetUtils.isLowerThan(
               double.parse(value), MeasurementConstant.MIN_MUAC)) {
-        return '@error (\u2066@min-@max\u2069)'.trParams({
-          'error': 'error_message_invalid_range'.tr,
-          'min': MeasurementConstant.MIN_MUAC.trDigits,
-          'max': MeasurementConstant.MAX_MUAC_INCH.trDigits,
-        });
+        return '${'error_message_invalid_range'.tr} (${MeasurementConstant.MIN_MUAC}${"-".tr}${MeasurementConstant.MAX_MUAC_INCH})';
       }
     } else {
       if (GetUtils.isGreaterThan(
           double.parse(value), MeasurementConstant.MAX_MUAC_CM) ||
           GetUtils.isLowerThan(
               double.parse(value), MeasurementConstant.MIN_MUAC)) {
-        return '@error (\u2066@min-@max\u2069)'.trParams({
-          'error': 'error_message_invalid_range'.tr,
-          'min': MeasurementConstant.MIN_MUAC.trDigits,
-          'max': MeasurementConstant.MAX_MUAC_CM.trDigits,
-        });
+        return '${'error_message_invalid_range'.tr} (${MeasurementConstant.MIN_MUAC}${"-".tr}${MeasurementConstant.MAX_MUAC_CM})';
       }
     }
 

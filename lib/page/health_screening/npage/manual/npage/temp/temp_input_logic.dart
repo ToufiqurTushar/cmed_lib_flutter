@@ -51,17 +51,7 @@ class TempInputLogic extends BaseLogic {
                 ? MeasurementConstant.MIN_TEMPERATURE_F
                 : MeasurementConstant.MIN_TEMPERATURE_C)) {
       final isFahrenheit = temperatureUnit.value == TemperatureUnit.FAHRENHEIT.name;
-      return '@error (\u2066@min-@max\u2069)'.trParams({
-        'error': 'error_message_invalid_range'.tr,
-        'min': (isFahrenheit
-                ? MeasurementConstant.MIN_TEMPERATURE_F
-                : MeasurementConstant.MIN_TEMPERATURE_C)
-            .trDigits,
-        'max': (isFahrenheit
-                ? MeasurementConstant.MAX_TEMPERATURE_F
-                : MeasurementConstant.MAX_TEMPERATURE_C)
-            .trDigits,
-      });
+      return '${'error_message_invalid_range'.tr} (${isFahrenheit ? MeasurementConstant.MIN_TEMPERATURE_F : MeasurementConstant.MIN_TEMPERATURE_C}${"-".tr}${isFahrenheit ? MeasurementConstant.MAX_TEMPERATURE_F : MeasurementConstant.MAX_TEMPERATURE_C})';
     }
     return null;
   }

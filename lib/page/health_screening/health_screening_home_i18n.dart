@@ -440,6 +440,7 @@ class HealthScreeningHomeI18N {
         "Your reading is slightly high. Please consult with a doctor for further confirmation.": "آپ کی ریڈنگ تھوڑی زیادہ ہے۔ مزید تصدیق کے لیے براہ کرم ڈاکٹر سے مشورہ کریں۔",
         "no": "نہیں",
         "yes": "ہاں",
+        "-": "و",
       },
       "ar_SA": {
         'label_device_place_adv': 'ضع الجهاز على سطح أفقي مستوٍ',
@@ -495,6 +496,7 @@ class HealthScreeningHomeI18N {
         "Your reading is slightly high. Please consult with a doctor for further confirmation.": "قراءتك مرتفعة قليلًا. يرجى استشارة الطبيب لمزيد من التأكيد.",
         "no": "لا",
         "yes": "نعم",
+        "-": "و",
       },
       "es_ES": {
         'label_device_place_adv': 'Coloque el dispositivo sobre una superficie horizontal uniforme',
