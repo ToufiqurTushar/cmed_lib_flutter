@@ -121,6 +121,7 @@ class CustomerDTO extends BaseEntity {
   String? birthCertificateNumber;
   int? relationWithHouseHolder;
   RelationWithHouseholdHeadObj? relationWithHouseholdHeadObj;
+  int tabIndex = 0;
 
   CustomerDTO({
     this.pinCode,
@@ -226,6 +227,7 @@ class CustomerDTO extends BaseEntity {
     this.birthCertificateNumber,
     this.relationWithHouseHolder,
     this.relationWithHouseholdHeadObj,
+    this.tabIndex = 0,
 
   }) : dead = dead ?? (livingStatus != null ? (livingStatus == true || livingStatus?.toString().toUpperCase() == 'DEAD' || livingStatus?.toString().toUpperCase() == 'DEATH') : null);
 

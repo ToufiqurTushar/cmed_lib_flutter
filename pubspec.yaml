@@ -79,8 +79,8 @@ dependencies:
       ref: main
   cmed_bmi_devices_lib:
     git:
-      url: https://gitlab.com/cmed-bd/bmi-lib-flutter.git
-      #url: git@gitlab.com:cmed-bd/bmi-lib-flutter.git
+      url: https://github.com/ToufiqurTushar/bmi-lib-flutter.git
+      #url: git@github.com:ToufiqurTushar/bmi-lib-flutter.git
       ref: main
   cmed_blood_glucose_devices_lib:
     git:

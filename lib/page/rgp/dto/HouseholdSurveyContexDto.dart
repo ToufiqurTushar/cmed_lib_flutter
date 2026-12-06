@@ -1,10 +1,12 @@
 import 'dart:convert';
 import '../../../common/helper/digit_converter.dart';
 import '../../../common/helper/utils.dart';
+import 'health_card_dto.dart';
 
 class HouseholdSurveyContexDto {
   final int? householdId;
   final String? householdNumber;
+  final HealthCard? healthCard;
   final SurveyStatus? status;
   final SurveyGroup? surveyGroup;
   final Map<String, dynamic>? defaultInputs;
@@ -19,6 +21,7 @@ class HouseholdSurveyContexDto {
     this.defaultInputs,
     this.preselectedProfileMemberData,
     this.members,
+    this.healthCard,
   });
 
   factory HouseholdSurveyContexDto.fromJson(Map<String, dynamic> json) {
@@ -27,6 +30,7 @@ class HouseholdSurveyContexDto {
       householdNumber: json['household_number']?.toString(),
       status: json['status'] != null ? SurveyStatus.fromJson(json['status']) : null,
       surveyGroup: json['survey_group'] != null ? SurveyGroup.fromJson(json['survey_group']) : null,
+      healthCard: json['health_card'] != null ? HealthCard.fromJson(json['health_card']) : null,
       defaultInputs: json['default_inputs'] != null ? Map<String, dynamic>.from(json['default_inputs']) : null,
       preselectedProfileMemberData: json['preselected_profile_member_data'] != null
           ? PreselectedProfileMemberData.fromJson(json['preselected_profile_member_data'])
@@ -319,6 +323,7 @@ class HouseholdSurveyContexDto {
       'household_number': householdNumber,
       'status': status?.toJson(),
       'survey_group': surveyGroup?.toJson(),
+      'health_card': healthCard?.toJson(),
       'default_inputs': defaultInputs,
       'preselected_profile_member_data': preselectedProfileMemberData?.toJson(),
       'members': members?.map((e) => e.toJson()).toList(),

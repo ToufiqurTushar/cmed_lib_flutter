@@ -172,6 +172,8 @@ class Field {
   get multiSelect => inputType == 'multiSelect';
   get checkboxHouseholdMember => inputType == 'checkboxHouseholdMember';
   get checkboxSingle => inputType == 'checkboxSingle';
+  get checkbox => inputType == 'checkbox';
+  get hidden => inputType == 'hidden';
 
   bool visibleWhen(GlobalKey<FormBuilderState> formKey, Map<String, dynamic> answers) {
     final results = <bool>[];

@@ -207,6 +207,7 @@ class HouseholdSurveyLogic extends BaseLogic {
               RLog.error(e);
             }
           });
+
         }
         selectedSurvey.value = allSurveys.first;
         //add fake_key_count for view(health information)
@@ -219,7 +220,7 @@ class HouseholdSurveyLogic extends BaseLogic {
         // }
 
         // modify visibility condition
-        selectedSurvey.value!.fields!.removeWhere((Field field)=> field.visibilityConditions?.first.sourceField == "__rgp_extended_enabled__");
+        selectedSurvey.value!.fields!.removeWhere((Field field)=> field.visibilityConditions?.firstOrNull?.sourceField == "__rgp_extended_enabled__");
         // selectedSurvey.value!.fields!.add(
         //   Field(
         //     label: "Total Patient",
@@ -236,9 +237,11 @@ class HouseholdSurveyLogic extends BaseLogic {
             field.readOnly = true;
           }
 
+
           if(field.inputType == 'switchButton') {
             field.inputType = 'checkboxSingle';
           }
+
           if(householdSurveyCountKeys.contains(field.name)){
             field.visibilityConditions = null;
             field.min = 0;
@@ -252,6 +255,23 @@ class HouseholdSurveyLogic extends BaseLogic {
             field.ignore = true;
           }
 
+          //health card
+          bool healthCardExist = false;
+          if(field.name == 'hs_18_12_health_card'){
+            //field.inputType = 'switchButton';
+            if(field.defaultValue.toLowerCase() == 'yes'){
+              healthCardExist = true;
+            }
+          }
+          if(field.name == 'hs_18_13_health_card_issue_date'){
+            field.ignore = true;
+            field.description = "";
+            if(healthCardExist) {
+              field.defaultValue = DateTime.now().add(Duration(days: householdSurveyContexDto?.healthCard?.configuredDurationDays??0));
+            }
+          }
+
+          //select member fileds modification
           if(checkboxHouseholdMemberTypeFieldKey.contains(field.name)) {
             field.inputType = 'checkboxHouseholdMember';
             if (field.members == null || field.members!.isEmpty) {

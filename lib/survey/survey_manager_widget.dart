@@ -572,6 +572,27 @@ class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
         ],
       );
     }
+    else if(field.hidden) {
+      return Visibility(
+        visible: false,
+        child: Column(
+          children: [
+            EditText(
+                field: field,
+                context: context,
+                formKey: formKey,
+                padding: 12,
+                elevation: 2,
+                onChanged: (val){
+                  onSelectAnswer?.call(field.name!,val);
+                  onChanged?.call(field.name!, val);
+                }
+            ),
+            const SizedBox(height: 8,)
+          ],
+        ),
+      );
+    }
     return Text("Unknown Input Type: ${field.inputType}");
   }
 
