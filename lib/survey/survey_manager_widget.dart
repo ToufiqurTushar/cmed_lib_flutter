@@ -10,6 +10,7 @@ import 'package:cmed_lib_flutter/survey/widget/multiselect_checkbox.dart';
 import 'package:cmed_lib_flutter/survey/widget/number_edittext.dart';
 import 'package:cmed_lib_flutter/survey/widget/radio_groups.dart';
 import 'package:cmed_lib_flutter/survey/widget/select_date.dart';
+import 'package:cmed_lib_flutter/survey/widget/select_date_dmy.dart';
 import 'package:cmed_lib_flutter/survey/widget/select_date_time.dart';
 import 'package:cmed_lib_flutter/survey/widget/switch_buttons.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
@@ -451,6 +452,41 @@ class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
                   );
                   formattedDate = combinedDateTime.millisecondsSinceEpoch;
                 }
+                RLog.error(field.inputType);
+                onSelectAnswer?.call(field.name!,formattedDate);
+                onChanged?.call(field.name!, formattedDate);
+              }
+          ),
+          const SizedBox(height: 8,)
+        ],
+      );
+    }
+    else if(field.dateDmy) {
+      return Column(
+        children: [
+          SelectDateDMY(
+              field: field,
+              context: context,
+              formKey: formKey,
+              padding: 12,
+              elevation: 2,
+              onChanged: (value) {
+                if(value == null) {
+                  onSelectAnswer?.call(field.name!,value);
+                  onChanged?.call(field.name!, value);
+                  return;
+                }
+                final pickedDate = DateTime.fromMillisecondsSinceEpoch(value);
+                var formattedDate = DateTime.now().millisecondsSinceEpoch;
+                final combinedDateTime = DateTime(
+                  pickedDate.year,
+                  pickedDate.month,
+                  pickedDate.day,
+                  DateTime.now().hour,
+                  DateTime.now().minute,
+                  DateTime.now().second,
+                );
+                formattedDate = combinedDateTime.millisecondsSinceEpoch;
                 RLog.error(field.inputType);
                 onSelectAnswer?.call(field.name!,formattedDate);
                 onChanged?.call(field.name!, formattedDate);

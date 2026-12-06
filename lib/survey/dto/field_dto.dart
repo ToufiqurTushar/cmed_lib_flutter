@@ -165,6 +165,7 @@ class Field {
   get intNumber => inputType == 'intNumber';
   get text => inputType == 'text';
   get date => inputType == 'date';//exact date time
+  get dateDmy => inputType == 'dateDmy';
   get dateStart => inputType == 'dateStart';
   get dateEnd => inputType == 'dateEnd';
   get dateTime => inputType == 'dateTime';

@@ -266,7 +266,7 @@ class HouseholdSurveyLogic extends BaseLogic {
           if(field.name == 'hs_18_13_health_card_issue_date'){
             field.ignore = true;
             field.description = "";
-            if(healthCardExist) {
+            if(!healthCardExist) {
               field.defaultValue = DateTime.now().add(Duration(days: householdSurveyContexDto?.healthCard?.configuredDurationDays??0));
             }
           }

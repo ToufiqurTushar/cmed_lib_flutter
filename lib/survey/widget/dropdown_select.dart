@@ -12,6 +12,11 @@ Widget DropdownSelect({
     double padding = 0,
     Function? onChanged
   }) {
+  final validValues = field.options?.map((o) => o.value).toSet() ?? const {};
+  final initialValue = (field.defaultValue != null && validValues.contains(field.defaultValue))
+      ? field.defaultValue
+      : null;
+
   return Card(
     elevation: elevation,
     margin: EdgeInsets.all(0),
@@ -32,7 +37,7 @@ Widget DropdownSelect({
                 color: Theme.of(context).primaryColorLight,
                 child: FormBuilderDropdown<dynamic>(
                   //enabled: parentCondition,
-                  initialValue: field.defaultValue,
+                  initialValue: initialValue,
                   name: field.name!,
                   items: field.options!.map((FieldOption option) => DropdownMenuItem(
                     value: option.value,
