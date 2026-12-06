@@ -31,11 +31,13 @@ class HeaderWithBack extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
       final globalState = Get.find<RapidGlobalStateLogic>();
+      String? userPhoto;
       if(globalState.currentUser.value is CustomerDTO) {
         final customer = globalState.currentUser.value as CustomerDTO;
         username = customer.username;
         fullName = customer.getFullName();
         gender = customer.gender;
+        userPhoto = customer.photo;
         bool isValid = UuidValidation.isValidUUID(fromString: username??"");
         if(isValid) {
           username = customer.parentUsername??GetStorage().read('logged_user_dto')?['username']??'';
@@ -45,6 +47,7 @@ class HeaderWithBack extends StatelessWidget {
         username = customer.username;
         fullName = customer.getFullName();
         gender = customer.gender;
+        userPhoto = customer.photo;
         bool isValid = UuidValidation.isValidUUID(fromString: username??"");
         if(isValid) {
           username = customer.parentUsername??GetStorage().read('logged_user_dto')?['username']??'';
@@ -52,6 +55,10 @@ class HeaderWithBack extends StatelessWidget {
       } else {
         RLog.error(globalState.currentUser.value.runtimeType);
       }
+
+      // photo given by the caller first, else photo of the current user
+      final String? imageUrl = (profileUrl?.trim().isNotEmpty ?? false) ? profileUrl : userPhoto;
+      final bool hasImage = imageUrl?.trim().isNotEmpty ?? false;
 
       return Card(
         color: color,
@@ -100,26 +107,29 @@ class HeaderWithBack extends StatelessWidget {
                   children: <Widget>[
                     InkWell(
                       onTap: (){
-                        if(profileUrl?.isEmpty??false) return;
-                        goToFullImageView(profileUrl);
+                        // only a real photo can be opened, the default icon is not tappable
+                        if(!hasImage) return;
+                        goToFullImageView(imageUrl);
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 8),
-                        child: CachedNetworkImage(
-                          imageUrl: profileUrl ?? 'http://',
-                          imageBuilder: (context, imageProvider) => Container(
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Colors.grey.shade100,
-                              image: DecorationImage(
-                                  image: imageProvider, fit: BoxFit.cover),
-                            ),
-                          ),
-                          placeholder: (context, url) => SvgPicture.asset(Utils.getDefaultProfileAsset(gender), height: 40),
-                          errorWidget: (context, url, error) => SvgPicture.asset(Utils.getDefaultProfileAsset(gender), height: 40),
-                        ),
+                        child: hasImage
+                            ? CachedNetworkImage(
+                                imageUrl: imageUrl!,
+                                imageBuilder: (context, imageProvider) => Container(
+                                  width: 40,
+                                  height: 40,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: Colors.grey.shade100,
+                                    image: DecorationImage(
+                                        image: imageProvider, fit: BoxFit.cover),
+                                  ),
+                                ),
+                                placeholder: (context, url) => SvgPicture.asset(Utils.getDefaultProfileAsset(gender), height: 40),
+                                errorWidget: (context, url, error) => SvgPicture.asset(Utils.getDefaultProfileAsset(gender), height: 40),
+                              )
+                            : SvgPicture.asset(Utils.getDefaultProfileAsset(gender), height: 40),
                       ),
                     ),
                     Expanded(
