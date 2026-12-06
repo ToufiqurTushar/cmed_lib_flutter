@@ -122,6 +122,7 @@ class UserProfile {
   int? i4weAgentSubscriptionExpiryDate;
   String? onboardedByAgentContactNumber;
   String? onboardedByAgentName;
+  bool? pregnant;
 
   UserProfile({
     this.username,
@@ -236,6 +237,7 @@ class UserProfile {
     this.i4weAgentSubscriptionExpiryDate,
     this.onboardedByAgentContactNumber,
     this.onboardedByAgentName,
+    this.pregnant,
   }) {
     if (livingStatus != null && dead == null) {
       dead = (livingStatus == true || livingStatus.toString().toUpperCase() == 'DEAD' || livingStatus.toString().toUpperCase() == 'DEATH');
@@ -415,6 +417,7 @@ class UserProfile {
     i4weAgentSubscriptionDate = json['i4we_agent_subscription_date'];
     i4weSocialProtectionStatus = json['i4we_social_protection_status'];
     i4weSocialProtectionExpiryDate = json['social_protection_expiry_date'];
+    pregnant = json['pregnant,'];
   }
 
   Map<String, dynamic> toJson() {
@@ -573,6 +576,7 @@ class UserProfile {
     data['i4we_agent_subscription_date'] = i4weAgentSubscriptionDate;
     data['i4we_social_protection_status'] = i4weSocialProtectionStatus;
     data['social_protection_expiry_date'] = i4weSocialProtectionExpiryDate;
+    data['=pregnant,'] =pregnant;
     return data;
   }
 

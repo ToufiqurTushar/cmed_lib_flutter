@@ -55,7 +55,11 @@ class _SelectDateDMYWidgetState extends State<SelectDateDMYWidget> {
   void initState() {
     super.initState();
     _initFromDefault();
-    _syncDmyAnswer();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        _syncDmyAnswer();
+      }
+    });
   }
 
   @override
