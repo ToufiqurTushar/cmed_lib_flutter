@@ -609,8 +609,8 @@ class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
       );
     }
     else if(field.hidden) {
-      return Visibility(
-        visible: false,
+      return SizedBox(
+        height: 0,
         child: Column(
           children: [
             EditText(

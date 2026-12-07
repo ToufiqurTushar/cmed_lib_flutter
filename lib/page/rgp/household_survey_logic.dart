@@ -256,19 +256,27 @@ class HouseholdSurveyLogic extends BaseLogic {
           }
 
           //health card
-          bool healthCardExist = false;
           if(field.name == 'hs_18_12_health_card'){
             //field.inputType = 'switchButton';
             if(field.defaultValue.toLowerCase() == 'yes'){
-              healthCardExist = true;
+
             }
           }
           if(field.name == 'hs_18_13_health_card_issue_date'){
             field.ignore = true;
+            field.inputType = 'hidden';
             field.description = "";
-            if(!healthCardExist) {
-              field.defaultValue = DateTime.now().add(Duration(days: householdSurveyContexDto?.healthCard?.configuredDurationDays??0));
-            }
+            field.defaultValue = DateTime.now().millisecondsSinceEpoch;
+            field.resetValueOnHide = false;
+          }
+
+          if(field.name == 'hs_18_13_health_card_expire_date'){
+            field.ignore = true;
+            field.description = "";
+            field.defaultValue = DateTime.now()
+                .add(Duration(days: householdSurveyContexDto?.healthCard?.configuredDurationDays ?? 0))
+                .millisecondsSinceEpoch;
+            field.resetValueOnHide = false;
           }
 
           //select member fileds modification

@@ -576,7 +576,7 @@ class UserProfile {
     data['i4we_agent_subscription_date'] = i4weAgentSubscriptionDate;
     data['i4we_social_protection_status'] = i4weSocialProtectionStatus;
     data['social_protection_expiry_date'] = i4weSocialProtectionExpiryDate;
-    data['=pregnant,'] =pregnant;
+    data['pregnant'] =pregnant;
     return data;
   }
 

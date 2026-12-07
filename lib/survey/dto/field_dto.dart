@@ -30,6 +30,7 @@ class Field {
     this.preselectedMembers,
     this.fields,
     this.isHidden = false,
+    this.resetValueOnHide = true,
   });
 
   Field.fromJson(dynamic json) {
@@ -50,6 +51,7 @@ class Field {
     required = json['required'];
     readOnly = json['read_only'];
     isHidden = json['is_hidden'];
+    resetValueOnHide = json['reset_value_on_hide'] ?? json['resetValueOnHide'] ?? true;
     name = json['name'];
     if (json['options'] != null) {
       options = [];
@@ -104,6 +106,7 @@ class Field {
   bool? readOnly;
   bool? ignore;
   bool? isHidden;
+  bool resetValueOnHide = true;
   num? min;
   num? max;
   List<FieldOption>? options;
@@ -131,6 +134,7 @@ class Field {
     map['required'] = required;
     map['read_only'] = readOnly;
     map['is_hidden'] = isHidden;
+    map['reset_value_on_hide'] = resetValueOnHide;
     map['name'] = name;
     if (options != null) {
       map['options'] = options?.map((v) => v.toJson()).toList();
@@ -407,7 +411,7 @@ class Field {
     if(results.isNotEmpty) {
       //RLog.info(results.first.toString());
       var isVisible = visibilityConditions?.first.logic == FBConditionLogic.AND ? results.every((e) => e) : results.any((e) => e);
-      if (!isVisible) {
+      if (!isVisible && resetValueOnHide) {
         if (answers.containsKey(name) || (name != null && formKey.currentState?.fields[name]?.value != null)) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (name != null && answers.containsKey(name)) {
