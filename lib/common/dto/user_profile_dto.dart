@@ -420,7 +420,7 @@ class UserProfile {
     i4weSocialProtectionStatus = json['i4we_social_protection_status'];
     i4weSocialProtectionExpiryDate = json['social_protection_expiry_date'];
     pregnant = json['pregnant'];
-    parentUserName = json['parentUserName'];
+    parentUserName = json['parent_username'];
   }
 
   Map<String, dynamic> toJson() {
@@ -580,7 +580,7 @@ class UserProfile {
     data['i4we_social_protection_status'] = i4weSocialProtectionStatus;
     data['social_protection_expiry_date'] = i4weSocialProtectionExpiryDate;
     data['pregnant'] = pregnant;
-    data['parentUserName'] = parentUserName;
+    data['parent_username'] = parentUserName;
     return data;
   }
 
