@@ -36,9 +36,9 @@ class BloodGlucoseInputLogic extends BaseLogic {
     MasterDataDTO(labelEn: 'mmol/L'),
   ];
 
-  var selectedGlucoseMasterData = MasterDataDTO(labelEn: 'mg/dL').obs;
+  var selectedGlucoseMasterData = MasterDataDTO(labelEn: 'mmol/dL').obs; //cmed default
 
-  String selectedGlucoseUnit = 'mg/dL';
+  String selectedGlucoseUnit = 'mmol/dL'; //cmed default
   bool isNestedRoute = false;
 
 
