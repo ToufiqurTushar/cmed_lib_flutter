@@ -38,7 +38,7 @@ class ProfileRepository {
     profile.surgeries ??= [];
 
     try {
-      var response = await provider.PATCH(path, profile.toJson());
+      var response = await provider.POST(path, profile.toJson());
       if (response.status.hasError) return null;
       return UserProfile.fromJson(response.body);
     } catch (e) {
