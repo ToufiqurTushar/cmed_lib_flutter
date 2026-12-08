@@ -34,6 +34,7 @@ class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
   final Future<bool> Function(Map<String, dynamic> answers)? beforeNext;
   final bool showSerialNumber;
   final bool hideSubmit;
+  final VoidCallback? onBack;
   const SurveyManagerWidget({
     super.key, this.jsonAssetDirectory,
     this.isTabStyle = false,
@@ -46,7 +47,8 @@ class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
     this.onSubmit,
     this.showSerialNumber = false,
     this.hideSubmit = false,
-    this.tabContents
+    this.tabContents,
+    this.onBack,
   });
 
   @override
@@ -124,6 +126,10 @@ class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
 
       return WillPopScope(
         onWillPop: () async {
+          if (onBack != null) {
+            onBack!();
+            return false;
+          }
           if(controller.selectedSurveys.isNotEmpty) {
             AppDialogs.showDoubleButtonDialog(
               'Do you want to go back ?'.tr,

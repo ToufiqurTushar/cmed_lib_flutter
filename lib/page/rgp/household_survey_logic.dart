@@ -264,7 +264,7 @@ class HouseholdSurveyLogic extends BaseLogic {
           }
           if(field.name == 'hs_18_13_health_card_issue_date'){
             field.ignore = true;
-            field.inputType = 'hidden';
+            // field.inputType = 'hidden';
             field.description = "";
             field.defaultValue = DateTime.now().millisecondsSinceEpoch;
             field.resetValueOnHide = false;

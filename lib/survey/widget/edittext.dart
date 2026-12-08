@@ -71,7 +71,7 @@ Widget EditText({
             if(field.label != null) ItemLabel(field),
             FormBuilderTextField(
               name: field.name!,
-              initialValue: field.defaultValue,
+              initialValue: field.defaultValue?.toString(),
               readOnly: field.readOnly ?? false,
               autovalidateMode: AutovalidateMode.onUserInteraction,
               keyboardType: activeKeyboardType,
