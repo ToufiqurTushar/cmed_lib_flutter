@@ -49,7 +49,7 @@ class SelectDateDMYWidget extends StatefulWidget {
 class _SelectDateDMYWidgetState extends State<SelectDateDMYWidget> {
   final TextEditingController _textController = TextEditingController();
   String _selectedUnit = 'd';
-  int? _currentEpoch;
+  String? _currentValue;
 
   @override
   void initState() {
@@ -73,6 +73,23 @@ class _SelectDateDMYWidgetState extends State<SelectDateDMYWidget> {
     if (u.startsWith('y')) return 'y';
     if (u.startsWith('m')) return 'm';
     return 'd';
+  }
+
+  String _unitOutputLabel(String unit) {
+    switch (unit) {
+      case 'y':
+        return 'Years';
+      case 'm':
+        return 'Months';
+      case 'd':
+      default:
+        return 'Days';
+    }
+  }
+
+  String? _formatOutput(int? value, String unit) {
+    if (value == null) return null;
+    return '$value ${_unitOutputLabel(unit)}';
   }
 
   void _syncDmyAnswer() {
@@ -102,9 +119,20 @@ class _SelectDateDMYWidgetState extends State<SelectDateDMYWidget> {
 
     int? epoch;
     if (defaultVal is int) {
+      if (defaultVal >= 0 && defaultVal < 100000) {
+        _currentValue = _formatOutput(defaultVal, _selectedUnit);
+        _textController.text = '$defaultVal';
+        return;
+      }
       epoch = defaultVal;
     } else if (defaultVal is num) {
-      epoch = defaultVal.toInt();
+      final intVal = defaultVal.toInt();
+      if (intVal >= 0 && intVal < 100000) {
+        _currentValue = _formatOutput(intVal, _selectedUnit);
+        _textController.text = '$intVal';
+        return;
+      }
+      epoch = intVal;
     } else if (defaultVal is DateTime) {
       epoch = defaultVal.millisecondsSinceEpoch;
     } else {
@@ -119,16 +147,22 @@ class _SelectDateDMYWidgetState extends State<SelectDateDMYWidget> {
           if (!hasExplicitUnit) {
             _selectedUnit = _normalizeUnit(parts[1]);
           }
-          _currentEpoch = _computeEpoch(numVal, _selectedUnit);
+          _currentValue = _formatOutput(numVal, _selectedUnit);
           return;
         }
       }
 
-      epoch = int.tryParse(str) ?? DateTime.tryParse(str)?.millisecondsSinceEpoch;
+      final directInt = int.tryParse(str);
+      if (directInt != null && directInt >= 0 && directInt < 100000) {
+        _currentValue = _formatOutput(directInt, _selectedUnit);
+        _textController.text = '$directInt';
+        return;
+      }
+
+      epoch = directInt ?? DateTime.tryParse(str)?.millisecondsSinceEpoch;
     }
 
     if (epoch != null) {
-      _currentEpoch = epoch;
       final dt = DateTime.fromMillisecondsSinceEpoch(epoch);
       final diffDays = DateTime.now().difference(dt).inDays.abs();
       if (!hasExplicitUnit) {
@@ -140,29 +174,16 @@ class _SelectDateDMYWidgetState extends State<SelectDateDMYWidget> {
           _selectedUnit = 'd';
         }
       }
+      final int computedVal;
       if (_selectedUnit == 'y') {
-        _textController.text = '${(diffDays / 365).floor()}';
+        computedVal = (diffDays / 365).floor();
       } else if (_selectedUnit == 'm') {
-        _textController.text = '${(diffDays / 30).floor()}';
+        computedVal = (diffDays / 30).floor();
       } else {
-        _textController.text = '$diffDays';
+        computedVal = diffDays;
       }
-    }
-  }
-
-  int? _computeEpoch(int? value, String unit) {
-    if (value == null) return null;
-    final now = DateTime.now();
-    switch (unit) {
-      case 'y':
-        return DateTime(now.year - value, now.month, now.day)
-            .millisecondsSinceEpoch;
-      case 'm':
-        return DateTime(now.year, now.month - value, now.day)
-            .millisecondsSinceEpoch;
-      case 'd':
-      default:
-        return now.subtract(Duration(days: value)).millisecondsSinceEpoch;
+      _currentValue = _formatOutput(computedVal, _selectedUnit);
+      _textController.text = '$computedVal';
     }
   }
 
@@ -170,9 +191,8 @@ class _SelectDateDMYWidgetState extends State<SelectDateDMYWidget> {
     _syncDmyAnswer();
     final raw = _textController.text.trim();
     final parsed = int.tryParse(raw);
-    final epoch = parsed != null ? _computeEpoch(parsed, _selectedUnit) : null;
-    _currentEpoch = epoch;
-    fieldState.didChange(epoch);
+    _currentValue = _formatOutput(parsed, _selectedUnit);
+    fieldState.didChange(_currentValue);
   }
 
   Widget _buildUnitButton({
@@ -234,7 +254,7 @@ class _SelectDateDMYWidgetState extends State<SelectDateDMYWidget> {
             if (field.label != null) ItemLabel(field),
             FormBuilderField<dynamic>(
               name: field.name!,
-              initialValue: _currentEpoch,
+              initialValue: _currentValue,
               autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: FormBuilderValidators.compose([
                 ValidationWrapper(

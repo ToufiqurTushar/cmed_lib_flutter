@@ -477,25 +477,8 @@ class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
               padding: 12,
               elevation: 2,
               onChanged: (value) {
-                if(value == null) {
-                  onSelectAnswer?.call(field.name!,value);
-                  onChanged?.call(field.name!, value);
-                  return;
-                }
-                final pickedDate = DateTime.fromMillisecondsSinceEpoch(value);
-                var formattedDate = DateTime.now().millisecondsSinceEpoch;
-                final combinedDateTime = DateTime(
-                  pickedDate.year,
-                  pickedDate.month,
-                  pickedDate.day,
-                  DateTime.now().hour,
-                  DateTime.now().minute,
-                  DateTime.now().second,
-                );
-                formattedDate = combinedDateTime.millisecondsSinceEpoch;
-                RLog.error(field.inputType);
-                onSelectAnswer?.call(field.name!,formattedDate);
-                onChanged?.call(field.name!, formattedDate);
+                onSelectAnswer?.call(field.name!, value);
+                onChanged?.call(field.name!, value);
               }
           ),
           const SizedBox(height: 8,)

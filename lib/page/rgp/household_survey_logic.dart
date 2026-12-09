@@ -270,14 +270,6 @@ class HouseholdSurveyLogic extends BaseLogic {
             field.resetValueOnHide = false;
           }
 
-          if(field.name == 'hs_18_13_health_card_expire_date'){
-            field.ignore = true;
-            field.description = "";
-            field.defaultValue = DateTime.now()
-                .add(Duration(days: householdSurveyContexDto?.healthCard?.configuredDurationDays ?? 0))
-                .millisecondsSinceEpoch;
-            field.resetValueOnHide = false;
-          }
 
           //select member fileds modification
           if(checkboxHouseholdMemberTypeFieldKey.contains(field.name)) {

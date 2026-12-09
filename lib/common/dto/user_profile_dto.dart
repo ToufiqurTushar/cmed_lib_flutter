@@ -92,6 +92,7 @@ class UserProfile {
   int? secondaryOccupation;
   List<SymptomsAfterTakenVaccineDTO>? symptomsAfterTakenVaccine;
   int? userId;
+  int? householdId;
   String? uuid;
   List<VaccinationHistory>? vaccinationHistory;
   bool? vaccineTakenStatus;
@@ -240,6 +241,7 @@ class UserProfile {
     this.onboardedByAgentName,
     this.pregnant,
     this.parentUserName,
+    this.householdId,
   }) {
     if (livingStatus != null && dead == null) {
       dead = (livingStatus == true || livingStatus.toString().toUpperCase() == 'DEAD' || livingStatus.toString().toUpperCase() == 'DEATH');
@@ -259,6 +261,7 @@ class UserProfile {
     companyJobTitle = json['company_job_title'];
     coronaAffectedStatus = json['corona_affected_status'];
     dateOfConception = json['date_of_conception'];
+    householdId = json['household_id'];
     final bool isUserDead = json['dead'] == true ||
         json['living_status'] == false ||
         json['living_status']?.toString().toUpperCase() == 'DEAD' ||
@@ -470,6 +473,7 @@ class UserProfile {
     data['first_name_bn'] = firstNameBn;
     data['freedom_fighter'] = freedomFighter;
     data['gender'] = gender;
+    data['household_id'] = householdId;
     if (genderDTO != null) {
       data['genderObj'] = genderDTO!.toJson();
     }
@@ -676,6 +680,7 @@ class UserProfile {
       additionalInformation: additionalInformation,
       email: email,
       weight: weight,
+      householdId: householdId
     );
   }
 }
