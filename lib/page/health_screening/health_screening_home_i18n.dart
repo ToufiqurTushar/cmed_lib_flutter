@@ -53,8 +53,8 @@ class HealthScreeningHomeI18N {
         "Your reading is high. Please consult with a doctor immediately.": "Your reading is high. Please consult with a doctor immediately.",
         "Your reading is in a healthy range. A balanced diet and regular exercise will help to maintain it.": "Your reading is in a healthy range. A balanced diet and regular exercise will help to maintain it.",
         "Your reading is slightly high. Please consult with a doctor for further confirmation.": "Your reading is slightly high. Please consult with a doctor for further confirmation.",
-        "no": "no",
-        "yes": "yes",
+        "no": "No",
+        "yes": "Yes",
       },
       "bn_BD": {
         'label_device_place_adv': 'ডিভাইসটি সমতল অবস্থায় রাখুন',

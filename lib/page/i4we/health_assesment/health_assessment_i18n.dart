@@ -118,7 +118,7 @@ class HealthAssesmentI18N {
         "Anemia": "ರಕ್ತಹೀನತೆ",
         "Do you often feel tired, dizziness, or short of breath even when you havent done much physical work?": "ನೀವು ಹೆಚ್ಚು ದೈಹಿಕ ಕೆಲಸವನ್ನು ಮಾಡದಿದ್ದರೂ ಸಹ ನೀವು ಆಗಾಗ್ಗೆ ಆಯಾಸ, ತಲೆತಿರುಗುವಿಕೆ ಅಥವಾ ಉಸಿರಾಟದ ತೊಂದರೆ ಅನುಭವಿಸುತ್ತೀರಾ?/ಉಂಟಾಗುತ್ತಿದೆಯೇ ",
         "Yes": "ಹೌದು",
-        "No": "ಇಲ್ಲ ",
+        "No": "ಇಲ್ಲ",
         "See Result": "ಫಲಿತಾಂಶವನ್ನು ನೋಡಿ / ರಿಸಲ್ಟ್ ನೋಡಿ",
         "SEE RESULT": "ಫಲಿತಾಂಶವನ್ನು ನೋಡಿ / ರಿಸಲ್ಟ್ ನೋಡಿ",
         "History": "ಇತಿಹಾಸ / ಹಿಸ್ಟರಿ ",
