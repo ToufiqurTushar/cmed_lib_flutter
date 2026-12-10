@@ -23,6 +23,7 @@ import 'dart:async';
 
 class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
   final String? jsonAssetDirectory;
+  final String? submitText;
   final bool isTabStyle;
   final bool hideTabView;
   final List<TabPage>? tabContents;
@@ -49,6 +50,7 @@ class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
     this.hideSubmit = false,
     this.tabContents,
     this.onBack,
+    this.submitText,
   });
 
   @override
@@ -277,7 +279,7 @@ class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
                               width: double.infinity,
                               height: 50,
                               child: FrElevatedButton(
-                                name:'SEE RESULT'.tr, onPressed: () async => {
+                                name:submitText??'SEE RESULT'.tr, onPressed: () async => {
                                 controller.formSubmit(selectedSurvey)
                               },
                                 color: Colors.white,

@@ -354,3 +354,17 @@ extension LocalizedNumber on Object {
     });
   }
 }
+
+extension MapNullCleaner on Map<String, dynamic> {
+  Map<String, dynamic> removeNulls() {
+    final result = <String, dynamic>{};
+    forEach((key, value) {
+      if (value is Map<String, dynamic>) {
+        result[key] = value.removeNulls();
+      } else if (value != null) {
+        result[key] = value;
+      }
+    });
+    return result;
+  }
+}
