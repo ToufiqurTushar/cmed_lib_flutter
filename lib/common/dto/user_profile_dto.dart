@@ -48,7 +48,8 @@ class UserProfile {
   bool? hasHealthCard;
   bool? hasKidneyDisease;
   double? healthCardCost;
-  String? healthCardIssueDate;
+  // The API sends this as epoch milliseconds (int), not a String.
+  int? healthCardIssueDate;
   String? healthCardNumber;
   double? height;
   bool? hypertensive;
@@ -252,12 +253,12 @@ class UserProfile {
     username = json['username'];
     userUuid = json['userUuid'];
     additionalNote = json['additional_note'];
-    birthCertificateNumber = json['birth_certificate_number'];
+    birthCertificateNumber = json['birth_certificate_number']?.toString();
     birthPlace = json['birth_place'];
     birthday = json['birthday'];
     bloodGroup = json['blood_group'];
     bloodGroupDTO = json['blood_group_obj'] != null ? MasterDataDTO.fromJson(json['blood_group_obj']) : null;
-    companyEmployeeId = json['company_employee_id'];
+    companyEmployeeId = json['company_employee_id']?.toString();
     companyJobTitle = json['company_job_title'];
     coronaAffectedStatus = json['corona_affected_status'];
     dateOfConception = json['date_of_conception'];
@@ -301,10 +302,10 @@ class UserProfile {
     hasElectricity = json['has_electricity'];
     hasHealthCard = json['has_health_card'];
     hasKidneyDisease = json['has_kidney_disease'];
-    healthCardCost = json['health_card_cost'];
-    healthCardIssueDate = json['health_card_issue_date'];
-    healthCardNumber = json['health_card_number'];
-    height = json['height'];
+    healthCardCost = (json['health_card_cost'] as num?)?.toDouble();
+    healthCardIssueDate = _toEpochMillis(json['health_card_issue_date']);
+    healthCardNumber = json['health_card_number']?.toString();
+    height = (json['height'] as num?)?.toDouble();
     hypertensive = json['hypertensive'];
     id = json['id'];
     isDeadDueToCorona = json['is_dead_due_to_corona'];
@@ -319,20 +320,20 @@ class UserProfile {
     motherName = json['mother_name'];
     motherNameBn = json['mother_name_bn'];
     nameBn = json['name_bn'];
-    nationalId = json['national_id'];
+    nationalId = json['national_id']?.toString();
     nationality = json['nationality'];
     numberOfTeeth = json['number_of_teeth'];
     oldAgePension = json['old_age_pension'];
     organizationName = json['organization_name'];
-    passportNumber = json['passport_number'];
+    passportNumber = json['passport_number']?.toString();
     permanentAddressId = json['permanent_address_id'];
-    phone = json['phone'];
+    phone = json['phone']?.toString();
     photo = json['photo'];
     poor = json['poor'];
     pregnancyIdentificationDate = json['pregnancy_identification_date'];
     presentAddressId = json['present_address_id'];
     primaryOccupation = json['primary_occupation'];
-    prosperitySchoolCenterNumber = json['prosperity_school_center_number'];
+    prosperitySchoolCenterNumber = json['prosperity_school_center_number']?.toString();
     parentUserId = json['parent_user_id'];
     relationWithHouseholdHead = json['relation_with_household_head'];
     doesEarn = json['does_earn'];
@@ -360,7 +361,7 @@ class UserProfile {
     userId = json['user_id'];
     uuid = json['uuid'];
     vaccineTakenStatus = json['vaccine_taken_status'];
-    weight = json['weight'];
+    weight = (json['weight'] as num?)?.toDouble();
 
     patientAllergicHistory = json['patientAllergicHistory'] != null
         ? PatientAllergicHistory.fromJson(json['patientAllergicHistory'])
@@ -397,9 +398,9 @@ class UserProfile {
     }
     audioServiceRate = json['audio_service_rate'];
     videoServiceRate = json['video_service_rate'];
-    agreementId = json['agreement_id'];
-    payerReference = json['payer_reference'];
-    customerMsisdn = json['customer_msisdn'];
+    agreementId = json['agreement_id']?.toString();
+    payerReference = json['payer_reference']?.toString();
+    customerMsisdn = json['customer_msisdn']?.toString();
 
     religion = json['religion'];
     education = json['education'];
@@ -409,21 +410,25 @@ class UserProfile {
     additionalInformation = json['additional_information'] != null
         ? AdditionalInformation.fromJson(json['additional_information'])
         : null;
-    income = json['income'];
-    if (json['vaccinationHistory'] != null) {
-      // vaccinationHistory = [];
-      json['vaccinationHistory'].forEach((v) {
-        vaccinationHistory!.add(VaccinationHistory.fromJson(v));
-      });
-    }
+    income = (json['income'] as num?)?.toDouble();
+    // NOTE: vaccinationHistory is already parsed above. The duplicate block that
+    // used to be here added every item a second time, so it has been removed.
     onboardedByAgentName = json['onboarded_by_agent_name'];
-    onboardedByAgentContactNumber = json['onboarded_by_agent_contact_number'];
+    onboardedByAgentContactNumber = json['onboarded_by_agent_contact_number']?.toString();
     i4weAgentSubscriptionExpiryDate = json['i4we_agent_subscription_expiry_date'];
     i4weAgentSubscriptionDate = json['i4we_agent_subscription_date'];
     i4weSocialProtectionStatus = json['i4we_social_protection_status'];
     i4weSocialProtectionExpiryDate = json['social_protection_expiry_date'];
     pregnant = json['pregnant'];
-    parentUserName = json['parent_username'];
+    parentUserName = json['parent_username']?.toString();
+  }
+
+  /// Accepts an epoch-millis int, a numeric string, or null.
+  static int? _toEpochMillis(dynamic value) {
+    if (value == null) return null;
+    if (value is int) return value;
+    if (value is num) return value.toInt();
+    return int.tryParse(value.toString());
   }
 
   Map<String, dynamic> toJson() {
@@ -711,7 +716,7 @@ class VaccinationHistory {
       status: json['status'],
       userId: json['user_id'],
       uuid: json['uuid'],
-      vaccineDate: json['vaccine_date'],
+      vaccineDate: json['vaccine_date']?.toString(),
       vaccineName: json['vaccine_name'],
     );
   }
@@ -842,7 +847,7 @@ class DrugHistory {
     this.endOfMedication,
   });
 
-    factory DrugHistory.fromJson(Map<String, dynamic> json) {
+  factory DrugHistory.fromJson(Map<String, dynamic> json) {
     return DrugHistory(
       id: json['id'],
       uuid: json['uuid'],
@@ -870,11 +875,11 @@ class DrugHistory {
   int? medicineItemId;
   String? medicineName;
   String? strength;
-  String? type; 
+  String? type;
   String? dar;
   String? dosage;
   int? dosageId;
-  String? provider; 
+  String? provider;
   int? durationTime;
   String? durationUnit;
   String? description;
@@ -901,56 +906,6 @@ class DrugHistory {
     };
   }
 }
-
-
-// class DrugHistory {
-//   DrugHistory({
-//     this.medicineName,
-//     this.strength,
-//     this.type,
-//     this.dar,
-//     this.dosage,
-//     this.provider,
-//     this.durationTime,
-//     this.durationUnit,
-//     this.description,
-//   });
-
-//   DrugHistory.fromJson(dynamic json) {
-//     medicineName = json['medicineName'];
-//     strength = json['strength'];
-//     type = json['type'];
-//     dar = json['dar'];
-//     dosage = json['dosage'];
-//     provider = json['provider'];
-//     durationTime = json['durationTime'];
-//     durationUnit = json['durationUnit'];
-//     description = json['description'];
-//   }
-//   String? medicineName;
-//   String? strength;
-//   String? type;
-//   String? dar;
-//   String? dosage;
-//   String? provider;
-//   int? durationTime;
-//   String? durationUnit;
-//   String? description;
-
-//   Map<String, dynamic> toJson() {
-//     final map = <String, dynamic>{};
-//     map['medicineName'] = medicineName;
-//     map['strength'] = strength;
-//     map['type'] = type;
-//     map['dar'] = dar;
-//     map['dosage'] = dosage;
-//     map['provider'] = provider;
-//     map['durationTime'] = durationTime;
-//     map['durationUnit'] = durationUnit;
-//     map['description'] = description;
-//     return map;
-//   }
-// }
 
 class Injury {
   Injury({this.previousInjury, this.description, this.injuryDate, this.injuryTypes});
