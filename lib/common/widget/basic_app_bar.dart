@@ -1,3 +1,4 @@
+import 'package:cmed_lib_flutter/common/dto/customer_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rapid/flutter_rapid.dart';
 import 'header_with_back.dart';
@@ -15,11 +16,14 @@ class BasicAppBar extends StatelessWidget implements PreferredSizeWidget {
         this.hasProfile,
         this.showTitleBar,
         this.elevation,
+        this.comorbidityCustomer,
       }
       );
 
   final String title;
   final Widget? trailingWidget;
+  // show this customer's comorbidity icons beside the username
+  final CustomerDTO? comorbidityCustomer;
   Function? onClickAction;
   Color? color;
   bool? hasProfile;
@@ -29,7 +33,7 @@ class BasicAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(child: HeaderWithBack(title, trailingWidget: trailingWidget, onClickAction: onClickAction, color: color, hasProfile: hasProfile, showTitleBar: showTitleBar,elevation:elevation));
+    return SafeArea(child: HeaderWithBack(title, trailingWidget: trailingWidget, comorbidityCustomer: comorbidityCustomer, onClickAction: onClickAction, color: color, hasProfile: hasProfile, showTitleBar: showTitleBar,elevation:elevation));
   }
 }
 
