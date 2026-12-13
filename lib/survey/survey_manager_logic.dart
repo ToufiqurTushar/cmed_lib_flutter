@@ -97,6 +97,15 @@ class SurveyManagerLogic extends RapidStartLogic  with SingleGetTickerProviderMi
     return true;
   }
 
+  /// SET TAB INDEX
+  void setTabIndex(int index) {
+    final len = tabController.length;
+    if (len <= 0) return;
+    final safeIndex = index.clamp(0, len - 1);
+    currentTab.value = safeIndex;
+    tabController.index = safeIndex;
+  }
+
   /// NEXT TAB
   void nextTab(List<TabPage> visibleTabs) {
     final current = visibleTabs[currentTab.value];
