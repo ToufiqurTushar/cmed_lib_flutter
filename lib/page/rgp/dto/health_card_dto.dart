@@ -1,3 +1,5 @@
+import 'CurrentCycle.dart';
+
 class HealthCard {
   final int? id;
   final String? uuid;
@@ -17,7 +19,7 @@ class HealthCard {
   final bool? cardReadOnly;
   final String? firstIssuedDate;
   final int? currentCycleNumber;
-  final dynamic currentCycle;
+  final CurrentCycle? currentCycle;
   final bool? hasQueuedRenewal;
   final int? queuedCyclesCount;
   final dynamic queuedCycle;
@@ -81,7 +83,6 @@ class HealthCard {
       cardReadOnly: json['card_read_only'] as bool?,
       firstIssuedDate: json['first_issued_date'] as String?,
       currentCycleNumber: json['current_cycle_number'] as int?,
-      currentCycle: json['current_cycle'],
       hasQueuedRenewal: json['has_queued_renewal'] as bool?,
       queuedCyclesCount: json['queued_cycles_count'] as int?,
       queuedCycle: json['queued_cycle'],
@@ -92,6 +93,7 @@ class HealthCard {
       allowedInputDateMin: json['allowed_input_date_min'] as String?,
       allowedInputDateMax: json['allowed_input_date_max'] as String?,
       serverDate: json['server_date'] as String?,
+      currentCycle: json['current_cycle'] != null ? CurrentCycle.fromJson(json['current_cycle']) : null,
     );
   }
 
@@ -115,7 +117,7 @@ class HealthCard {
       'card_read_only': cardReadOnly,
       'first_issued_date': firstIssuedDate,
       'current_cycle_number': currentCycleNumber,
-      'current_cycle': currentCycle,
+      'current_cycle': currentCycle?.toJson(),
       'has_queued_renewal': hasQueuedRenewal,
       'queued_cycles_count': queuedCyclesCount,
       'queued_cycle': queuedCycle,

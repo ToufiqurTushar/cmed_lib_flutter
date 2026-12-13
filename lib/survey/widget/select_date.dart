@@ -94,7 +94,7 @@ Widget SelectDate({
                       alignment: Alignment.centerLeft,
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).primaryColorLight,
+                        color: (field.ignore??false)? Colors.grey[200]: Theme.of(context).primaryColorLight,
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Row(

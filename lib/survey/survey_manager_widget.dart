@@ -36,6 +36,7 @@ class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
   final bool showSerialNumber;
   final bool hideSubmit;
   final VoidCallback? onBack;
+  final int tabIndex;
   const SurveyManagerWidget({
     super.key, this.jsonAssetDirectory,
     this.isTabStyle = false,
@@ -51,6 +52,7 @@ class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
     this.tabContents,
     this.onBack,
     this.submitText,
+    this.tabIndex = 0,
   });
 
   @override
@@ -64,6 +66,7 @@ class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
       showSerialNumber: showSerialNumber,
       tabContents: tabContents,
       hideSubmit: hideSubmit,
+      tabIndex: tabIndex,
     )
   );
 

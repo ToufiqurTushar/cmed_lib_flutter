@@ -208,6 +208,7 @@ class Field {
           //RLog.info('${answers}');
           //RLog.info('${inputValue} ${expectedValue}');
           r = inputValue == expectedValue;
+          //RLog.error("equals: sourceField:${condition.sourceField} selected:${inputValue} expectedValue:${condition.expectedValue} visibility: $r");
           break;
         case FBConditionType.notEquals:
           r = inputValue != expectedValue;
@@ -220,6 +221,7 @@ class Field {
               r = false;
             }
           }
+          //RLog.error("contains: sourceField:${condition.sourceField} selected:${inputValue} expectedValue:${condition.expectedValue} visibility: $r");
           break;
         case FBConditionType.notInList:
           r = !(condition.expectedValue?.contains(inputValue)??false);
@@ -409,8 +411,11 @@ class Field {
     //   results.add(r);
     // }
     if(results.isNotEmpty) {
-      //RLog.info(results.first.toString());
-      var isVisible = visibilityConditions?.first.logic == FBConditionLogic.AND ? results.every((e) => e) : results.any((e) => e);
+      // if(results.length ==2) {
+      //   RLog.info(results.toString());
+      // }
+
+      var isVisible = visibilityConditions?.first.logic == FBConditionLogic.AND.name ? results.every((e) => e) : results.any((e) => e);
       if (!isVisible && resetValueOnHide) {
         if (answers.containsKey(name) || (name != null && formKey.currentState?.fields[name]?.value != null)) {
           WidgetsBinding.instance.addPostFrameCallback((_) {

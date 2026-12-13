@@ -356,6 +356,7 @@ extension LocalizedNumber on Object {
 }
 
 extension MapNullCleaner on Map<String, dynamic> {
+  //formMap.removeWhere((key, value) => value == null);
   Map<String, dynamic> removeNulls() {
     final result = <String, dynamic>{};
     forEach((key, value) {
@@ -367,4 +368,14 @@ extension MapNullCleaner on Map<String, dynamic> {
     });
     return result;
   }
+  // final payload = <String, dynamic>{
+  //   'title': 'Survey',
+  //   'description': null,
+  //   'meta': {
+  //     'version': 1,
+  //     'author': null,
+  //   },
+  // };
+  //
+  // final cleaned = payload.removeNulls();
 }

@@ -264,11 +264,13 @@ class HouseholdSurveyLogic extends BaseLogic {
           }
           if(field.name == 'hs_18_13_health_card_issue_date'){
             field.ignore = true;
-            // field.inputType = 'hidden';
+            //field.inputType = 'hidden';
+            field.label = "Health Card Expire Date";
             field.description = "";
-            field.defaultValue = DateTime.now().millisecondsSinceEpoch;
+            field.defaultValue = householdSurveyContexDto?.healthCard?.currentCycle?.healthCardExpireDate??DateTime.now().add(Duration(days: householdSurveyContexDto!.healthCard!.configuredDurationDays!)).millisecondsSinceEpoch;
             field.resetValueOnHide = false;
           }
+
 
 
           //select member fileds modification
@@ -659,7 +661,7 @@ class HouseholdSurveyLogic extends BaseLogic {
     // retrieve from field preselectedMembers or context
     final fieldDef = allSurveys.firstOrNull?.fields?.firstWhereOrNull((f) => f.name == fieldKey);
     if (fieldDef?.preselectedMembers != null && fieldDef!.preselectedMembers!.isNotEmpty) {
-      return fieldDef!.preselectedMembers;
+      return fieldDef.preselectedMembers;
     }
 
     final preselected = householdSurveyContexDto?.preselectedProfileMemberData != null
@@ -684,6 +686,8 @@ class HouseholdSurveyLogic extends BaseLogic {
         _showAlreadySurveyedDialog();
         return;
     }
+
+
     // 1. Resolve members for each checkbox field
     final nidMembers = _resolveFieldMembers("hs_18_8_nid", formMap);
     final bcnMembers = _resolveFieldMembers("hs_18_10_bcn", formMap);
@@ -754,6 +758,11 @@ class HouseholdSurveyLogic extends BaseLogic {
     for (final fakeKey in fakeHouseholdSurveyCountKeys) {
       formMap.remove(fakeKey);
     }
+
+    //remove issue date
+    try {
+      formMap.remove("hs_18_13_health_card_issue_date");
+    } catch (e) {}
 
     //other filed modification like profile data
     final surveyResultData = HouseholdSurveyRequestDto(

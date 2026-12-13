@@ -56,7 +56,7 @@ Widget RadioGroups({
                 decoration: InputDecoration(
                   border: InputBorder.none,
                   contentPadding: EdgeInsets.zero,
-                  fillColor: Theme.of(context).primaryColorLight,
+                  fillColor: (field.ignore??false)? Colors.grey[200]:Theme.of(context).primaryColorLight,
                   filled: true,
                   isDense: true,
                   focusedBorder: OutlineInputBorder(

@@ -144,9 +144,7 @@ class _SelectDateDMYWidgetState extends State<SelectDateDMYWidget> {
         final numVal = int.tryParse(parts[0]);
         if (numVal != null) {
           _textController.text = '$numVal';
-          if (!hasExplicitUnit) {
-            _selectedUnit = _normalizeUnit(parts[1]);
-          }
+          _selectedUnit = _normalizeUnit(parts[1]);
           _currentValue = _formatOutput(numVal, _selectedUnit);
           return;
         }

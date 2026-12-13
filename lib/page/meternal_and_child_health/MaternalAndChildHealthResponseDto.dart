@@ -36,7 +36,8 @@ class MaternalAndChildHealthResponseDto {
       this.deliverySurveyId, 
       this.pncSurveyId, 
       this.ancGroup, 
-      this.deliveryGroup, 
+      this.deliveryGroup,
+      this.warnings,
       this.pncGroup,});
 
   MaternalAndChildHealthResponseDto.fromJson(dynamic json) {
@@ -81,6 +82,12 @@ class MaternalAndChildHealthResponseDto {
     ancGroup = json['anc_group'] != null ? SurveyDto.fromJson(json['anc_group']) : null;
     deliveryGroup = json['delivery_group'] != null ? SurveyDto.fromJson(json['delivery_group']) : null;
     pncGroup = json['pnc_group'] != null ? SurveyDto.fromJson(json['pnc_group']) : null;
+    if (json['warnings'] != null) {
+      warnings = [];
+      json['warnings'].forEach((v) {
+        warnings?.add(Warnings.fromJson(v));
+      });
+    }
   }
   int? userId;
   int? memberId;
@@ -118,6 +125,7 @@ class MaternalAndChildHealthResponseDto {
   SurveyDto? ancGroup;
   SurveyDto? deliveryGroup;
   SurveyDto? pncGroup;
+  List<Warnings>? warnings;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -159,6 +167,34 @@ class MaternalAndChildHealthResponseDto {
     map['anc_group'] = ancGroup?.toJson();
     map['delivery_group'] = deliveryGroup?.toJson();
     map['pnc_group'] = pncGroup?.toJson();
+    if (warnings != null) {
+      map['warnings'] = warnings?.map((v) => v.toJson()).toList();
+    }
+    return map;
+  }
+
+}
+
+class Warnings {
+  Warnings({
+    this.code,
+    this.message,
+    this.actionRequired,});
+
+  Warnings.fromJson(dynamic json) {
+    code = json['code'];
+    message = json['message'];
+    actionRequired = json['action_required'];
+  }
+  String? code;
+  String? message;
+  String? actionRequired;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['code'] = code;
+    map['message'] = message;
+    map['action_required'] = actionRequired;
     return map;
   }
 

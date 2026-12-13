@@ -16,6 +16,7 @@ class SurveyManagerLogic extends RapidStartLogic  with SingleGetTickerProviderMi
   final SurveyDto? selectedSurvey;
   final bool? showSerialNumber;
   final bool? hideSubmit;
+  final int tabIndex;
   final Function(SurveyDto, Map<String, dynamic>)? onSubmit;
   SurveyManagerLogic({
     this.jsonAssetDirectory,
@@ -25,7 +26,8 @@ class SurveyManagerLogic extends RapidStartLogic  with SingleGetTickerProviderMi
     this.hideSubmit = false,
     required this.surveys,
     this.onSubmit,
-    this.tabContents
+    this.tabContents,
+    this.tabIndex = 0,
   });
 
   final allSurveys = <SurveyDto>[].obs;
@@ -46,7 +48,15 @@ class SurveyManagerLogic extends RapidStartLogic  with SingleGetTickerProviderMi
   @override
   void onInit() {
     super.onInit();
-    tabController = TabController(vsync: this, length: tabContents?.length??0, animationDuration:Duration.zero, );
+    final len = tabContents?.length ?? 0;
+    final initialIdx = len > 0 ? tabIndex.clamp(0, len - 1) : 0;
+    currentTab.value = initialIdx;
+    tabController = TabController(
+      vsync: this,
+      length: len,
+      initialIndex: initialIdx,
+      animationDuration: Duration.zero,
+    );
     loadSurvey();
   }
 
@@ -120,7 +130,16 @@ class SurveyManagerLogic extends RapidStartLogic  with SingleGetTickerProviderMi
         return tabPage;
       }).toList();
 
-      tabController = TabController(vsync: this, length: tabContents.length, animationDuration:Duration.zero);
+      final initialIdx = tabContents.isNotEmpty
+          ? tabIndex.clamp(0, tabContents.length - 1)
+          : 0;
+      currentTab.value = initialIdx;
+      tabController = TabController(
+        vsync: this,
+        length: tabContents.length,
+        initialIndex: initialIdx,
+        animationDuration: Duration.zero,
+      );
       tabTextList.value = tabContents.map((e)=>Tab(
         text: e.title,
       )).toList();
