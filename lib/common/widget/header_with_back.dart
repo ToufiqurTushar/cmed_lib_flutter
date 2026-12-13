@@ -138,15 +138,27 @@ class HeaderWithBack extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            fullName ?? 'label_guest_login'.tr,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 14.0,
-                              color: Colors.black,
-                              fontWeight: FontWeight.bold,
-                            ),
+                          Row(
+                            children: [
+                              // a long name is shortened, so the age stays visible
+                              Flexible(
+                                child: Text(
+                                  fullName ?? 'label_guest_login'.tr,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 14.0,
+                                    color: Colors.black,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                              if (comorbidityCustomer != null)
+                                Text(
+                                  ' ${comorbidityCustomer!.getAgeString()}',
+                                  style: const TextStyle(fontSize: 14.0, color: Colors.black),
+                                ),
+                            ],
                           ),
                           Row(
                             children: [

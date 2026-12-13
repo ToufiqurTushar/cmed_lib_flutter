@@ -14,6 +14,7 @@ class AutoManualSelectionView extends RapidView<AutoManualSelectionLogic> {
     return Scaffold(
       appBar: BasicAppBar(
         'label_health_screening'.tr,
+        comorbidityCustomer: controller.customer.value,
       ),
       body: SafeArea(
         child: Container(
@@ -305,5 +306,3 @@ class AutoManualSelectionView extends RapidView<AutoManualSelectionLogic> {
     Get.lazyPut<AutoManualSelectionLogic>(() => AutoManualSelectionLogic());
   }
 }
-
-
