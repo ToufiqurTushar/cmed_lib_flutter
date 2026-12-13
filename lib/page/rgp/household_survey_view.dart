@@ -4,7 +4,11 @@ import 'package:cmed_lib_flutter/page/rgp/npage/history/household_survey_history
 import 'package:cmed_lib_flutter/survey/dto/survey_dto.dart';
 import 'package:cmed_lib_flutter/survey/dto/tab_page.dart';
 import 'package:cmed_lib_flutter/survey/survey_manager_widget.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cmed_lib_flutter/common/dto/customer_dto.dart';
+import 'package:cmed_lib_flutter/common/helper/digit_converter.dart';
 import 'package:flutter_rapid/flutter_rapid.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../common/widget/basic_app_bar.dart';
 import '../../survey/dto/Condition.dart';
 import '../../survey/survey_manager_logic.dart';
@@ -46,6 +50,7 @@ class HouseholdSurveyView extends RapidView<HouseholdSurveyLogic> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          _CustomerHeader(item: controller.householdSurveyArg.customer),
           Expanded(
             child: Obx(
               ()=> controller.isLoading.value?
@@ -126,3 +131,106 @@ class HouseholdSurveyView extends RapidView<HouseholdSurveyLogic> {
   }
 }
 
+/// Customer header: photo, name (age), username and comorbidity icons.
+/// Same layout as the app's LayoutCustomerHeader (shown e.g. on Maternal & Child Health).
+class _CustomerHeader extends StatelessWidget {
+  const _CustomerHeader({required this.item});
+
+  final CustomerDTO item;
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget fallbackPhoto = SvgPicture.asset(item.genderSvgIcon(), height: 60, width: 60);
+    final String age = item.getAgeString().trim();
+    final String name = item.getFullName();
+
+    Widget icon(String asset, {double? size}) => Padding(
+          padding: const EdgeInsets.only(right: 8.0),
+          child: SvgPicture.asset(asset, width: size, height: size),
+        );
+
+    return Card(
+      color: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(1.0),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              spreadRadius: 1,
+              blurRadius: 3,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Padding(
+          padding: const EdgeInsets.only(top: 6, bottom: 6, right: 4),
+          child: Row(
+            children: [
+              item.hasPhoto
+                  ? CachedNetworkImage(
+                      imageUrl: item.photo!,
+                      imageBuilder: (context, imageProvider) => Container(
+                        width: 50,
+                        height: 50,
+                        margin: const EdgeInsets.only(left: 4),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+                        ),
+                      ),
+                      placeholder: (context, url) => fallbackPhoto,
+                      errorWidget: (context, url, error) => fallbackPhoto,
+                    )
+                  : fallbackPhoto,
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      age.isNotEmpty ? '$name $age' : name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 16, color: Colors.black),
+                    ),
+                    Row(
+                      children: [
+                        Text(
+                          DigitConverter.convertToLocalizedNumbers(item.getValidUsername()),
+                          style: const TextStyle(fontSize: 13, color: Colors.black),
+                        ),
+                        const SizedBox(width: 5),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: [
+                                if (item.isDiabetic ?? false) icon('assets/images/ic_diabetic.svg'),
+                                if (item.isHypertensive ?? false) icon('assets/images/ic_heart.svg'),
+                                if (item.hasAsthma ?? false) icon('assets/images/ic_copd.svg'),
+                                if (item.hasCOPD ?? false) icon('assets/images/ic_asthma.svg'),
+                                if (item.hasKidneyDisease ?? false) icon('assets/images/ic_ckd.svg'),
+                                if (item.hasHeartDisease ?? false) icon('assets/images/ic_heart_disease.svg'),
+                                if (item.hasStroke ?? false) icon('assets/images/ic_stroke.svg'),
+                                if (item.hasCancer ?? false) icon('assets/images/ic_cancer_dhc.svg'),
+                                if (item.hasDisability ?? false) icon('assets/images/ic_disable_dhc.svg'),
+                                if (item.hasAnemia ?? false) icon('assets/images/ic_anemia.svg', size: 24),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
