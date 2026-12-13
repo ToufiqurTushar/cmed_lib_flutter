@@ -23,9 +23,11 @@ class HeaderWithBack extends StatelessWidget {
   final double? elevation;
   final bool? showTitleBar;
   final Widget? trailingWidget;
+  // when set, its comorbidity icons are shown beside the username
+  final CustomerDTO? comorbidityCustomer;
   Function? onClickAction;
 
-  HeaderWithBack(this.title,  {this.username,this.profileUrl,this.showTitleBar, this.fullName, this.color,this.hasProfile, this.onClickAction, this.trailingWidget, this.elevation});
+  HeaderWithBack(this.title,  {this.comorbidityCustomer, this.username,this.profileUrl,this.showTitleBar, this.fullName, this.color,this.hasProfile, this.onClickAction, this.trailingWidget, this.elevation});
 
 
   @override
@@ -146,13 +148,34 @@ class HeaderWithBack extends StatelessWidget {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          Text(
-                            username?? "01xxxxxxxxx",
-                            style: const TextStyle(
-                              fontSize: 14.0,
-                              color: Colors.black,
-                              fontWeight: FontWeight.normal,
-                            ),
+                          Row(
+                            children: [
+                              Text(
+                                username?? "01xxxxxxxxx",
+                                style: const TextStyle(
+                                  fontSize: 14.0,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.normal,
+                                ),
+                              ),
+                              if (comorbidityCustomer != null) ...[
+                                const SizedBox(width: 6),
+                                Expanded(
+                                  child: SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    child: Row(
+                                      children: [
+                                        for (final String asset in _comorbidityIcons(comorbidityCustomer!))
+                                          Padding(
+                                            padding: const EdgeInsets.only(right: 8.0),
+                                            child: SvgPicture.asset(asset, height: 20, width: 20),
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
                           )
                         ],
                       ),
@@ -186,9 +209,21 @@ class HeaderWithBack extends StatelessWidget {
       );
   }
 
+  // same icons/order as the customer card
+  static List<String> _comorbidityIcons(CustomerDTO c) => [
+        if (c.isDiabetic ?? false) 'assets/images/ic_diabetic.svg',
+        if (c.isHypertensive ?? false) 'assets/images/ic_heart.svg',
+        if (c.hasAsthma ?? false) 'assets/images/ic_copd.svg',
+        if (c.hasCOPD ?? false) 'assets/images/ic_asthma.svg',
+        if (c.hasKidneyDisease ?? false) 'assets/images/ic_ckd.svg',
+        if (c.hasHeartDisease ?? false) 'assets/images/ic_heart_disease.svg',
+        if (c.hasStroke ?? false) 'assets/images/ic_stroke.svg',
+        if (c.hasCancer ?? false) 'assets/images/ic_cancer_dhc.svg',
+        if (c.hasDisability ?? false) 'assets/images/ic_disable_dhc.svg',
+        if (c.hasAnemia ?? false) 'assets/images/ic_anemia.svg',
+      ];
+
   static void goToFullImageView(String? imageUrl,{bool? isFile = false}){
     Get.toNamed(FullImageView.routeName,arguments: FullImageArg(image: imageUrl!, isLocalFile: isFile??false));
   }
 }
-
-

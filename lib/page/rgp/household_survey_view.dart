@@ -19,6 +19,7 @@ class HouseholdSurveyView extends RapidView<HouseholdSurveyLogic> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: BasicAppBar(
+        comorbidityCustomer: controller.householdSurveyArg.customer,
         controller.householdSurveyArg.isFromHistory
             ? "Household Survey Details".tr
             : "Household Survey".tr,
@@ -125,4 +126,3 @@ class HouseholdSurveyView extends RapidView<HouseholdSurveyLogic> {
     return HouseholdSurveyI18N.getTranslations();
   }
 }
-
