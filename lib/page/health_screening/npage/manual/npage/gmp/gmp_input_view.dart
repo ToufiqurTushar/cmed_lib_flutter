@@ -32,7 +32,7 @@ class GmpInputView extends RapidView<GmpInputLogic> {
       },
       child: Scaffold(
         backgroundColor: controller.isNestedRoute?Colors.transparent:null,
-        appBar: controller.isNestedRoute? null: BasicAppBar('label_gmp'.tr),
+        appBar: controller.isNestedRoute? null: BasicAppBar('label_gmp'.tr, comorbidityCustomer: controller.customer.value),
         body: SafeArea(
           child: SingleChildScrollView(
             child: Form(

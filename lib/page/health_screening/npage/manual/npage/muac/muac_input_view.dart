@@ -30,7 +30,7 @@ class MuacInputView extends RapidView<MuacInputLogic> {
       },
       child: Scaffold(
         backgroundColor: controller.isNestedRoute?Colors.transparent:null,
-        appBar: controller.isNestedRoute? null:BasicAppBar('label_muac'.tr),
+        appBar: controller.isNestedRoute? null:BasicAppBar('label_muac'.tr, comorbidityCustomer: controller.customer.value),
         body: SafeArea(
           child: SingleChildScrollView(
             child: Form(

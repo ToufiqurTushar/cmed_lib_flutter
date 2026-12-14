@@ -29,7 +29,7 @@ class BmiHeightWeightInputView extends RapidView<BmiHeightWeightInputLogic> {
       child: Scaffold(
         backgroundColor: controller.isNestedRoute?Colors.transparent:null,
         appBar: controller.isNestedRoute? null: BasicAppBar(
-          'label_bmi'.tr,
+          'label_bmi'.tr, comorbidityCustomer: controller.customer.value,
         ),
         body: SafeArea(
           child: SingleChildScrollView(

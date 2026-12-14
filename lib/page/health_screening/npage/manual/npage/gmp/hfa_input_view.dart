@@ -26,7 +26,7 @@ class HfaInputView extends RapidView<HfaInputLogic> {
         FocusScope.of(context).requestFocus(FocusNode());
       },
       child: Scaffold(
-        appBar: BasicAppBar('label_hfa'.tr),
+        appBar: BasicAppBar('label_hfa'.tr, comorbidityCustomer: controller.customer.value),
         body: SafeArea(
           child: SingleChildScrollView(
             child: Form(

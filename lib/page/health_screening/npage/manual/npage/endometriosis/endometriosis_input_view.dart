@@ -42,7 +42,7 @@ class EndometriosisInputView extends RapidView<EndometriosisInputLogic> {
           ),
         ),
         v1: Scaffold(
-            appBar: BasicAppBar('label_blood_pressure'.tr),
+            appBar: BasicAppBar('label_blood_pressure'.tr, comorbidityCustomer: controller.customer.value),
             body: SafeArea(
               child: Expanded(child: EndometriosisScreeningView()),
             ),

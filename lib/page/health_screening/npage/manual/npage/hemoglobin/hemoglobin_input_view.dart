@@ -31,7 +31,7 @@ class HemoglobinInputView extends RapidView<HemoglobinInputLogic> {
       },
       child: Scaffold(
         backgroundColor: controller.isNestedRoute?Colors.transparent:null,
-        appBar: controller.isNestedRoute? null:BasicAppBar('Hemoglobin'.tr),
+        appBar: controller.isNestedRoute? null:BasicAppBar('Hemoglobin'.tr, comorbidityCustomer: controller.customer.value),
         body: SafeArea(
           child: SingleChildScrollView(
             child: Form(

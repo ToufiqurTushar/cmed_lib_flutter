@@ -11,7 +11,7 @@ class EyeScreeningContrastView extends RapidView<EyeScreeningContrastLogic> {
   Widget build(BuildContext context) {
     return Obx(
           ()=> Scaffold(
-        appBar: controller.isThemeV2? BasicAppBarV2('label_color_contrast_test'.tr,):BasicAppBar('label_color_contrast_test'.tr),
+        appBar: controller.isThemeV2? BasicAppBarV2('label_color_contrast_test'.tr,):BasicAppBar('label_color_contrast_test'.tr, comorbidityCustomer: controller.customer.value),
         body: SafeArea(
           child: Column(
             children: [

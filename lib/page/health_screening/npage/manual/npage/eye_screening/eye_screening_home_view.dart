@@ -27,7 +27,7 @@ class EyeScreeningHomeView extends RapidView<EyeScreeningHomeLogic> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: controller.isNestedRoute?Colors.transparent:null,
-      appBar: controller.isNestedRoute? null: BasicAppBar('label_eye_screening'.tr),
+      appBar: controller.isNestedRoute? null: BasicAppBar('label_eye_screening'.tr, comorbidityCustomer: controller.customer.value),
       body: Obx(
             ()=> SafeArea(
           child: Column(

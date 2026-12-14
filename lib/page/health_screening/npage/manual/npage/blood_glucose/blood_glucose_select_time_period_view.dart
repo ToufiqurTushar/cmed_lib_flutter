@@ -125,7 +125,7 @@ class BloodGlucoseSelectTimePeriodView
         ),
       ),
       v1: Scaffold(
-        appBar: BasicAppBar('label_blood_glucose'.tr),
+        appBar: BasicAppBar('label_blood_glucose'.tr, comorbidityCustomer: controller.customer.value),
         body: SafeArea(
           child: Column(
             children: [

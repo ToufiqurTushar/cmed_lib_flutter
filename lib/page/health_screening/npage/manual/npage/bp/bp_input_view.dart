@@ -161,7 +161,7 @@ class BpInputView extends RapidView<BpInputLogic> {
           ),
         ),
         v1: Scaffold(
-            appBar: BasicAppBar('label_blood_pressure'.tr),
+            appBar: BasicAppBar('label_blood_pressure'.tr, comorbidityCustomer: controller.customer.value),
             body: SafeArea(
               child: SingleChildScrollView(
                 child: Form(

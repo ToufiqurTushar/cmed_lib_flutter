@@ -15,7 +15,7 @@ class BloodGroupingView extends RapidView<BloodGroupingLogic> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: BasicAppBar('Blood Grouping'.tr),
+      appBar: BasicAppBar('Blood Grouping'.tr, comorbidityCustomer: controller.customer.value),
       body: SingleChildScrollView(
         child: Column(
           children: [
