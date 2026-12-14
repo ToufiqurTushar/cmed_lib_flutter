@@ -180,7 +180,7 @@ class BmiDeviceConnectionView extends RapidView<BmiDeviceConnectionLogic> {
           ),
         ),
         v1: Scaffold(
-          appBar: BasicAppBar('label_bmi'.tr),
+          appBar: BasicAppBar('label_bmi'.tr, comorbidityCustomer: controller.customer.value),
           body: SafeArea(
             child: Column(
               children: [

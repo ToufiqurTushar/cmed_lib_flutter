@@ -218,7 +218,7 @@ class BpDeviceConnectionView extends RapidView<BpDeviceConnectionLogic> {
       ),
       v1: Scaffold(
         backgroundColor: controller.isNestedRoute?Colors.transparent:null,
-        appBar: controller.isNestedRoute?null:BasicAppBar('label_connecting_device'.tr,),
+        appBar: controller.isNestedRoute?null:BasicAppBar('label_connecting_device'.tr, comorbidityCustomer: controller.customer.value,),
         body: SafeArea(
           child: Column(
             children: [
