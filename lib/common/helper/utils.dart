@@ -213,6 +213,18 @@ extension StringExtension on String {
 
 }
 
+extension NullableColorStringExtension on String? {
+  int toColorInt({int fallback = 0xFF000000}) {
+    final value = this;
+    if (value == null || value.isEmpty) return fallback;
+
+    final hex = value.replaceAll('#', '').trim();
+    final fullHex = hex.length == 6 ? 'FF$hex' : hex;
+
+    return int.tryParse(fullHex, radix: 16) ?? fallback;
+  }
+}
+
 extension IntExtension on int {
   int? nullIfZero() => this == 0 ? null : this;
 }

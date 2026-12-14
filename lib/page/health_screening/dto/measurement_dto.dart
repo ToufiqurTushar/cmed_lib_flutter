@@ -23,6 +23,7 @@ import 'package:cmed_lib_flutter/page/health_screening/npage/manual/npage/temp/t
 import 'package:flutter_rapid/flutter_rapid.dart';
 
 import 'package:cmed_lib_flutter/common/dto/master_data_dto.dart';
+import '../../../common/helper/hex_color.dart';
 import '../npage/auto/npage/fat/fat_height_input_view.dart';
 import '../npage/manual/npage/blood_grouping/blood_grouping_view.dart';
 import '../npage/manual/npage/endometriosis/endometriosis_input_view.dart';
@@ -343,8 +344,7 @@ class MeasurementDTO {
       } catch(e){
       }
     }
-
-    return result?.colorCode?.toColor() ?? Colors.black54.value.toString();
+    return result?.colorCode?.toColorInt() ?? 0xFF000000;
   }
 
   String getMeasurementValueWithUnitString({bool multiline = true}) {
