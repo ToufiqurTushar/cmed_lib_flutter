@@ -13,3 +13,25 @@ class HexColor extends Color {
     return int.parse(hexColor, radix: 16); // Parse the hex string to an integer
   }
 }
+
+extension HexColorExtension on String {
+  Color toColor({Color fallback = Colors.transparent}) {
+    String hex = replaceAll('#', '').trim();
+
+    // Expand 3-digit shorthand (e.g., "F0A" -> "FF00AA")
+    if (hex.length == 3) {
+      hex = hex.split('').map((c) => '$c$c').join();
+    }
+
+    // Add full opacity alpha if 6-digit RGB
+    if (hex.length == 6) {
+      hex = 'FF$hex';
+    }
+
+    // Ensure valid 8-digit ARGB length
+    if (hex.length != 8) return fallback;
+
+    final int? parsed = int.tryParse(hex, radix: 16);
+    return parsed != null ? Color(parsed) : fallback;
+  }
+}

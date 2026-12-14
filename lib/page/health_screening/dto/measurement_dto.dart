@@ -343,8 +343,8 @@ class MeasurementDTO {
       } catch(e){
       }
     }
-
-    return int.parse(result?.colorCode?.replaceAll('#', '0xff') ?? Colors.black54.value.toString());
+   
+    return result?.colorCode?.toColor();
   }
 
   String getMeasurementValueWithUnitString({bool multiline = true}) {
