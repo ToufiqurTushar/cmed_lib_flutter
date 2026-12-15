@@ -18,7 +18,7 @@ class EyeScreeningResultView extends RapidView<EyeScreeningResultLogic> {
   Widget build(BuildContext context) {
     return Obx(
       ()=> Scaffold(
-        appBar: controller.isThemeV2? BasicAppBarV2(controller.getTitle()):BasicAppBar(controller.getTitle()),
+        appBar: controller.isThemeV2? BasicAppBarV2(controller.getTitle()):BasicAppBar(controller.getTitle(), comorbidityCustomer: controller.customer.value),
         body: SafeArea(
           child: Column(
             children: [

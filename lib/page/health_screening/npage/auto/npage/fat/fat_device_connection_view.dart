@@ -188,7 +188,7 @@ class FatDeviceConnectionView extends RapidView<FatDeviceConnectionLogic> {
         ),
         v1: Scaffold(
           appBar: BasicAppBar(
-            'label_body_fat_composition'.tr),
+            'label_body_fat_composition'.tr, comorbidityCustomer: controller.customer.value),
           body: SafeArea(
             child: Column(
               children: [

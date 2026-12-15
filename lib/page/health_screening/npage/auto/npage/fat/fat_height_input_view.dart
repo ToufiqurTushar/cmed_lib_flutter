@@ -22,7 +22,7 @@ class FatHeightInputView extends RapidView<FatHeightInputLogic> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: controller.isNestedRoute? null:BasicAppBar('label_body_fat_composition'.tr,),
+      appBar: controller.isNestedRoute? null:BasicAppBar('label_body_fat_composition'.tr, comorbidityCustomer: controller.customer.value,),
       body: SafeArea(
         child: Form(
           key: controller.screeningReportFormKey,

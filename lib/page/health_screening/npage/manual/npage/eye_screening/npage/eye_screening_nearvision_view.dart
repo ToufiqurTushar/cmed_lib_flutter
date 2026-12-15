@@ -12,7 +12,7 @@ class EyeScreeningNearvisionView extends RapidView<EyeScreeningNearvisionLogic> 
   Widget build(BuildContext context) {
     return Obx(
           ()=> Scaffold(
-        appBar: controller.isThemeV2? BasicAppBarV2('label_near_vision_both_eye_test'.tr,): BasicAppBar('label_near_vision_both_eye_test'.tr),
+        appBar: controller.isThemeV2? BasicAppBarV2('label_near_vision_both_eye_test'.tr,): BasicAppBar('label_near_vision_both_eye_test'.tr, comorbidityCustomer: controller.customer.value),
         body: SafeArea(
           child: Column(
             children: [

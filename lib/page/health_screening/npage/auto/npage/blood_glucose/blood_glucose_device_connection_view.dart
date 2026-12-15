@@ -479,7 +479,7 @@ class BloodGlucoseDeviceConnectionView extends RapidView<BloodGlucoseDeviceConne
         ),
       ),
       v1: Scaffold(
-        appBar: BasicAppBar('label_connecting_device'.tr),
+        appBar: BasicAppBar('label_connecting_device'.tr, comorbidityCustomer: controller.customer.value),
         body: SafeArea(
           child: Column(
             children: [

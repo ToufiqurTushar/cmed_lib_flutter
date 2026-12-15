@@ -166,7 +166,7 @@ class OxygenSaturationInputView extends RapidView<OxygenSaturationLogic> {
           ),
         ),
         v1: Scaffold(
-          appBar: BasicAppBar('label_oxygen_saturation'.tr),
+          appBar: BasicAppBar('label_oxygen_saturation'.tr, comorbidityCustomer: controller.customer.value),
           body: SafeArea(
             child: SingleChildScrollView(
               child: Form(

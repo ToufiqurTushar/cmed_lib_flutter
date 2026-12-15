@@ -280,7 +280,7 @@ class BmiHeightInputView extends RapidView<BmiHeightInputLogic> {
       ),
       v1: Scaffold(
         appBar: BasicAppBar(
-          'label_bmi'.tr,
+          'label_bmi'.tr, comorbidityCustomer: controller.customer.value,
         ),
         body: SafeArea(
           child: Form(

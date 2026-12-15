@@ -197,7 +197,7 @@ class TempInputView extends RapidView<TempInputLogic> {
           ),
         ),
         v1: Scaffold(
-          appBar: BasicAppBar('label_body_temperature'.tr),
+          appBar: BasicAppBar('label_body_temperature'.tr, comorbidityCustomer: controller.customer.value),
           body: SingleChildScrollView(
             scrollDirection: Axis.vertical,
             child: SafeArea(

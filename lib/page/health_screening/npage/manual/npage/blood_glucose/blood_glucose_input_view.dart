@@ -24,7 +24,7 @@ class BloodGlucoseInputView extends RapidView<BloodGlucoseInputLogic> {
       },
       child: Scaffold(
         backgroundColor: controller.isNestedRoute?Colors.transparent:null,
-        appBar: controller.isNestedRoute? null:BasicAppBar('label_blood_glucose'.tr),
+        appBar: controller.isNestedRoute? null:BasicAppBar('label_blood_glucose'.tr, comorbidityCustomer: controller.customer.value),
         body: SafeArea(
           child: Form(
             key: controller.screeningReportFormKey,

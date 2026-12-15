@@ -23,7 +23,7 @@ class EcgDeviceConnectionView extends RapidView<EcgDeviceConnectionLogic> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: controller.isNestedRoute? null:BasicAppBar('label_ecg'.tr),
+      appBar: controller.isNestedRoute? null:BasicAppBar('label_ecg'.tr, comorbidityCustomer: controller.customer.value),
       body: widgetV(
         v2: SafeArea(
           child: Column(

@@ -24,7 +24,7 @@ class WfaInputView extends RapidView<WfaInputLogic> {
         FocusScope.of(context).requestFocus(FocusNode());
       },
       child: Scaffold(
-        appBar: BasicAppBar('label_wfa'.tr),
+        appBar: BasicAppBar('label_wfa'.tr, comorbidityCustomer: controller.customer.value),
         body: SafeArea(
           child: SingleChildScrollView(
             child: Form(
