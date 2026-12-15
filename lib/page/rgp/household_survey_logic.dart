@@ -267,7 +267,7 @@ class HouseholdSurveyLogic extends BaseLogic {
             //field.inputType = 'hidden';
             field.label = "Health Card Expire Date";
             field.description = "";
-            field.defaultValue = householdSurveyContexDto?.healthCard?.status == "EXPIRED" ?
+            field.defaultValue = householdSurveyContexDto?.healthCard?.currentCycle?.cycleStatus == "EXPIRED" ?
               DateTime.now().add(Duration(days: householdSurveyContexDto!.healthCard!.configuredDurationDays!)).millisecondsSinceEpoch:
               householdSurveyContexDto?.healthCard?.currentCycle?.healthCardExpireDate??DateTime.now().add(Duration(days: householdSurveyContexDto!.healthCard!.configuredDurationDays!)).millisecondsSinceEpoch;
             field.resetValueOnHide = false;
