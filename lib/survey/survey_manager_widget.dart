@@ -4,6 +4,7 @@ import 'package:cmed_lib_flutter/survey/widget/checkbox_household_member.dart';
 import 'package:cmed_lib_flutter/survey/widget/checkbox_single.dart';
 import 'package:cmed_lib_flutter/survey/widget/decimal_edittext.dart';
 import 'package:cmed_lib_flutter/survey/widget/dropdown_select.dart';
+import 'package:cmed_lib_flutter/survey/widget/grey_out_scope.dart';
 import 'package:cmed_lib_flutter/survey/widget/edittext.dart';
 import 'package:cmed_lib_flutter/survey/widget/item_group.dart';
 import 'package:cmed_lib_flutter/survey/widget/multiselect_checkbox.dart';
@@ -37,6 +38,8 @@ class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
   final bool hideSubmit;
   final VoidCallback? onBack;
   final int tabIndex;
+  /// UI only: renders the answer controls (boxes, dropdowns, radios, buttons) in grey.
+  final bool greyOutFields;
   const SurveyManagerWidget({
     super.key, this.jsonAssetDirectory,
     this.isTabStyle = false,
@@ -53,6 +56,7 @@ class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
     this.onBack,
     this.submitText,
     this.tabIndex = 0,
+    this.greyOutFields = false,
   });
 
   @override
@@ -724,6 +728,26 @@ class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
       QUESTION FIELD (Obx)
   -----------------------------------------------------------*/
 
+  /// UI only: grey theme for the answer controls. Question labels are hard-coded
+  /// black in ItemLabel, so they are not affected.
+  Widget _greyOut(BuildContext context, Widget Function(BuildContext) builder) {
+    final base = Theme.of(context);
+    final grey = Colors.grey.shade500;
+    return GreyOutScope(
+      child: Theme(
+        data: base.copyWith(
+          primaryColor: grey,
+          primaryColorLight: Colors.grey.shade200,
+          colorScheme: base.colorScheme.copyWith(primary: grey),
+          checkboxTheme: CheckboxThemeData(
+            fillColor: MaterialStateProperty.all(grey),
+          ),
+        ),
+        child: Builder(builder: builder),
+      ),
+    );
+  }
+
   Widget _buildReactiveField(Field field, context, formKey){
     return Obx(() {
       final value = controller.answers[field.name];
@@ -756,18 +780,23 @@ class SurveyManagerWidget extends RapidBasicView<SurveyManagerLogic> {
         }
       }
 
+      void onFieldChanged(String name, dynamic val) {
+        if (val == null || val == '') {
+          controller.answers[field.name!] = '';
+        } else {
+          controller.answers[field.name!] = val;
+        }
+        controller.answers.refresh();
+      }
+
+      Widget fieldWidget(BuildContext ctx) =>
+          _buildFieldWidget(field, ctx, formKey, onChanged: onFieldChanged);
+
       return IgnorePointer(
         ignoring: field.ignore??false,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8.0),
-          child: _buildFieldWidget(field, context, formKey, onChanged: (name, val) {
-            if (val == null || val == '') {
-              controller.answers[field.name!] = '';
-            } else {
-              controller.answers[field.name!] = val;
-            }
-            controller.answers.refresh();
-          }),
+          child: greyOutFields ? _greyOut(context, fieldWidget) : fieldWidget(context),
         ),
       );
     });

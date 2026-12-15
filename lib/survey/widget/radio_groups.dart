@@ -2,6 +2,7 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_rapid/flutter_rapid.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import '../dto/field_dto.dart';
+import 'grey_out_scope.dart';
 import 'item_label.dart';
 
 Widget RadioGroups({
@@ -26,7 +27,7 @@ Widget RadioGroups({
             Theme(
               data: Theme.of(context).copyWith(
                 radioTheme: Theme.of(context).radioTheme.copyWith(
-                  fillColor: MaterialStateProperty.all(Colors.black),
+                  fillColor: MaterialStateProperty.all(GreyOutScope.isOn(context) ? Colors.grey.shade500 : Colors.black),
                 ),
               ),
               child: FormBuilderRadioGroup<dynamic>(
