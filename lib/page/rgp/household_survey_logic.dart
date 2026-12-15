@@ -295,7 +295,7 @@ class HouseholdSurveyLogic extends BaseLogic {
                           ? field.hint
                           : (isNid
                               ? "NID must be 10, 13, or 17 digits".tr
-                              : "Birth Certificate Number must be 10, 13, or 17 digits".tr),
+                              : "Birth Certificate Number must be 13, 16, or 17 digits".tr),
                       name: "${field.name}_input_",
                       inputType: "text",
                       required: true,

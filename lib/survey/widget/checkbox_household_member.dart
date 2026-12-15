@@ -762,10 +762,12 @@ class _CheckboxHouseholdMemberWidgetState
       return null;
     }
     if (!RegExp(r'^\d+$').hasMatch(text) ||
-        (text.length != 10 && text.length != 13 && text.length != 17)) {
+        (isNid
+                  ? (text.length != 10 && text.length != 13 && text.length != 17)
+                  : (text.length != 13 && text.length != 16 && text.length != 17))) {
       return isNid
           ? 'NID must be 10, 13, or 17 digits'.tr
-          : 'Birth Certificate Number must be 10, 13, or 17 digits'.tr;
+          : 'Birth Certificate Number must be 13, 16, or 17 digits'.tr;
     }
     return null;
   }
